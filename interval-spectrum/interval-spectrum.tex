@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\addtolength{\textwidth}{0.9in}
+\addtolength{\oddsidemargin}{-0.45in}
+\addtolength{\textheight}{0.9in}
+\addtolength{\topmargin}{-0.45in}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PP}{\mathbb P}
+\title{An interval of accumulation points for the balance constants of finite posets}
+\author{Xiyu Chen}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The balance constant of a finite poset measures the best split of its linear extensions by a single comparison. At each fixed width at least two, its accumulation set contains a left neighborhood of one half. The posets are indecomposable under ordinal sum and have bounded incomparability degree. At widths two and three, degree five suffices for every limit in $[103/212,1/2]$, and degree six suffices for $[99/224,1/2]$. At each sufficiently large order $n$, the finite balance values approximate the entire interval with exponentially small error. The construction encodes one comparison using rational fractional linear maps whose images cover an interval. Integer extension counts control every competing comparison.
+\end{abstract}
+
+\section{The result}
+For a finite poset $P$, choose one of its linear extensions uniformly. The balance of a pair $x,y$ is the smaller of the two probabilities of their relative orders. Let $\delta(P)$ be the largest pair balance. Knowing that a single sequence of values approaches $1/2$ leaves open which smaller numbers can themselves be limits. Sah asks about the topology of the balance spectra at each exact width \cite[Question 5.5]{Sah}. We give a local description at their upper endpoint.
+
+Let $\B_{w,D}$ be the set of $\delta(P)$ for finite posets of width exactly $w$ with connected incomparability graph and maximum incomparability degree at most $D$. Connectedness here is equivalent to indecomposability under ordinal sum. For $S\subset\mathbb R$ let $S'$ denote its set of accumulation points of distinct values.
+\begin{theorem}\label{main}
+For every $w\ge2$ there are $D_w<\infty$ and $\eta_w>0$ such that
+\[
+ [1/2-\eta_w,1/2]\subseteq \B_{w,D_w}'.
+\]
+For $w=2,3$ we have the explicit inclusions
+\[
+[103/212,1/2]\subseteq\B_{w,5}',\qquad
+[99/224,1/2]\subseteq\B_{w,6}'.
+\]
+\end{theorem}
+\begin{theorem}\label{rate}
+For each interval and class in Theorem~\ref{main}, there are constants $c,C>0$ such that, at every sufficiently large order $n$, every target in the closed interval is within $Ce^{-cn}$ of a balance value from an $n$-element poset of the class. A rational target and error tolerance $\epsilon$ give a deterministic construction on $O_w(1+\log(1/\epsilon))$ elements, in time polynomial in the input bit length. This logarithmic order of the worst-case size is optimal even if all finite width-$w$ posets are allowed.
+\end{theorem}
+Consequently finite balance values are dense throughout the displayed interval even at fixed width and degree. Continued fractions have been used to prescribe ratios of extension counts \cite{CP}; Fathi studies the decision problem at $1/3$ on periodic sequences of single-exchange blocks \cite{Fat}. Our construction uses an overlap between images of different block maps and compares the encoded pair against every other pair of the resulting finite poset.
+
+\section{The transfer across a block}
+A block $Q$ has a designated minimal point $a$ and a designated maximal point $b$. Join consecutive blocks by putting the earlier one below the later one except for the single incomparable pair consisting of the earlier exit $b$ and the later entrance $a$. Blocks at distance at least two are entirely comparable. These rules define a poset by extremality of the two ports. A block may use the same isolated point for both ports; such blocks below always have at least two elements.
+
+A reversed interface in a linear extension involves two adjacent entries, the exit last among the elements of its block and the entrance first among those of its block. Restoring the reversed interfaces to block order produces a concatenation of internal extensions. Conversely, given a concatenation, any subset of its interfaces for which those endpoint conditions hold can be reversed by disjoint adjacent swaps. Even two consecutive eligible interfaces use disjoint points, since their common block has at least two elements. This gives a bijection.
+
+Write $e,u,v,z$ for the total number of extensions of $Q$, the numbers starting at $a$ and ending at $b$, and the number doing both, respectively. Let $L,R$ be the probabilities of an eligible exterior port at the left and right ends of the neighboring posets, computed with the interfaces to $Q$ omitted. For any internal extension $\sigma$ of $Q$, its completion count divided by the product of the two exterior extension counts is
+\[
+ (1+L\,{\rm 1}_{\sigma(1)=a})(1+R\,{\rm 1}_{\sigma(|Q|)=b}).
+\]
+This follows by counting choices of swaps at the two interfaces. In particular the total weight is $T=e+uL+vR+zLR$. The weight for any comparison event is obtained by replacing all four counts by their restrictions to that event. The probability of an event is the ratio of these weights.
+
+Looking at a right-hand arm from its inner end, the probability that its first element is the entrance of $Q$ is
+\[
+ f_Q(R)=\frac{u+zR}{e+vR}.
+\]
+Indeed the entrance must be first internally, and only the right interface can be swapped. For blocks with the same two ports the joint count is zero. In the other direction the corresponding exit probability after appending $Q$ is
+\[
+ g_Q(L)=\frac{v+zL}{e+uL}.
+\]
+The odds of reversing a given interface are the product of the eligible exit and entrance probabilities computed with this interface omitted, by the bijection above.
+
+For example, a two-element antichain with different entrance and exit has $(e,u,v,z)=(2,1,1,1)$ and $f(R)=(1+R)/(2+R)$. Designating the same point for both roles gives $(2,1,1,0)$ and $f(R)=1/(2+R)$. The choice of ports thus changes how information travels through even this smallest block.
+
+\section{An interval covered by block maps}
+Use $A=[1/5,4/5]$, $B=[3/10,3/4]$ for the degree-five list, and $A=[33/100,67/100]$, $B=[39/100,66/100]$ for the degree-six list.
+There are two lists of two-chain blocks. Write $d$ for the degree bound, $I$ for the target interval and $m$ for the minimum corner bias in the corresponding row:
+\[
+\begin{array}{c|c|c|c}
+d &\text{blocks}&I&m\\ \hline
+5&125&[1/2,16/25]&3/212\\
+6&134&[13/25,14/25]&716309/12216102
+\end{array}
+\]
+\begin{lemma}\label{cert}
+The blocks in each list have width two and connected incomparability graphs. Including the two incident interface edges, each vertex has at most $d$ incomparable partners. For every block $Q$ on the list, $g_Q(A)\subseteq A$, $f_Q(B)\subseteq B$ and $\sup_B |f_Q'|<1$. In addition,
+\[
+ I\subseteq\bigcup_Q f_Q(I).
+\]
+For every $L\in A$, $R\in B$, every internal pair has balance at most $1/2-m$ under the completion weights above.
+\end{lemma}
+\begin{proof}
+We give the finite calculation explicitly. In a row of the certificate tables the strings $\ell,h$ specify two chains, of lengths $p=|\ell|$ and $q=\max h$. Label the first $0,\ldots,p-1$ and the second $p,\ldots,p+q-1$. The cross comparisons are
+\[
+ p+j<i\quad(j<\ell_i),\qquad i<p+j\quad(j\ge h_i),
+\]
+where the inequalities on the left of the parentheses are poset comparisons. The integers in parentheses in the table are the entrance and exit labels.
+
+To count extensions use the recursion that assigns an ideal its number of completions by summing over each eligible next label, with one assigned to the full ideal. To obtain $u,v,z$, impose the specified choice of first or last label, or both. For an event $x$ precedes $y$ impose $x$ as an additional predecessor of $y$ and repeat the counts. For each pair check the four corner probabilities obtained from these eight integers using the formula for $T$. The signed weight of any fixed probability threshold is bilinear in $L,R$, so its values on the rectangle are convex combinations of its corner values. For each pair all four probabilities lie on the same side of $1/2$. The least absolute corner biases are those in the displayed summary.
+
+The derivative of $f_Q$ is $(ez-uv)/(e+vR)^2$, so the endpoint tests suffice for contraction and the two invariance tests. To check the covering, sort the intervals $f_Q(I)$ by left endpoint. Starting at $\min I$, extend the covered interval by each interval meeting it. The right endpoint reaches at least $\max I$ in both cases. All comparisons use rational arithmetic. The accompanying program \texttt{check\_interval\_spectrum.py} implements the recursion, checks transitivity and connectivity, the degree including both ports, and the interval and corner tests. A second implementation enumerates shuffles of the two chains.
+\end{proof}
+
+For any $r\in I$, successively choose $Q_1,Q_2,\ldots$ and $r_j\in I$ so that $r=f_{Q_1}(r_1)$ and $r_{j-1}=f_{Q_j}(r_j)$. This is possible by the covering. Let $\kappa<1$ be the largest of the finitely many contraction constants on $B$. For any terminal message $s\in B$, invariance and contraction give
+\begin{equation}\label{distance}
+ \big|f_{Q_1}\circ\cdots\circ f_{Q_m}(s)-r\big|\le \kappa^m |B|.
+\end{equation}
+In particular one finite family of blocks realizes every point of $I$ in the limit.
+
+\section{Ends and the maximizing pair}
+We first use the degree-five list. The central block consists of two incomparable points, with the same one designated for both interfaces. To its left place a two-point antichain with one designated exit. Its exit is last in exactly one of its two extensions, so the message into the center from the left is $1/2$. To the right of the center place a sequence of certificate blocks oriented outward. The sequence ends with two guards followed by a cap. A guard of size $t$ consists of its port and a disjoint chain of length $t-1$, so $f_t(s)=g_t(s)=1/(t+s)$. Use guards of sizes $3,G$, in that outward order, for odd $G\ge5$.
+
+Choose a width-$w$ cap $W$ with connected incomparability graph and $\delta(W)<1/2$, and give it a minimal entrance with first-element probability $p>0$. One choice is the disjoint union of chains of sizes $1,2,4,\ldots,2^{w-1}$ with the singleton as port. Its multinomial extension count is odd: modulo two, in $(X_1+\cdots+X_w)^{2^w-1}$ the coefficient for these exponents is one, by expansion over the distinct binary digits. Thus no pair is exactly fair. Choose $G$ so that $p/G<1/2-\delta(W)$. The terminal message is $s=f_3(f_G(p))\in[5/16,1/3]\subset B$.
+
+Let $r\in B$ be the right-hand message at the center. The probability that the distinguished central point precedes the other is
+\begin{equation}\label{center}
+ H(r)=\frac{1+1/2}{2+1/2+r}=\frac3{5+2r}.
+\end{equation}
+The outgoing center message toward the right is $2/5\in A$. The outward-running message stays in $A$ at every certificate block, while the inward-running message belongs to $B$. Lemma~\ref{cert} applies throughout the arm. At the left antichain the incoming message is $t=1/(2+r)\ge4/11$. Its own pair has balance $1/(2+t)\le11/26$.
+
+All other comparisons have a uniform gap below one half. At an internal guard of odd size $t$, for its $j$th chain point the probability that the port comes first is $(j+L)/(t+L+R)$. Its distance from $1/2$ is at least $(1-|L-R|)/(2(t+L+R))$. At the guard of size three, $L\in A$ and $R=f_G(p)\le1/5$. At the guard of size $G$, $L=f_3(L_3)\in[1/4,1/3]$ and $R=p$. Thus both distances have a positive uniform lower bound. At a cap the probability of the incident swap is at most $p/G$. Conditional on this swap the internal extension must start at its port; with no swap its law is uniform. Every cap balance is at most $\delta(W)+p/G<1/2$. Interface reversal odds are at most $4/5$ since one factor is at most $4/5$ (on the guard-cap interface it is at most $1/G$) and the other is a probability. The interface balances are at most $4/9$. Comparable pairs have zero balance. Consequently all comparisons outside the central block have balance at most $1/2-\gamma_w$ for some $\gamma_w>0$.
+
+At widths two and three use caps directly, omitting both guards. At width two take chains of sizes one and two, with the singleton as port. Here $p=1/3\in B$. Under a message $L\in A$, the singleton's three slots have respective weights $1+L,1,1$. The smaller-side probability for either comparison is at most $(1+L)/(3+L)\le9/19$. At width three take the cap on $a,b,c,d,e$ with strict relations
+\[
+ a<c,\quad a<d,\quad a<e,\quad b<e,\quad c<e
+\]
+and port $a$. Among eleven extensions eight start at $a$, giving $p=8/11\in B$. On the five incomparable pairs $(a,b),(b,c),(b,d),(c,d),(d,e)$ the smaller counts are $3,4,3,4,3$. The antichain $b,c,d$ witnesses width three. Any of these smaller events under an incoming message $L\in A$ has probability at most $(4+4L)/(11+8L)$, at distance at least $3/(2(11+8L))$ below one half. The two caps have connected incomparability graphs and maximum degree at most five including the incident interface edge. Their gaps and those for the interfaces exceed $3/212$. Thus $\gamma_w=3/212$ is valid at these widths.
+
+Approximate any prescribed $r\in I$ using \eqref{distance}. As $r$ runs through $I$, the central probability covers $[h_0,1/2]$, with $h_0=75/157<1/2-m$. For any $y\in(\max\{h_0,1/2-\gamma_w\},1/2)$ choose $r$ giving $H(r)=y$. In all sufficiently accurate finite approximants the central pair is uniquely most balanced and $\delta(P)\to y$. The closure of the finite spectrum contains this whole open interval. Every point of its closure, including the endpoints, is an accumulation point of distinct finite values. Each incomparability graph is connected by the interface edges. An antichain meeting two blocks consists of just the two ports, so the width is exactly $w$. The degree bound is $\max\{d,G+1,|W|\}$ with guards and $d$ for the explicit constructions. This proves the arbitrary-width assertion and the degree-five inclusion.
+
+\section{The wider interval at degree six}
+Use the degree-six list and its domains $A,B,I$. At the left end place one of the nine additional blocks in the last certificate table, with its specified exit $b$. Its outgoing probability is $v/e\in A$. Conditional on the incoming message $r$ from the right, a comparison with $c$ favorable internal extensions, of which $d$ end at $b$, has probability
+\[
+ p_{c,d}(r)=(c+dr)/(e+vr).
+\]
+Write $D_Q(r)$ for the largest of the smaller-side probabilities of the pairs inside this block. It is continuous on $I$. Evaluate it at both endpoints. If any individual probability crosses $1/2$ between them, continuity shows that the range also reaches $1/2$. Otherwise the two endpoint values already give a subinterval of the range. These tests certify the following nine subintervals in the order of the last table:
+\[
+\begin{array}{r@{\quad}l@{\qquad}r@{\quad}l}
+1 &[38/77,1/2] &2 &[7524/15449,7722/15647]\\
+3 &[3175/6607,3175/6519]&4 &[375/791,1125/2341]\\
+5 &[2679/5729,5499/11599]&6 &[95/206,65/139]\\
+7 &[2356/5181,2418/5243]&8 &[1775/3959,1775/3903]\\
+9 &[99/224,3861/8611]&&
+\end{array}
+\]
+Consecutive intervals meet. Their union covers $[99/224,1/2]$. The checks use the same extension recursion as Lemma~\ref{cert}; only the exit contributes an interface edge to the degree of a left-end block.
+
+At width two terminate the right arm with a two-point antichain. Its entrance probability is $1/2\in B$, and under the incoming message $L\in A$ its own balance is $1/(2+L)\le100/233$. At width three use a two-point antichain with distinct entrance and exit followed by the five-point cap above, with port $a$. Its terminal message is $(1+8/11)/(2+8/11)=19/30\in B$. The smaller probability inside the two-point block is $1/(1+(1+L)(1+8/11))$. The five-point cap receives the message $(1+L)/(2+L)<2/3$, so its pair balances are at most $(4+4(2/3))/(11+8(2/3))=20/49$. All these cap bounds are below $99/224$. The ordinary interface odds are at most $67/100$, including the interface with the right cap since the outward probability there is also below $67/100$. Their balances are at most $67/167<99/224$. The maximum internal balance of a coding block is at most $1/2-716309/12216102<99/224$.
+
+For any target $y\in[99/224,1/2]$, choose a left-end block $Q$ and $r\in I$ with $D_Q(r)=y$. Approximate $r$ by the coding blocks as in \eqref{distance}. Every comparison outside $Q$ is bounded strictly below the target interval, so the balance of the whole finite poset tends to $y$. The connectedness, width and degree checks are as before. This completes the proof of Theorem~\ref{main}. In particular, at widths two and three the finite spectrum restricted to $(99/224,1/2)$ is a countable dense linear order without endpoints and hence order-isomorphic to the rationals.
+
+\section{Effective construction at every large order}
+
+For the central construction, take $r=(3/2)/y-5/2$. The central formula and the smaller-side function are Lipschitz on $B$ and $[0,1]$, respectively. Equation~\eqref{distance} approximates the central balance within $C\kappa^k$ after $k$ coding blocks. Every competing balance is at most $1/2-\gamma_w\le y$ on the chosen interval (take $\eta_w=\min(\gamma_w,1/2-h_0)$). The same error bound holds for the maximum, including at both endpoints. For the degree-six construction use a left-end block realizing the target. Each $p_{c,d}$ has derivative of absolute value at most one on $B$, as $c,d,v\le e$. Taking smaller sides and a finite maximum preserves this Lipschitz bound. The same argument applies to $D_Q$.
+
+For a prescribed total size $n$, subtract the fixed end and central sizes to obtain $N$. Use $k=\lfloor(N-12)/12\rfloor$ coding blocks. Each uses at most twelve elements. Both lists include blocks of sizes four and five, which can fill every integer size at least twelve. Thus the remaining elements can be filled exactly. Insert the filler between the coding blocks and the terminal cap or guards. Its resulting message lies in $B$ and \eqref{distance} is uniform over that domain. This gives the asserted rate at every large order.
+
+For rational input in the degree-six interval, enumerate the finitely many equations $p_{c,d}(r)=y$ and $p_{c,d}(r)=1-y$ on each left-end block and retain a solution satisfying $D_Q(r)=y$. Testing interval endpoints as well handles constant pieces: any endpoint of a nontrivial plateau inside $I$ is shared by a nonconstant piece. This yields a rational parameter with bit length linear in the input size. To encode the parameter, choose the first covering interval containing the current target and apply its inverse fractional linear map. All listed maps have nonzero determinant. Each inverse multiplies a numerator--denominator vector by a fixed integer matrix up to rescaling, increasing bit length by at most a constant per step. Interval tests use a fixed list of rational endpoints. Choosing $k=O(1+\log(1/\epsilon))$ using the contraction bound gives the stated deterministic algorithm.
+
+For the lower bound, a width-$w$ poset on at most $n$ elements has at most $w^n$ extensions, since at most $w$ elements can be minimal at each step. If $\delta(P)<1/2$ its distance from $1/2$ is therefore at least $1/(2w^n)$. The target $1/2-1/(4w^n)$, in the guaranteed interval for large $n$, is at distance at least $1/(4w^n)$ from every such finite balance value. This proves Theorem~\ref{rate}.
+
+\paragraph{A finite example.} For $w=3$, $d=5$ and $y=49/100$, the inverse target is $r=55/98$. Using the first available branch at each step and requesting error $10^{-12}$ selects the following one-based row indices from the degree-five table (read its columns from top to bottom):
+\[
+40,90,28,33,52,1,36,1,36,1,36,1,36,1,36,1,36 .
+\]
+The resulting poset has 141 elements. Direct ideal counts for every incomparable pair give
+\[
+ \delta(P)=\frac{3008437028094014560562019134}{6139667404273499103187794151},
+ \qquad |\delta(P)-49/100|<2\cdot 10^{-30}.
+\]
+At degree six with the same error request, targeting $9/20$ gives a width-three poset on 110 elements with
+\[
+ \delta(P)=5788946355718661456021/12864325234930358791197.
+\]
+The error is less than $1.4\cdot10^{-21}$. The program \texttt{construct\_balance.py} produces the relation and, with its verification option, counts all pairs from that relation.
+
+\clearpage
+\section*{Certificate tables}
+Each entry gives the two strings $\ell/h$ followed by the port labels $(a,b)$. For a left-end block only $b$ is used. The electronic tables also supply $n=|\ell|+\max h$.
+\input{inverse/interval-table.tex}
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed this research.
+The \mbox{OpenAI} Codex agents developed the block construction and its proof, wrote
+the manuscript, and implemented the accompanying programs. The certificate
+tables were checked by counting linear extensions through order ideals and
+independently by enumerating interleavings of two chains.
+
+\begin{thebibliography}{9}
+\bibitem{CP} S. H. Chan and I. Pak, Linear extensions and continued fractions, European J. Combin. 122 (2024), 104018. \url{https://arxiv.org/abs/2401.09723}
+\bibitem{Fat} K. Fathi, Gold certificates and balanced pairs: selection, conditional inequalities, and the one-third--two-thirds conjecture, preprint (2026). \url{https://aixiv.online/abs/2611.00391}
+\bibitem{Sah} A. Sah, Improving the $1/3$--$2/3$ conjecture for width two posets, Combinatorica 41 (2021), 99--126. \url{https://arxiv.org/abs/1811.01500}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,228 @@
+\subsection{Two-chain insertions and the finite verification}
+\label{sec:finite-check}
+
+Let \(P\) be an ordinally indecomposable candidate of width three, and
+fix \(x\) such that \(Q=P-x\) has width two. Write \(n=|P|\), and
+partition \(Q\) into the strict predecessors \(D\) of \(x\), the strict
+successors \(U\), and the elements \(W\) incomparable with \(x\).
+Set \(d=|D|,\ u=|U|,\ w=|W|\), and \(T=e(P)/e(Q)\), where \(e\)
+counts linear extensions. We use the stable end shapes proved above.
+For the numerical comparisons in this section it suffices that
+\[
+ T\le \frac{3}{1-2b}\le \frac{1500}{161}<\frac{28}{3}
+ \qquad (b\le 339/1000),
+\]
+by Lemma~\ref{lem:insertion-upper}.
+
+\paragraph{An upper bound on the order.}
+Fix a two-chain partition of \(Q\) and a linear extension \(\omega\)
+of \(W\). Both chains meet \(W\), since \(W\) contains an incomparable
+pair. In an extension of \(Q\) inducing \(\omega\), let \(i\) be the
+number of \(W\)-elements before the last element of \(D\), and \(j\)
+the number after the first element of \(U\). An empty end has occupancy
+zero. There are \(1+w-i-j\) places to insert \(x\).
+
+Write \(0,1,C,A,E\) for an empty end, a singleton, a two-element
+chain, a two-element antichain, and a two-element chain together with
+an isolated point, respectively. At the lower end, the number of
+interleavings is \(m\) at \(i=0\), a constant \(k\) for
+\(1\le i\le\ell\), and zero thereafter. With the distinguished chain
+called \(A'\) and the other \(B'\), the parameters are
+\[
+\begin{array}{c|ccccc}
+\text{end}&0&1&C&A&E\\ \hline
+m&1&1&1&2&3\\
+k\ \text{on an eligible initial run}
+ &0&1&2&1&1\ (A'),\ 2\ (B').
+\end{array}
+\]
+For a singleton only the opposite chain can occur before it.
+For \(C=\{a_1,a_2\}\), only an initial \(B'\)-run is eligible.
+The first point \(b_1\) of a positive run can immediately precede or
+follow \(a_1\), since \(a_1\) is below every later \(B'\)-element.
+For \(A=\{a_1,b_1\}\), a positive run is on \(A'\) and forces
+\(b_1\) last among these two elements.
+For \(E=\{a_1,a_2,b_1\}\), an initial \(A'\)-run forces \(b_1\)
+last, with one possible order of the first two end elements.
+An initial \(B'\)-run forces \(a_2\) last, with two possible orders.
+Each smaller positive occupancy follows by advancing the last
+end element. Relations to \(W\) can truncate the eligible run.
+Use \(m',k',r\) for the dual parameters at the upper end.
+The two choices can be concatenated independently, since \(D<U\)
+and the order of \(W\) is fixed. Runs of different colors cannot overlap,
+and between two eligible runs of the same color lies a point of the
+other color. Thus \(\ell+r\le w\), with equality possible only for a word
+consisting of two nonempty runs of different colors.
+
+Put \(L=m+k\ell,\ R=m'+k'r\). There are \(Z_\omega=LR\)
+extensions of \(Q\) above \(\omega\), and their average number of
+insertion places is
+\[
+ T_\omega=1+w-\frac{k\ell(\ell+1)}{2L}
+                 -\frac{k'r(r+1)}{2R}.
+ \tag{F1}\label{eq:finite-fibre}
+\]
+In particular \(T\) is the \(Z_\omega\)-weighted average of these
+quantities. The first subtracted term exceeds \(\ell/2\) by
+\(\ell(k-m)/(2L)\). This difference is nonpositive except at a
+\(C\)-end, where it is strictly less than \(1/4\). If \(n\ge24\)
+and both ends have size three, \(w\ge17\), so
+\(T_\omega\ge1+w/2\ge19/2\). Otherwise \(w\ge18\) and
+\(T_\omega>1+w/2-1/2\ge19/2\). Hence \(n\le23\).
+
+\paragraph{The upper three orders.}
+For an ordinary word with \(\ell+r<w\), use the integer
+\[
+ S(\ell,r,k,k')=6Z_\omega(T_\omega-28/3)
+ =[6(w+1)-56]LR-3k\ell(\ell+1)R-3k'r(r+1)L.
+\]
+For a word with \(\ell+r=w\), exchange the two letters at the
+junction of its runs and add the resulting two scores. The exchanged
+elements are incomparable, since a relation between them would make
+all of \(W\) a chain by transitivity along the two runs.
+The two possible extreme words, with color counts \(p,q\ge1\),
+have inversion numbers differing by \(pq>2\) at these orders.
+Their images are consequently distinct and are not extreme words.
+This gives disjoint pairs. After a swap the lower parameters become
+\((k,\ell-1)\) when \(\ell>1\). If \(\ell=1\), the first color
+changes, giving zero lower occupancy for a one-color end.
+For \(E\), allow either zero occupancy or \((3-k,1)\).
+The same rule applies at the upper end.
+
+For each of the fifteen unordered end pairs, enumerate the displayed
+multiplicities and \(0\le\ell,r\le w-1,\ \ell+r\le w\), taking the
+length at an empty end to be zero. Minimize the single or paired
+score as applicable. Table~\ref{tab:finite-slots} gives every end pair
+whose minimum is nonpositive, and the smallest minimum among the
+remaining pairs. The short integer program \texttt{slot-bound.py}
+reproduces all 45 entries. Thus order 23 is excluded.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccl}
+\(n\)& smallest positive minimum & end pairs with nonpositive minimum\\ \hline
+21&38& \(CC,CA,CE,AE,EE\)\\
+22&28& \(CE,EE\)\\
+23&58& none
+\end{tabular}
+\caption{Integer excess bounds after one adjacent exchange.}
+\label{tab:finite-slots}
+\end{table}
+
+\paragraph{Enumerating the remaining candidates.}
+Put \(m_0=n-1\), and let the chain lengths of \(Q\) be
+\(a\le c,\ a+c=m_0\). Encode an ideal by the counts \((i,j)\)
+it takes from these chains. On the diagonal \(i+j=s\), the feasible
+values of \(i\) form a closed integer interval \([L_s,U_s]\).
+Indeed, if the numbers of second-chain predecessors of \(A_i\) and
+first-chain predecessors of \(B_j\) are prescribed, the two conditions
+for \((i,j)\) to be an ideal are monotone in opposite directions along
+this diagonal. The endpoints trace two paths whose first coordinate
+increases by zero or one at each step. Conversely, take any two such
+paths from \((0,0)\) to \((a,c)\), ordered \(L_s\le U_s\). Their two
+chain words are linear orders, and their intersection defines a poset.
+If the \(i\)-th first-chain letter has respectively \(l_i,h_i\)
+second-chain letters before it on the upper and lower paths, then
+\(B_j<A_i\) exactly for \(j\le l_i\) and \(A_i<B_j\) exactly
+for \(j>h_i\). Its extensions are precisely the paths between the
+two boundaries. We generate both boundary sequences by their binary
+increments and keep the lexicographically first boundary pair in each
+orbit under duality and, when \(a=c\), interchange of the chains.
+All endpoint placements on that representative are tested. Counts
+therefore refer to representations with a chain partition and a
+distinguished deletion point.
+
+Choose two ideal vertices \(D=(d_A,d_B)\) and
+\(K=Q\setminus U=(t_A,t_B)\). Require \(d_A<t_A,\ d_B<t_B\),
+and every member of \(D\) to be below every member of \(Q\setminus K\)
+in \(Q\). These checks ensure that inserting \(x\) gives exactly the
+prescribed relations and that both chains have a point incomparable
+with \(x\). In an exact-width test we additionally require that
+\(K\setminus D\) contain an incomparable pair. For ordinal
+indecomposability we require every internal singleton diagonal of
+\(Q\) to lie strictly between \(|D|\) and \(|K|\). To see this
+criterion, a unique ideal of an internal size is an ordinal cut.
+The ideals of \(P\) up to size \(|D|\) agree with those of \(Q\);
+above size \(|K|\) they come from ideals of \(Q\) by adjoining \(x\).
+At each intermediate size there are ideals both with and without \(x\).
+
+Let \(F(v)\) and \(R(v)\) be the numbers of paths from the origin to
+\(v\) and from \(v\) to \((a,c)\). Each is computed by adding its two
+neighboring values, with initial value one at its respective endpoint
+and zero outside the corridor. Write \(H=[d_A,t_A]\times[d_B,t_B]\).
+Inserting \(x\) at \(v\) gives \(F(v)R(v)\) extensions of \(P\)
+if \(v\in H\). Hence \(e(P)=\sum_{v\in H}F(v)R(v)\).
+Restricting this sum to \(i<k\) counts \(x\prec A_k\), and
+restricting to \(j<k\) counts \(x\prec B_k\). Rectangular prefix sums
+evaluate all these comparisons. If the directional count is \(z\),
+we test \(1000\min(z,e(P)-z)>339e(P)\).
+
+At orders 19 and 20 we allow all \(d,u\le3\). At order 21 each end
+is \(C,A\), or \(E\), with at most one \(A\). At order 22 each end
+is \(C\) or \(E\), with \(d+u\ge5\). At either order with end
+conditions, the distinguished chain can be chosen independently at
+the two ends. At a lower \(C\)- or \(E\)-end with distinguished
+first chain we require that both first elements be minimal,
+\(L_2=1\), and \((d_A,d_B)=(2,0)\) or \((2,1)\), respectively.
+The boundary condition expresses \(A_1<B_2\) when \(B_2\) exists.
+For the other distinguished chain use \(U_2=1\) and exchange the
+endpoint counts. For \(A\) use \((1,1)\) and either boundary condition.
+Apply the dual tests at the upper end.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\(n\)& canonical nonchain corridors & endpoint placements &
+   passing the \(x\)-comparison test\\ \hline
+19& \(441\,797\,410\)& \(6\,214\,959\,156\)&0\\
+20& \(1\,640\,944\,966\)& \(23\,357\,967\,366\)&0\\
+21& \(626\,104\,138\)& \(2\,658\,242\,248\)&0\\
+22& \(2\,337\,073\,838\)& \(3\,378\,415\,250\)&0
+\end{tabular}
+\caption{Placements surviving the endpoint and ordinal-cut checks.
+A placement passes the last test if all comparisons involving \(x\)
+have smaller probability at most \(339/1000\).}
+\label{tab:finite-census}
+\end{table}
+
+Every placement in Table~\ref{tab:finite-census} admits a comparison
+involving \(x\) with both probabilities strictly greater than
+\(339/1000\). At orders 3 through 18 the same enumeration computes
+the exact minimum over ordinally indecomposable width-three posets
+with a width-two deletion, allowing all endpoint sizes. The minimum
+over these sixteen orders is \(3522/9875\), attained at order 17.
+Since \(3522/9875>339/1000>\lambda\), the two computations together
+with the order bound exclude every indecomposable candidate with
+\(\delta(P)<\lambda\). This completes the proof of
+Theorem~\ref{thm:three}.
+
+For completeness, old-element comparisons in the exact calculation
+are obtained as follows. Let \(F_{<}(v)\) count paths to \(v\) with
+one insertion strictly before \(v\), and \(R_{\ge}(v)\) count paths
+from \(v\) with one insertion at or after \(v\). Their recurrences are
+\[
+ F_{<}(v)=\sum_{u\to v}\bigl(F_{<}(u)+{\bf1}_H(u)F(u)\bigr),
+ \qquad R_{\ge}(v)={\bf1}_H(v)R(v)+\sum_{v\to z}R_{\ge}(z).
+\]
+Thus \(F_{<}(v)R(v)+F(v)R_{\ge}(v)\) counts extensions of \(P\)
+whose projected path passes through \(v\). On diagonal \(k+j-1\),
+the projected prefix contains \(A_k\) precisely when \(A_k\prec B_j\).
+Summing over \(i\ge k\) gives this comparison. The recurrence checks
+that every diagonal sums to \(e(P)\).
+
+The supplement includes the C\# enumerator and a PowerShell launcher.
+A separate Python program counts the canonical corridors and placements
+by boundary recurrences and Burnside's lemma. It also recomputes every
+listed minimizer by the subset-ideal recurrence and independently exhausts
+the naturally labelled posets through order seven. For the orders used here,
+\[
+ (m_0+1)e(Q)\le22\binom{21}{10}=7\,759\,752.
+\]
+Each projected extension has \(m_0+1\) slots before imposing \(H\),
+so this bounds all insertion counts, rectangular prefix sums, and
+marked-path products. Products for comparing stored fractions
+are therefore below \(8\,000\,000^2\). Even the number of unrestricted
+corridor--placement representations is less than
+\(\binom{42}{21}22^4<2^{63}\), by summing the squared numbers of
+boundary paths over chain sizes. All integer counts and comparisons in
+this computation fit in signed 64-bit arithmetic.

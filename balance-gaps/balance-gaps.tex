@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{left=1.05in,right=1.05in,top=.92in,bottom=.94in}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rank}{rank}
+\title{The optimal balance constant for width-two posets\\
+outside the equality family}
+\author{Xiyu Chen}
+\hypersetup{pdfauthor={Xiyu Chen}}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the infimum of the balance constant of a finite width-two
+poset outside Aigner's equality family for the $1/3$--$2/3$ conjecture.
+It is the quadratic irrational
+$(10999528681-3105\sqrt{433})/31531330288=0.3488423726391748\ldots$.
+A sequence of finite posets approaches this value. The proof of optimality
+uses rank log-concavity and three finite integer certificates. They force
+any poset below the proposed value to repeat the same eight-step pattern
+indefinitely. We also determine the exponential rate at which the optimal
+value on at most $N$ elements approaches the infimum. A related insertion
+argument gives the lower bound $(5\sqrt{17}-3)/52$ for width-three posets
+that become width two upon deletion of one element.
+\end{abstract}
+
+\section{The extremal problem}
+Let $\prec$ denote order in a uniformly random linear extension of a finite
+poset $P$. Its balance constant is
+\[
+ \delta(P)=\max_{x\ne y}\min\{\Pr(x\prec y),\Pr(y\prec x)\}.
+\]
+We put $\delta(P)=0$ for a singleton. The $1/3$--$2/3$ conjecture, originating
+in the study of sorting under partial information, asks whether every nonchain
+has $\delta(P)\ge1/3$. Brightwell asked how far the next possible balance
+constant lies above $1/3$ \cite{Brightwell}. At width two, Linial proved the
+conjecture, Aigner determined equality, and Sah proved the first uniform gap
+\cite{Linial,Aigner,Sah}. Write
+\[
+ E=C_2\sqcup C_1,\qquad
+ \lambda=\frac{5\sqrt{17}-3}{52},\qquad
+ \gamma=\frac{15}{43}.
+\]
+An ordinal sum puts every element of each summand below all elements of the
+later summands. Write $\mathcal E$ for the ordinal sums whose summands are
+singletons or copies of $E$. Let $\alpha$ denote the infimum of
+$\delta(P)$ over all width-two posets outside $\mathcal E$.
+Following the computational work of Peczarski \cite{Peczarski},
+Sah constructed a sequence with balance constants tending to
+\[
+ \beta=\frac{5864893+27\sqrt{57}}{16812976}
+       =0.348843467422409\ldots
+\]
+and conjectured $\alpha=\beta$ \cite[Theorem 1.5 and Conjecture 5.1]{Sah}.
+
+
+\begin{theorem}\label{thm:exact}
+The infimum of $\delta(P)$ over all finite posets of width two outside
+$\mathcal E$ is
+\[
+ \alpha=R:=\frac{10999528681-3105\sqrt{433}}{31531330288}
+           =0.3488423726391748056\ldots .
+\]
+Every such poset has $\delta(P)>R$.
+\end{theorem}
+
+The width-two members of $\mathcal E$ have balance constant exactly $1/3$.
+Thus $R$ is the sharp lower endpoint above this isolated value.
+Sah proved the lower bound $\lambda=0.338760\ldots$ and reported numerical
+evidence for a bound near $0.348842$ \cite[Theorem 1.4 and \S5.1]{Sah}.
+Already a poset on 41 elements has balance constant
+$15348247/43997656<\beta$. Theorem~\ref{thm:exact} determines the
+optimum in Sah's Conjecture~5.1 and explains why it occurs as a limit.
+
+For a poset on two chains, every linear extension is a lattice path.
+The central observation is that sufficiently close to the optimum, a
+specified initial pattern leaves only two possible ideals at its last
+rank. The continuation counts there have a single ratio. One eight-step
+block acts on that ratio by a fractional linear map, and $R$ comes
+from its positive fixed point. A periodic family gives the upper bound
+(Proposition~\ref{prop:family}). In the other direction, the analytic
+reduction in Lemma~\ref{lem:seed} and the integer certificates in
+Proposition~\ref{prop:forcing} force the block to recur. A separate
+analytic argument gives $\delta(P)\ge15/43$ (Corollary~\ref{cor:hand}).
+Applying the forcing argument at both ends yields the finite-size estimate
+of Theorem~\ref{thm:size}.
+
+\begin{theorem}\label{thm:three}
+If $P$ has width three and $P-x$ has width two for some $x$, then
+$\delta(P)\ge\lambda$.
+\end{theorem}
+Equivalently, Theorem~\ref{thm:three} concerns the width-three posets that
+contain no two disjoint three-element antichains. Indeed, Greene's chain-union
+theorem gives the maximum size of a union of two chains as
+$\min_{\mathcal A}\sum_{A\in\mathcal A}\min(2,|A|)$ over antichain
+partitions. At width three the defect of this sum from $|P|$ counts its
+three-element parts. Any disjoint family of such antichains can be completed
+to a partition with singletons \cite{Greene}. Fathi reports the ordinary
+$1/3$ bound for the class with no two disjoint three-element antichains
+\cite{Fathi}. Our proof gives an explicit gap throughout the width-three
+class. For arbitrary width, a recent advance on the general lower bound is
+due to Aires, Chan, Pak and Panova \cite{ACPP}.
+
+In an ordinal sum, the linear extensions are concatenations of independent
+uniform extensions of its summands, and the balance constant is their
+maximum. It therefore suffices for both lower bounds to consider ordinal-sum
+indecomposable posets. In Theorem~\ref{thm:three} the unique width-three
+summand contains $x$.
+
+\section{Rank and continuation probabilities}
+Write $e(R)$ for the number of linear extensions of $R$, with $e(\varnothing)=1$.
+
+\begin{lemma}\label{lem:hazard}
+For an element with rank probabilities $\pi_i$, the ratios
+$\pi_i/\sum_{j\ge i}\pi_j$ are nondecreasing on its support.
+\end{lemma}
+\begin{proof}
+Stanley's theorem gives $\pi_i^2\ge\pi_{i-1}\pi_{i+1}$
+\cite[Theorem 3.1]{Stanley}. The support is an interval, since adjacent
+swaps of incomparable elements connect all linear extensions. Hence for
+every $k\ge0$, $\pi_{i+k}/\pi_i$ is nonincreasing in $i$ on the support,
+with a zero numerator beyond the upper endpoint. Sum over $k$ and invert.
+\end{proof}
+
+\begin{lemma}\label{lem:suffix}
+Fix an ideal $I$ of a poset $R$ and a chain $c_1<\cdots<c_m$ in $R-I$.
+For $0\le j\le m$ let $R_j=e(R-(I\cup\{c_1,\ldots,c_j\}))$ if the
+removed set is an ideal, and $R_j=0$ otherwise. Then $R_j^2\ge R_{j-1}R_{j+1}$.
+\end{lemma}
+\begin{proof}
+Adjoin to $R-I$ a new element $z$ below all elements outside the chain,
+and take the transitive closure. An extension with $z$ at rank $j+1$ must
+start with $c_1,\ldots,c_j,z$. If this prefix is legal, its extension
+count is exactly $R_j$. A chain element forced above $z$ by transitivity
+has a chain-exterior predecessor and its prefix was already illegal.
+Apply Stanley's rank theorem to $z$. For the two-chain grid this is the
+continuation inequality in \cite[Lemma 2.8]{Sah}.
+\end{proof}
+
+\input{analytical}
+\input{analytic-corollary}
+\input{periodic}
+\input{forcing}
+\input{finite-size}
+
+\section{The insertion interval}
+For Theorem~\ref{thm:three}, write $Q=P-x$, $D=\{y:y<x\}$,
+$U=\{y:y>x\}$, $W=Q\setminus(D\cup U)$, $d=|D|$, $u=|U|$,
+and $T=e(P)/e(Q)$. In each extension $\sigma$ of $Q$ let $L$ be the
+last position in $D$, and $R$ the first position in $U$, with sentinel
+positions $0$ and $|Q|+1$. The feasible insertion gaps for $x$ are
+those after $k$ elements with $L\le k<R$. Thus $T=\mathbb E_Q(R-L)$.
+Uniformly weighting all legal pairs $(\sigma,k)$ gives the uniform
+extension of $P$.
+
+\begin{lemma}\label{lem:insertion-lower}
+For any finite poset $P$ and $x\in P$,
+\[
+                  e(P)/e(P-x)\ \ge\ |P|/(d+u+1).
+\]
+\end{lemma}
+\begin{proof}
+Give the $|P|-1$ old labels independent uniform times in $[0,1]$
+and condition on their order being an extension of $Q$. If $G$ is the
+time gap from the last predecessor to the first successor, with endpoints
+$0,1$ as needed, inserting an independent uniform time for $x$ gives
+$\mathbb E G=e(P)/(|P|e(Q))$.
+
+First fix the times on $W$ and the internal orders on $D,U$, imposing
+also that all times on $D$ precede all those on $U$. The $d+u+1$
+spacings of their ordered uniform times are uniform on the simplex.
+Before testing the constraints involving $W$, the central spacing $G$
+has mean $1/(d+u+1)$ and is independent of the proportions of all other
+spacings in $1-G$. The independence follows by the change of variables
+that normalizes those other spacings by their sum. With those proportions
+fixed, increasing $G$ moves all predecessor times towards zero and all
+successor times towards one. The remaining constraints have the form
+$D_i<W_j$ or $W_j<U_i$, so their indicator is nondecreasing in $G$.
+Conditioning on acceptance can only raise its mean. Average over the
+fixed data. When $d+u=0$ the gap is identically one.
+\end{proof}
+
+\begin{lemma}\label{lem:insertion-upper}
+If $Q$ has width two and every comparison with $x$ has smaller
+probability at most $b<1/2$, then $T(1-2b)\le3$.
+\end{lemma}
+\begin{proof}
+Let $B=\{y\in Q:\Pr(y\prec x)\ge1-b\}$, an ideal, and $C=Q-B$.
+Put $A=\max B$ and $Z=\min C$. Suppose first that both sides are
+nonempty. For a feasible insertion at the ideal $I$ before $x$,
+Haqi's ideal inequality \cite[Proposition 4.5]{Haqi} gives
+\[
+ \sum_{a\in A\cap I}\frac{e(B-a)}{e(B)}
+ \ \le\ \Pr(\text{last point of the prefix lies in }A\cup C\mid I).
+\]
+Both sides are zero for an empty prefix. Conditional on $I$ the prefix
+is a uniform extension of $I$, as required in the inequality. In the
+dual, apply the same argument to $C$ in the suffix, obtaining an indicator
+that the next point belongs to $Z\cup B$. Averaged over all legal pairs
+$(\sigma,k)$, the two left sides are at least $1-b$ each, since the
+weights on each boundary sum to one.
+
+Fix $\sigma$. Among its $R-L$ legal gaps, count occurrences of a preceding
+point in $C$ or a following point in $B$, counting both when applicable.
+The total is exactly $R-L-1$. Each point between the two ends contributes
+once, the left endpoint belongs to $D\subseteq B$ when present, and the
+right endpoint belongs to $U\subseteq C$. The remaining contributions
+are at most $|A|+|Z|$, each at a single gap for each boundary point.
+Averaging over $\sigma$ therefore gives
+$2(1-b)T\le T-1+|A|+|Z|$. Each boundary has size at most two.
+If $B$ is empty, the suffix inequality alone gives
+$(1-b)T\le |Z|\le2$. The other empty case follows by duality.
+\end{proof}
+
+\input{deletion-ends}
+\input{finite-check}
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed this research.
+GPT-6.2 Astra and GPT-6.2 Sol found the extremal family, developed the
+proofs, and wrote the manuscript and verification programs. Separate
+programs checked the three integer certificates for the width-two lower
+bound by forward and backward recurrences.
+
+\begin{thebibliography}{99}
+\bibitem{Aigner} M. Aigner, A note on merging, \emph{Order} \textbf{2}
+(1985), 257--264.
+\bibitem{ACPP} M. Aires, S. H. Chan, I. Pak and G. Panova,
+Breaking the infinite barrier in the $1/3$--$2/3$ conjecture,
+\href{https://arxiv.org/abs/2609.30888}{arXiv:2609.30888v2}, 2026.
+\bibitem{Brightwell} G. Brightwell, Balanced pairs in partial orders,
+\emph{Discrete Math.} \textbf{201} (1999), 25--52.
+\bibitem{Fathi} K. Fathi, Gold certificates and balanced pairs,
+version 23, 2026, \href{https://doi.org/10.5281/zenodo.24357683}{Zenodo
+10.5281/zenodo.24357683}.
+\bibitem{Greene} C. Greene, Some partitions associated with a partially
+ordered set, \emph{J. Combin. Theory Ser. A} \textbf{20} (1976), 69--79.
+\bibitem{Gupta} A. Gupta, Balance constants, majority cycles, and the Gold
+Partition Conjecture through fourteen elements,
+\href{https://arxiv.org/abs/2607.23926}{arXiv:2607.23926v2}, 2026.
+\bibitem{Haqi} A. Haqi, On the gap of finite posets,
+\href{https://arxiv.org/abs/2608.12678}{arXiv:2608.12678v2}, 2026.
+\bibitem{Linial} N. Linial, The information-theoretic bound is good for
+merging, \emph{SIAM J. Comput.} \textbf{13} (1984), 795--801.
+\bibitem{Peczarski} M. Peczarski, The worst balanced partially ordered
+sets---ladders with broken rungs, \emph{Experiment. Math.} \textbf{28}
+(2019), 181--184.
+\bibitem{Sah} A. Sah, Improving the $1/3$--$2/3$ conjecture for width two
+posets, \emph{Combinatorica} \textbf{41} (2021), 99--126.
+\href{https://arxiv.org/abs/1811.01500}{arXiv:1811.01500v2}.
+\bibitem{Stanley} R. P. Stanley, Two combinatorial applications of the
+Aleksandrov--Fenchel inequalities, \emph{J. Combin. Theory Ser. A}
+\textbf{31} (1981), 56--65.
+\end{thebibliography}
+\end{document}

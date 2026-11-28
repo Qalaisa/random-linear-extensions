@@ -1,0 +1,1 @@
+N=22 corridors=2337073838 placements=3378415250 x-passed=0 eligible=0 at-339/1000=0 below-339/1000=0 seconds=272.141

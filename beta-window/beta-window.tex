@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{letterpaper,left=1.12in,right=1.12in,top=.95in,bottom=1in}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\Win}{\operatorname{Win}}
+\newcommand{\win}{\operatorname{win}}
+\newcommand{\cx}{\preceq_{\mathrm{cx}}}
+\title{Beta domination for coordinates of order polytopes}
+\author{Xiyu Chen}
+\hypersetup{pdfauthor={Xiyu Chen},pdftitle={Beta domination for coordinates of order polytopes}}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(X\) be one coordinate of a uniform point in the order polytope of
+a finite poset. Write \(h=\E X\), and let \(2c\) be the expected length of
+the interval available to this coordinate when all others are fixed.
+We prove that \(X\) is dominated in convex order by
+\(\Beta(h/c,(1-h)/c)\). The comparison is strict for every nonaffine
+convex function unless the elements incomparable with the marked element
+form a union of comparability components. In that case the coordinate
+has the stated beta law. The comparison proves the sharp window--variance
+conjecture of Aires and Kahn and yields the optimal relative-entropy
+exponent for deviations of a rank in a random linear extension.
+The proof splits the marked element into an ordered pair and compares
+the two resulting marginals with size-biased laws. The comparison
+extends to marked order polytopes, including the eigenvalue arrays
+of principal minors on a fixed unitary orbit.
+\end{abstract}
+
+\section{A coordinate and its available interval}
+
+Let \(P\) be a finite nonempty poset. Its order polytope
+\(\mathcal O(P)\) consists of the vectors \(F\in[0,1]^P\) with
+\(F_y\le F_z\) whenever \(y<z\). We give this polytope normalized
+Lebesgue measure. Fix \(x\in P\), and put
+\[
+ X=F_x,\qquad Q=\max_{y<x}F_y,\qquad R=\min_{z>x}F_z ,
+\]
+with the empty maximum and minimum set to \(0\) and \(1\), respectively.
+Conditional on the other coordinates, \(X\) is uniform on \([Q,R]\).
+Consequently
+\[
+ h=\E X,\qquad c=\E(X-Q)=\E(R-X)=\tfrac12\Win_P(x),
+ \qquad \Win_P(x)=\E(R-Q).
+\]
+Here \(0<h<1\) and \(0<c\le\min(h,1-h)\). These two numbers
+determine a comparison law for the entire marginal.
+In particular, the length available for moving \(x\) with all other
+coordinates held fixed controls the fluctuations of \(x\) when all
+coordinates are free to move.
+
+\begin{theorem}\label{th:main}
+Let \(Z\sim\Beta(h/c,(1-h)/c)\). Then \(X\cx Z\). More precisely,
+either \(X\) has the law of \(Z\), or
+\[
+    \E(X-t)_+<\E(Z-t)_+\qquad(0<t<1).
+\]
+Equality of the laws holds exactly when there is no comparable pair
+joining an element incomparable with \(x\) to an element comparable
+with \(x\) (including \(x\) itself).
+\end{theorem}
+
+We use \(Y\cx Z\) to mean that \(\E\phi(Y)\le\E\phi(Z)\) for every
+convex \(\phi\) for which both expectations exist. At a common mean this
+is equivalent to the comparison of \(\E(Y-t)_+\) at all \(t\). Indeed,
+the distributional second derivative of a convex function is a positive
+measure. Integration against the positive-part functions represents the
+convex function up to an affine term. The strict alternative in
+Theorem~\ref{th:main} gives strict inequality for every convex test
+function that is nonaffine on \((0,1)\) and integrable under the beta law.
+
+Taking \(\phi(v)=v^2\) gives
+\begin{equation}\label{eq:variance}
+  \Var X\le\frac{\Win_P(x)\,h(1-h)}{2+\Win_P(x)}.
+\end{equation}
+This proves Conjecture~12.8 of Aires and Kahn \cite{AK}, who gave the
+inequality for series-parallel posets and identified a family attaining
+equality. Their Conjecture~3.1 asks for an absolute bound on
+\(\Var X/\Win_P(x)\). Its discrete counterpart appears as
+Conjecture~10 in Kahn's Oberwolfach report \cite{OW}. A chain attains
+\eqref{eq:variance} at each of its elements. Section~\ref{sec:ranks}
+gives the exact discrete inequality and a sharp deviation bound.
+
+\section{Splitting the marked element}
+
+Write \(f\) for the density of \(X\), \(G=X-Q\), and \(J=R-X\).
+The density \(f\) is positive and smooth on \((0,1)\). In fact, the
+triangulation of \(\mathcal O(P)\) by linear extensions \cite{Stanley}
+expresses it as a finite mixture of densities of uniform order
+statistics. All conditional means below can be taken on the actual
+slice \(X=t\) with its uniform measure. They are continuous in \(t\)
+on \((0,1)\), as is also seen by integrating over the ordered simplices
+on that slice.
+
+Replace \(x\) by a two-element chain. Both new elements inherit exactly
+the old external comparisons of \(x\). Denote their coordinates in the
+new uniform order polytope by \(S<T\). If the external coordinates are
+fixed, the two coordinates range over the triangle \(Q<S<T<R\).
+Integration first over \(S\) gives the law of \(T\) by weighting the
+original law by \(G/c\) and taking its \(X\)-marginal. Similarly, the
+law of \(S\) is obtained by weighting by \(J/c\). Define \(X^+,X^-\)
+by weighting the original \(X\)-law by \(X/h\) and
+\((1-X)/(1-h)\), respectively.
+
+\begin{lemma}\label{lem:ratios}
+The density ratios
+\[
+ a(t)=\frac{d\mathcal L(T)}{d\mathcal L(X^+)}(t)
+     =\frac{h\,\E(G\mid X=t)}{ct},\qquad
+ b(t)=\frac{d\mathcal L(S)}{d\mathcal L(X^-)}(t)
+     =\frac{(1-h)\E(J\mid X=t)}{c(1-t)}
+\]
+are nondecreasing and nonincreasing, respectively.
+\end{lemma}
+
+\begin{proof}
+On the slice \(X=t\), divide every coordinate by \(t\). The new domain
+has the marked coordinate fixed at \(1\), the same order inequalities,
+and upper bound \(1/t\) on every free coordinate. For \(t_1<t_2\) the
+second uniform measure is obtained from the first by conditioning on
+the decreasing event that all coordinates are at most \(1/t_2\).
+Each slice is closed under coordinatewise maximum and minimum.
+Its uniform density therefore satisfies the lattice condition, and
+the FKG inequality \cite{FKG} gives positive association. One may apply
+the finite-lattice inequality on product grids and take Riemann sums,
+including the pin and the two truncation levels as grid endpoints.
+Conditioning on the decreasing event reduces the expectation of the
+increasing function \(Q/t\). Thus \(\E(G/t\mid X=t)\) is nondecreasing.
+Reverse the poset and complement all coordinates to obtain the second
+assertion.
+\end{proof}
+
+For a variable \(Y\) write \(F_Y\) for its distribution function.
+An increasing density ratio gives stochastic domination, because its
+difference from \(1\) changes sign at most once, from negative to
+positive. Lemma~\ref{lem:ratios} gives
+\[
+ U(t)=F_{X^+}(t)-F_T(t)\ge0,\qquad
+ V(t)=F_S(t)-F_{X^-}(t)\ge0 .
+\]
+We will retain the size of these two differences.
+
+\section{A pointwise comparison}
+
+For the marginal \(X\), its one-dimensional Stein kernel is
+\[
+       \tau(t)=\frac{1}{f(t)}\int_t^1(v-h)f(v)\,dv,\qquad 0<t<1.
+\]
+Our principal estimate is pointwise.
+
+\begin{lemma}\label{lem:stein}
+For \(0<t<1\) we have \(\tau(t)\le c\,t(1-t)\).
+\end{lemma}
+
+\begin{proof}
+Fix \(t\), abbreviate \(a=a(t)\) and \(b=b(t)\), and let
+\[
+       B=\frac{ct(1-t)f(t)}{h(1-h)} .
+\]
+The part of the two-coordinate triangle with \(S<t<T\) has area
+\((t-Q)(R-t)\) when \(Q<t<R\), and zero otherwise. The volume of the
+new order polytope is \(c\) times the original volume. Consequently
+\begin{equation}\label{eq:ab}
+ F_S(t)-F_T(t)=\frac{f(t)}c\,\E(GJ\mid X=t)\le Bab.
+\end{equation}
+Indeed, on the slice \(X=t\), \(G=t-Q\) is decreasing and \(J=R-t\)
+is increasing. Their covariance is nonpositive by FKG.
+
+Integrating the first density ratio of Lemma~\ref{lem:ratios} over the
+right tail gives
+\[
+ U(t)=\int_t^1(a(v)-1)\,dF_{X^+}(v)
+       \ge (a-1)_+\,\PP(X^+>t),
+\]
+where we use \(U(t)\ge0\) when \(a<1\).
+Each original fibre containing \(t\) contributes a segment of length
+\(R-t\) above it. Integration over the external coordinates gives
+\(\PP(X>t)\ge f(t)\E(J\mid X=t)\). Thus
+\[
+ \PP(X^+>t)\ge \frac{t}{h}\PP(X>t)\ge Bb .
+\]
+The dual argument gives the other tail estimate. Together they read
+\[
+                  U(t)\ge(a-1)_+Bb,\qquad V(t)\ge(b-1)_+Ba .
+\]
+Subtract both from \eqref{eq:ab}. We obtain
+\[
+ F_{X^-}(t)-F_{X^+}(t)
+ \le B\{ab-(a-1)_+b-(b-1)_+a\}\le B .
+\]
+The last coefficient is \(ab\) when both ratios are at most \(1\),
+the smaller ratio when just one exceeds \(1\), and
+\(1-(a-1)(b-1)\) when both exceed \(1\).
+The difference on the left equals \(\tau(t)f(t)/[h(1-h)]\).
+\end{proof}
+
+\begin{proof}[Proof of the convex comparison]
+Put \(D(t)=ct(1-t)\) and \(C_Y(t)=\E(Y-t)_+\).
+Then \(C_X''(t)=f(t)\) and
+\[
+ \tau(t)f(t)=C_X(t)-(t-h)C_X'(t).
+\]
+Hence \(D C_X''+(t-h)C_X'-C_X\ge0\). The density \(p\) of \(Z\)
+satisfies \((Dp)'=(h-t)p\), so that the same operator applied to
+\(C_Z\) gives zero. The function \(C_X-C_Z\) vanishes at both endpoints.
+At a positive interior maximum the value of the operator would
+be strictly negative. This proves \(C_X\le C_Z\) on \([0,1]\).
+\end{proof}
+
+\section{Equality and strictness}
+
+Let \(D_x,I_x,U_x\) be the strict predecessors, incomparable elements
+and strict successors of \(x\), with \(d=|D_x|\), \(u=|U_x|\).
+If \(I_x\) has no comparisons with \(D_x\cup U_x\), its coordinates are
+independent of the other factors of the order polytope. In the
+remaining \(d+u+1\) elements, \(x\) has deterministic rank \(d+1\).
+Thus \(X\sim\Beta(d+1,u+1)\); the adjacent uniform spacings have mean
+\(1/(d+u+2)=c\). This is exactly the beta law in the theorem.
+
+Suppose now that \(d_0<i_0\) for some \(d_0\in D_x\), \(i_0\in I_x\).
+We show that \(a(t)\) is nonconstant. Fix \(X=t\), and first sample
+only the predecessor coordinates uniformly in their order polytope
+scaled to \([0,t]\). Their normalized maximum \(M=Q/t\) has distribution
+function \(m^d\). The vector of ratios \(Y=F_{D_x}/(tM)\) is
+independent of \(M\), by dilation of the polytope from the origin.
+Imposing the external constraints weights \(M\) by a nonincreasing
+function \(g_t(m)\), the average over \(Y\) of the volume available to
+the other coordinates with \(F_{D_x}=tmY\).
+
+This weight is nonconstant. With positive probability \(Y_{d_0}>1/2\).
+Place all coordinates of \(I_x\) in \((t/8,t/4)\) and all coordinates of
+\(U_x\) in \((t,1)\), respecting their internal orders. A set of positive
+volume is then available for \(m<1/8\) and excluded for \(m>1/2\) by
+the comparison \(d_0<i_0\). It follows that
+\(\E(Q/t\mid X=t)<d/(d+1)\) for all \(0<t<1\). As \(t\) decreases to
+zero the external upper constraints on \(D_x\) disappear almost everywhere
+and the limiting external volume is positive. Dominated convergence gives
+\(\lim_{t\downarrow0}\E(Q/t\mid X=t)=d/(d+1)\). This proves the claim.
+
+For a nonconstant increasing density ratio and strictly positive base
+density, \(U(t)>0\) at every interior \(t\). The bound
+\(U(t)\ge(a-1)_+Bb\) is then strict when \(a\le1\). When \(a>1\)
+it is strict because \(\PP(X^+>t)>t\PP(X>t)/h\).
+Thus Lemma~\ref{lem:stein} is strict on the entire open interval.
+The same conclusion follows by duality if \(i_0<u_0\) for
+\(i_0\in I_x\), \(u_0\in U_x\). These exhaust the possible external
+comparisons. In the differential comparison an interior zero of
+\(C_X-C_Z\le0\) would be a maximum with nonpositive operator value,
+contradicting strictness. This completes Theorem~\ref{th:main}.
+
+\section{Ranks and sharp deviation exponents}\label{sec:ranks}
+
+For \(0<h,t<1\) write
+\[
+    I_h(t)=h\log(h/t)+(1-h)\log((1-h)/(1-t)).
+\]
+\begin{corollary}\label{cor:tails}
+For \(t>h\), \(\PP(X\ge t)\le\exp(-I_h(t)/c)\).
+For \(t<h\), \(\PP(X\le t)\) satisfies the same bound.
+\end{corollary}
+\begin{proof}
+For \(0<z<1\), the convex test \(v\mapsto(1-zv)^{-1/c}\) and the
+beta moment formula give
+\[
+ \E(1-zX)^{-1/c}\le \E(1-zZ)^{-1/c}=(1-z)^{-h/c}.
+\]
+The identity follows by expanding in powers of \(z\) and cancelling
+the rising factorials. For \(t>h\) use Markov's inequality and set
+\(z=(t-h)/(t(1-h))\). This gives the asserted exponent. For \(t<h\)
+apply the result to \(1-X\).
+\end{proof}
+
+Let \(K\) be the rank of \(x\) in a uniform linear extension of an
+\(n\)-element poset. Put \(N=n+1\), \(H=\E K=Nh\), and
+\(w=\win_P(x)=N\Win_P(x)\). Equivalently, \(w\) is the expected
+difference between the earliest successor rank and the latest
+predecessor rank, with sentinels at \(0,N\). Conditional on \(K=k\),
+\(X\sim\Beta(k,N-k)\) by the order-statistic representation.
+Taking conditional variances gives
+\[
+ \Var X=\frac{\Var K}{N(N+1)}+\frac{h(1-h)}{N+1}.
+\]
+Substituting \eqref{eq:variance} yields the sharp rank bound
+\[
+             \Var K\le H(N-H)\frac{w-2}{2N+w}.
+\]
+
+For \(k/N>h\) we also have
+\begin{equation}\label{eq:discretetail}
+    \PP(K\ge k)\le \exp\!\left[-\frac{2N}{w}I_h(k/N)\right].
+\end{equation}
+Indeed \(K/N=\E[X\mid K]\), so conditional Jensen gives
+\(K/N\cx X\cx Z\). The same convex test and optimization as in
+Corollary~\ref{cor:tails} apply directly. The left tail follows by
+order reversal.
+
+Both exponents are optimal at each fixed pair \(0<h_0<t<1\).
+Take the \(j_m\)-th element of an \(m\)-element chain, with
+\(j_m/(m+1)\to h_0\). Then \(c=1/(m+1)\) and the exact continuous
+right tail equals \(\PP(\operatorname{Bin}(m,t)\le j_m-1)\).
+Stirling's formula gives
+\[
+        \lim_{m\to\infty}c\log\PP(X\ge t)=-I_{h_0}(t).
+\]
+For the discrete assertion add a disjoint chain of \(m^2\) elements.
+The original coordinate has the same law and the same \(c\). Given
+\(X\), the number of new elements below it is \(\operatorname{Bin}(m^2,X)\),
+since the new chain consists of independently sampled uniform order
+statistics. Thus \(K=j_m+\operatorname{Bin}(m^2,X)\) conditionally on
+\(X\). For every fixed \(\eta>0\), the probability of
+\(|K/N-X|>\eta\) is at most \(2\exp(-c_\eta m^2)\) for all large \(m\),
+by the binomial Chernoff bound. Squeezing between the tails at
+\(t-\eta\) and \(t+\eta\), then letting \(\eta\) decrease to zero, gives
+the same limit for \(c\log\PP(K/N\ge t)\). These examples have width
+two. Reversal gives sharpness throughout the lower tail.
+
+\section{Fixed coordinates and interlacing arrays}
+
+First, Lemma~\ref{lem:stein} gives the weighted Poincar\'e inequality
+\begin{equation}\label{eq:poincare}
+   \Var(g(X))\le c\,\E\big[X(1-X)g'(X)^2\big].
+\end{equation}
+Indeed, for an absolutely continuous \(g\), write the variance as the
+integral of \((g(v)-g(u))^2 f(u)f(v)\) over \(u<v\). Bound the square by
+\((v-u)\int_u^v g'(t)^2\,dt\) and interchange integrals. The multiplier
+of \(g'(t)^2\) becomes
+\(\int_{u<t<v}(v-u)f(u)f(v)\,du\,dv=\tau(t)f(t)\).
+For \(g(t)=t\) and a chain there is equality.
+
+\begin{corollary}\label{cor:marked}
+Fix the coordinates of a subset \(A\subseteq P\) at values
+\(p_a\in[0,1]\) that satisfy the strict order on comparable marked
+elements. Assume the resulting polytope has positive volume in the
+coordinates outside \(A\). For its uniform measure, each free
+coordinate satisfies the beta convex comparison of
+Theorem~\ref{th:main}, the deviation bounds of Corollary~\ref{cor:tails},
+and \eqref{eq:poincare}, with \(h,c\) evaluated in the marked polytope.
+\end{corollary}
+
+\begin{proof}
+At each \(a\in A\) adjoin \(\lfloor mp_a\rfloor\) new elements below
+\(a\) and \(\lfloor m(1-p_a)\rfloor\) above it, imposing only these
+comparisons and their transitive consequences. Conditional on all
+original coordinates, integration over the new coordinates multiplies
+the volume by the product of
+\(F_a^{\lfloor mp_a\rfloor}(1-F_a)^{\lfloor m(1-p_a)\rfloor}\).
+Each new comparison involving a free original coordinate factors through
+an original marked point. Its original window endpoints thus remain
+the endpoints in the augmented poset.
+
+The normalized one-dimensional weights on \([0,1]\) are beta
+densities converging weakly to point masses at \(p_a\), including the
+endpoint cases. For a continuous function of the original coordinates,
+its integral over the free-coordinate slice is continuous at the
+prescribed marking: the indicators of the defining inequalities converge
+pointwise except on finitely many hyperplanes of free coordinates.
+Comparisons between marked points hold in a neighborhood relative to
+the cube by the strictness hypothesis. The slice volume is positive,
+so dividing the weighted integral by its normalization gives convergence
+to the uniform marked law. This applies in particular to the coordinate
+and its continuous window length, giving convergence of \(h,c\), with
+\(c>0\) in the limit. The positive-part convex tests pass to the limit,
+as does \eqref{eq:poincare} first for continuously differentiable \(g\).
+The latter extends to absolutely continuous \(g\) with finite energy
+by truncating the derivative and approximating in the weighted
+\(L^2\) norm (or by the same integral proof on the limiting slice).
+\end{proof}
+
+For instance, let \(M=V\operatorname{diag}(\lambda_1,\dots,\lambda_m)V^*\)
+where \(V\) is Haar unitary and \(\lambda_1<\cdots<\lambda_m\).
+Normalize the spectral interval affinely to \([0,1]\).
+The eigenvalues of all leading principal minors form an interlacing
+array, uniform on the Gelfand--Tsetlin polytope with its top row fixed
+\cite{Baryshnikov}. Interlacing inequalities are order inequalities,
+so Corollary~\ref{cor:marked} applies to each eigenvalue below the
+top row. Its window is the interval allowed by the adjacent rows when
+the other entries are fixed. Thus the mean eigenvalue and the mean
+length of this interval determine a beta bound on all convex losses at
+finite matrix size.
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed this research. GPT-6.2 Astra and
+GPT-6.2 Sol developed and reviewed the proofs and drafted the manuscript.
+The models also checked the discrete variance inequality and its equality
+cases by exact enumeration of small posets.
+
+\begin{thebibliography}{9}
+\bibitem{AK} M. Aires and J. Kahn, \emph{Balancing extensions in posets
+of large width}, \href{https://arxiv.org/abs/2509.11549}{arXiv:2509.11549}, 2025.
+\bibitem{Baryshnikov} Yu. Baryshnikov, GUEs and queues,
+\emph{Probab. Theory Related Fields} \textbf{119} (2001), 256--274.
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre,
+Correlation inequalities on some partially ordered sets,
+\emph{Comm. Math. Phys.} \textbf{22} (1971), 89--103.
+\bibitem{OW} J. Kahn (joint work with M. Aires), More on balancing
+extensions, in
+\emph{Combinatorics}, Oberwolfach Report 1/2026, Conjecture~10, p.~38.
+\href{https://doi.org/10.4171/OWR/2026/1}{doi:10.4171/OWR/2026/1}.
+\bibitem{Stanley} R. P. Stanley, Two poset polytopes,
+\emph{Discrete Comput. Geom.} \textbf{1} (1986), 9--23.
+\end{thebibliography}
+\end{document}

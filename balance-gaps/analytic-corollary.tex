@@ -1,0 +1,44 @@
+\begin{corollary}\label{cor:hand}
+Every finite width-two poset outside $\mathcal E$ has
+$\delta(P)\ge15/43$ by rank inequalities alone.
+\end{corollary}
+\begin{proof}
+Take a nonexceptional indecomposable summand and suppose its balance
+constant satisfies $b<15/43$. Use the notation and bounds in the proof
+of Lemma~\ref{lem:seed}. When $w=0$, that proof gives
+$15-42s\le 9f\le b$ and $s\le b$, contradicting $b<15/43$.
+When $w>0$, we have $P_4=4w+9f+14g\ge1-b$,
+$0\le g\le f\le w$, $p=5q$ and $w=t-e$.
+Apply Lemma~\ref{lem:suffix} along the \(A\)-chain starting at
+\(I_{23}\). Since \(r_{23}=q-e>0\) and \(r_{33}=e-f\), this gives
+\[
+                         g\le\frac{(e-f)^2}{q-e}.
+\]
+Put
+\[
+ \eta=\frac{28}{43},\qquad \tau=\frac{15}{172},\qquad
+ \rho=\frac{28}{215},\qquad \omega=\frac{23}{860}.
+\]
+Here \(P_4\ge\eta,\ q\ge\rho,\ t=(1-p)/4\le\tau\), and
+\(w=t-e\le\tau-(1-2b)/5\le\omega\).
+The bounds \(P_4\le27w,\ P_4\le4w+23f,\ P_4\le13w+14g\) give
+\[
+ \eta/27\le w\le\omega,\qquad
+ f\ge(\eta-4w)/23,\qquad g\ge(\eta-13w)/14 .
+\]
+Since \(e-f=t-w-f\ge0\) and \(q-e=q-t+w\ge\rho-\tau+w>0\),
+these inequalities require
+\[
+ \Phi(w):=
+ \frac{(\tau-\eta/23-19w/23)^2}{\rho-\tau+w}
+ -\frac{\eta-13w}{14}\ \ge\ 0 .
+\]
+The function is convex: the second derivative of
+\((a+cy)^2/(d+y)\) is \(2(a-cd)^2/(d+y)^3\).
+Its two endpoint values are
+\[
+ \Phi(28/1161)=-\frac{3601}{2413332},\qquad
+ \Phi(23/860)=-\frac{216091}{95537400}.
+\]
+Thus \(\Phi(w)<0\) throughout the interval, a contradiction.
+\end{proof}

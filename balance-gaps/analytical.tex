@@ -1,0 +1,197 @@
+\section{Analytic reduction to the first seven ranks}
+
+Set $U=0.348843$ for the preliminary estimates.
+
+For a cover by two chains $A=(a_i)$ and $B=(b_j)$, let $I_{ij}$ denote
+the union of their prefixes of lengths $i,j$. Set $r_{ij}=e(P-I_{ij})/e(P)$
+if $I_{ij}$ is an ideal and set it to zero for an illegal or nonexistent
+prefix. Here $e(P)$ denotes the number of linear extensions. A legal
+ordering of $I_{ij}$ is the beginning of a uniform random extension with
+probability $r_{ij}$. At any proper ideal, the two possible next steps give
+$r_{ij}=r_{i+1,j}+r_{i,j+1}$. Appending a specified legal step also shows
+that the continuation count cannot increase.
+
+Write $[l_k,u_k]$ for the possible numbers of $A$-elements in an ideal of
+size $k$. The possible counts fill an interval, since linear extensions
+are connected by adjacent swaps of incomparable elements. Each endpoint
+increases by zero or one at each step. Indeed, every ideal of size $k$
+extends to one of size $k+1$, and every ideal of size $k+1$ contains one
+of size $k$. The event $a_i\prec b_j$ is precisely that the $A$-count at
+rank $i+j-1$ is at least $i$.
+
+When $b=\delta(P)<1/2$, there is an extension that orders every pair in
+its majority direction. To see this, let $s_i$ be the number of $B$-elements
+before $a_i$. The medians of the $s_i$ are unique because no pair has
+probability $1/2$. They are nondecreasing and each lies in the feasible
+interval for its $a_i$. A nondecreasing list in these intervals specifies
+a legal extension, and the list of medians orders every pair in its majority
+direction. Let $m_k$ be its $A$-count at rank $k$.
+
+Lemmas~\ref{lem:hazard} and~\ref{lem:suffix} will be applied to the rank
+of an individual element and to successive continuation counts in a row
+or column of the grid, respectively.
+
+\begin{lemma}\label{lem:seed}
+Suppose $P$ is ordinal-sum indecomposable of width two, is different from
+$C_2\sqcup C_1$, and has $b=\delta(P)<U$. There is a two-chain
+cover in which $r_{40}=r_{13}=0$ and the first four triples $(l_k,u_k,m_k)$
+are $(0,1,1),(1,2,1),(1,3,2),(2,3,2)$. The next three triples satisfy
+\[
+\begin{array}{c@{\qquad}ccc}
+ & k=5 & k=6 & k=7\\
+w:=r_{41}>0 &(2,4,3)&(2,*,3)&(*,*,4)\\
+w=r_{41}=0 &(2,3,3)&(3,4,3)&(3,*,4).
+\end{array}
+\]
+The stars leave the indicated coordinates free subject to the interval
+and step conditions. In the first branch $r_{24}>0$. In the second branch
+$r_{24}=0<r_{34}$.
+\end{lemma}
+
+\begin{proof}
+If one chain of a cover is a singleton, indecomposability makes it
+incomparable with the entire other chain. Its uniform insertion gives
+$\delta(P)\ge2/5$ except for $C_2\sqcup C_1$. Otherwise Sah's initial
+classification applies \cite[Lemmas~3.1--3.2 and Figure~6]{Sah}. The
+classification uses $b<2/5$, and the bounds in Cases 1--8 are all at
+least $9/25$. In Case~9 the majority order begins $a_1,b_1,a_2,b_2$,
+with $a_1\parallel b_1$, $a_2\parallel b_1,b_2$, and $a_1<b_2$.
+Set
+\[
+\begin{gathered}
+ s=r_{01}=r_{11},\quad a=r_{20}=1-2s,\quad q=r_{12},\quad
+ c=r_{21}=s-q,\quad d=r_{22},\\
+ t=r_{30}=a-c,\quad h=r_{31}=c-d,\quad e=r_{32},\quad
+ p=\Pr(b_2\prec a_3)=2q+3d.
+\end{gathered}
+\]
+For $a_3$ absent take $p=1$, with the same prefix count. Counting the
+majority and minority choices gives $s\le b$, $2q\le b$, and $p\ge1-b$.
+Also $d\le q$ by appending $a_2$, and $ad\le c^2$ by row log-concavity.
+For the formula for $p$, take $b_2$ from $I_{11}$ or $I_{21}$, with
+respectively two or three prefix orders. Thus $p\le5q$. We obtain
+\[
+\begin{aligned}
+ t&=1-3s+q\ge(6-16b)/5>0.0837,\\
+ h&=s-(p+q)/3\le(7b-2)/5<0.0884,\\
+ d&\ge(1-2b)/3>0.1007.
+\end{aligned}
+\]
+In particular $a_3$ exists. If $q\le71/500$ then $p\le0.71$. Otherwise
+$p\le 2q+3(U-q)^2/(1-2U)$, whose maximum on $[71/500,U/2]$
+is less than $0.71$ by convexity and substitution at the endpoints.
+
+The probabilities that $a_3$ has rank three, has rank five, or has rank
+at least five are $t,5e,p$, respectively. The factor five counts all
+orders of $I_{22}$ except the word beginning with $b_1,b_2$.
+The rank hazard inequality gives $5e\ge tp$, while row log-concavity
+gives $te\le h^2$. Consequently, if $b_3$ is present,
+\[
+ \Pr(a_3\prec b_3)=1-p+5e\ge1-p+tp
+ \ge1-0.71(1-0.0837)>U.
+\]
+If $b_3$ is absent, the same expression is one. In either case it follows
+that $5e\ge p-b\ge1-2b$. Since $e\le h^2/t<d$, the identity
+$r_{23}=d-e>0$ shows $b_3$ is present, and $I_{33}=I_{23}\cup I_{32}$
+is an ideal. Put
+\[
+ v=r_{40}=t-h,\quad w=r_{41}=h-e,\quad f=r_{42},\quad g=r_{43}.
+\]
+The next-step identities give $r_{33}=e-f$, $r_{24}=d-2e+f$, and
+$r_{34}=e-f-g$ whenever $I_{33}$ is proper.
+
+Let $N_{ij}$ count legal orders of $I_{ij}$, with zero for an illegal
+or missing prefix. We have $N_{30}=1$, $N_{31}=4$, $N_{22}=5$, and
+$N_{32}=9$. Here $b_1$ is incomparable with the first three $A$-points,
+since it is minimal and $I_{30}$ is legal. By the last-step recurrence,
+$N_{23}=5+N_{13}$ and $N_{33}=14+N_{13}$, where $N_{13}$ is two if
+$I_{13}$ is legal and zero otherwise.
+
+Whenever $a_4$ exists, put $P_j=\Pr(a_4\prec b_j)$ and append the virtual
+value $P_{|B|+1}=1$. The increment is
+$P_{j+1}-P_j=N_{3j}r_{4j}$, including the final increment. If $P_j\le b$
+and every remaining increment is less than $1-2b$, the first value above
+$b$ lies in $(b,1-b)$ and is a real comparison, a contradiction.
+
+\paragraph{Excluding $v>0$.}
+In this case $a_4$ exists and $g\le f\le w\le v$ by appending $B$-steps
+from $I_{40}$. If $r_{24}=0$, then $f=2e-d\le h-e$, giving
+$3f\le2h-d=2s-p\le3b-1$. If $b_4$ exists, its absence from the legal
+continuations of $I_{23}$ implies $a_3<b_4$. Therefore $N_{3j}\le16$ for
+$j\ge3$, since any legal order of $I_{3j}$ is one of $I_{33}$ followed by
+$b_4,\ldots,b_j$. The increments from $P_2\le b$ are at most $16f$, also
+for $j=2$ since $N_{32}=9$. This contradicts $16(b-1/3)<1-2b$.
+
+If $r_{24}>0$, then $I_{34}=I_{30}\cup I_{24}$ is legal and
+$r_{24}\ge r_{34}$. Thus $3e\le d+2f+g$ and
+$M:=d+3h-6e\ge3(w-f)+(f-g)$. Counting by the number of $B$-points
+before $a_4$ gives $P_4=v+4w+9f+N_{33}g$. Hence
+\[
+ P_4\le v+29w\le6v+24w=6-6p-24e\le(78b-24)/5<1-b.
+\]
+For the other direction,
+\[
+\begin{aligned}
+ P_4&\ge v+27w-23(w-f)-14(f-g)\ge v+27w-14M,\\
+ v+27w-14M-\tfrac{19}{5}(v-w)
+ &= -\tfrac{14}{5}+\tfrac{28}{15}(5q-p)+\tfrac{266}{5}e.
+\end{aligned}
+\]
+Since $5q\ge p$ and $5e\ge1-2b$, this gives
+$P_4\ge(196-532b)/25>b$. The two strict estimates use $83U<29$ and
+$557U<196$. This also contradicts the definition of $b$.
+
+\paragraph{The two branches with $v=0$.}
+Now $t=h$ gives $p=4s-1+2d$, and therefore $d\ge1-5b/2>b/3$.
+If $r_{13}>0$, appending $a_2$ gives $q-d=r_{13}\ge r_{23}=d-e$.
+Together with $e\le h=s-q-d$, this would imply $3d\le s\le b$.
+Thus $r_{13}=0$ and
+\[
+ d=q,\qquad p=5q,\qquad s=(1+3q)/4,\qquad t=h=(1-p)/4.
+\]
+
+If $w>0$, $a_4$ exists and $g\le f\le w$. The increment argument for
+$r_{24}=0$ above uses just this monotonicity along the fourth row from
+$I_{41}$, so $r_{24}>0$. Also
+\[
+ P_3=4w+9f\le13w\le13(13b-4)/20\le b,
+\]
+by $w=t-e\le b/4-(1-2b)/5$ and $U<52/149$.
+We claim that $P_4=4w+9f+14g\ge1-b$. If $r_{25}=0$, an existing $b_5$
+must follow $a_3$. Also $a_2<b_3$, since $I_{12}$ is legal and $I_{13}$
+is illegal. Hence $N_{24}=5$ and $N_{34}=N_{33}+N_{24}=19$, and legal
+$I_{3j}$ for $j\ge4$ have $N_{3j}=19$. If $P_4\le b$, then $27g\le b$
+and all the subsequent increments are at most $19g\le19b/27<1-2b$.
+If $r_{25}>0$, appending $a_3$ gives $r_{25}\ge r_{35}$. Recursion
+gives $r_{25}=q-3e+2f+g$ and $r_{35}=e-f-g-r_{44}$, with $r_{44}\le g$.
+It follows that $3(f+g)\ge4e-q$ and
+$P_4\ge4(t-e)+9(f+g)\ge1-8b/5>b$, using $5e\ge5q-b$.
+Both alternatives prove the claim.
+
+If $w=0$, then $e=t$ and $r_{24}\ge0$ gives $9f\ge18t-9q=15-42s>0$,
+so $a_4$ exists. Column log-concavity gives $qf\le e^2$. Since
+$q\ge(1-b)/5$ and $e\le b/4$, we have
+\[
+ P_3=9f\le45b^2/[16(1-b)]<1-b,
+\]
+so $9f\le b$. The counts $r_{4j}$ are nonincreasing from the legal
+$I_{42}$ onward. Therefore
+\[
+ r_{24}=q-2t+f\le(43b-15)/9<0.00003,\qquad
+ r_{34}=t-f-g\ge t-2b/9>0.006 .
+\]
+If $r_{24}>0$ then $r_{24}\ge r_{34}$, a contradiction. Thus $r_{24}=0$,
+$b_4$ exists, and $P_4=9f+14g$. If $P_4\le b$, the lower bound for $9f$
+implies $14g\le43U-15<1-2U$. But from $j=4$ onward all legal $I_{3j}$
+have $N_{3j}=14$ because $a_3<b_4$. The increments are at most $14g$,
+a contradiction. Hence $P_4\ge1-b$ in this branch as well.
+
+The supports at ranks one through five follow from the legal ideals
+already identified and from $r_{40}=r_{13}=0$. At rank six the lower
+endpoint is two if $r_{24}>0$ and three otherwise. In the latter case it
+has upper endpoint four because $I_{42}$ is legal and $I_{41}$ is illegal.
+At rank seven of that branch, $r_{34}>0=r_{24}$ gives lower endpoint three.
+The first four majority counts are those of Case~9. The majority relations
+$a_3\prec b_3$, $b_3\prec a_4$, and $a_4\prec b_4$ then give the next three
+counts $3,3,4$, by the rank test for a comparison. This proves the table.
+\end{proof}

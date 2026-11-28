@@ -1,0 +1,229 @@
+\section{Rigidity at the ends of a one-point extension}
+\label{sec:deletion-ends}
+
+\begin{theorem}
+\label{thm:deletion-ends}
+Let \(P\) be a finite poset of width three that is indecomposable as an
+ordinal sum, and let \(Q=P-x\) have width two. Suppose \(n=|P|\ge 15\) and
+\[
+ b=\delta(P)<\lambda=\frac{5\sqrt{17}-3}{52}.
+\]
+The sets \(D=\{y:y<x\}\) and \(U=\{y:x<y\}\) each have at most three
+elements. Fix any partition of \(Q\) into two chains
+\(A=(a_1<a_2<\cdots)\) and \(B=(b_1<b_2<\cdots)\). If \(|D|\ge 2\),
+one can name the chains so that \(a_1,b_1\) are the two minimal elements
+of \(P\), and \(b_1\) is the only element incomparable with \(a_1\).
+More precisely, the following hold.
+\begin{enumerate}
+\item If \(|D|=2\), then \(D=\{a_1,a_2\}\) or \(D=\{a_1,b_1\}\).
+\item If \(|D|=3\), then \(D=\{a_1,a_2,b_1\}\),
+      \(b_1\parallel a_2\), and \(\{a_3,b_2,x\}\) is an antichain.
+\end{enumerate}
+The dual statements hold for \(U\).
+\end{theorem}
+
+\begin{proof}
+Write \(d=|D|\), \(u=|U|\), and \(v=1-2b\). We use \(\prec\) for the
+order in a linear extension. Since \(b<1/e\), the mean-rank order is a
+linear extension in which every pair occurs in its majority
+direction \cite[Corollary~2.2]{ACPP}. Project this extension onto \(Q\).
+For chain prefix lengths \(i,j\), write
+\[
+ I_{ij}=\{a_1,\ldots,a_i,b_1,\ldots,b_j\},\qquad
+ r_{ij}=\frac{e(P-I_{ij})}{e(P)}.
+\]
+Set \(r_{ij}=0\) if a label is missing or \(I_{ij}\) is not an ideal
+of \(P\). Every legal prefix whose point set is \(I_{ij}\) has
+probability \(r_{ij}\).
+
+\paragraph{The first two steps.}
+Suppose \(d\ge 2\), so that the first two elements of every extension
+lie in \(Q\). The minimal elements of \(P\) and \(Q\) coincide. Indeed,
+any strict successor of \(x\) already has a predecessor in \(D\) in
+\(Q\). A unique minimum would give an ordinal-sum decomposition,
+so there are exactly two minimal elements, one at the head of each
+chain. Exchange the chain names if necessary so that the majority
+projection starts with \(a_1\).
+
+Let \(k\) be the number of \(A\)-elements preceding \(b_1\) in that
+projection. In a uniform extension of \(P\), the event \(E_k\) of
+exactly \(k\) such elements preceding \(b_1\) has probability at
+least \(v\). Its two tails are each bounded by a single minority
+comparison, with a missing tail interpreted as zero. On \(E_k\),
+the full rank of \(b_1\) is either \(k+1\) or \(k+2\), according
+to the position of \(x\). For each fixed original rank, move \(b_1\)
+directly before any of \(a_1,\ldots,a_k\). It is minimal, so the
+move is legal. The original rank gives an inverse, and the label
+immediately following \(b_1\) distinguishes the \(k\) images. All
+images satisfy \(b_1\prec a_k\), a minority comparison. If \(k\ge3\),
+the heavier rank class alone gives probability at least \(3v/2>b\),
+a contradiction. If \(k=2\) and \(d\ge3\), then \(x\) cannot occur
+before \(b_1\) on \(E_k\), so the two images have total probability
+at least \(2v>b\). Thus the majority projection starts with
+\(a_1,b_1\) whenever \(d\ge3\). For \(d=2\), only the case \(k=2\)
+remains.
+
+We next show what follows whenever \(d\ge2\) and the majority
+projection starts with \(a_1,b_1\). The first two steps give
+\begin{equation}
+ r_{10}\ge1-b,\qquad r_{01}\le b,\qquad
+ r_{10}=r_{20}+r_{11},\qquad r_{01}=r_{11}+r_{02}.
+\end{equation}
+Also \(r_{11}\le r_{01}\). The probability that \(a_2\) precedes
+\(b_1\) is \(r_{20}\), because \(x\) cannot be inserted before
+both \(a_2\) and \(b_1\). Hence \(r_{20}\le b\), with the same
+inequality if \(a_2\) is missing. It follows that
+\begin{equation}
+ r_{01},r_{20},r_{11}\in[v,b],\qquad r_{02}\le 3b-1.
+ \label{eq:deletion-first-two-bounds}
+\end{equation}
+In particular, these bounds force \(b\ge1/3\).
+
+We claim \(r_{02}=0\). If \(r_{02}>0\), then \(b_1,b_2\) is a legal
+prefix. The event that exactly the majority number of \(A\)-elements
+precede \(b_2\) has probability at least \(v\), and fixes the full
+rank of \(b_2\) to one of two values. By the rank hazard inequality
+(Lemma~\ref{lem:hazard}) and \(r_{01}\ge v\),
+\[
+ \Pr(\operatorname{rank}(b_1)>6)\le (1-r_{01})^6\le(2b)^6.
+\]
+Restrict to extensions in the preceding event with \(b_1\) in one of
+the first six positions. Move \(b_1,b_2\) to the first two positions
+in that order. This is legal since \(I_{02}\) is an ideal. Each image
+has at most twelve preimages, since the two original ranks determine
+the preimage. Thus
+\[
+ r_{02}\ge \frac{v-(2b)^6}{12}>3b-1,
+\]
+contradicting \eqref{eq:deletion-first-two-bounds}. For the strict
+inequality, \(b<339/1000\) gives \(v>322/1000\),
+\((2b)^6<(17/25)^6<1/10\), and \(3b-1<17/1000\).
+
+If \(a_1\notin D\), then \(D\) consists only of \(B\)-elements and
+contains \(b_1,b_2\). Every predecessor of \(b_2\) would lie in
+\(D\) and hence be an earlier \(B\)-element, making \(I_{02}\)
+an ideal. Thus \(a_1<x\). If \(b_2\) exists and
+\(a_1\nless b_2\), its only predecessor in \(Q\) is \(b_1\).
+The relation \(x<b_2\) would give \(a_1<b_2\), so \(b_1,b_2\)
+would again be a legal prefix. Therefore \(a_1<b_2\) whenever
+\(b_2\) exists, and \(a_1\) is comparable with every point except
+\(b_1\). This also proves the two-point description of \(D\)
+whenever \(d=2\) and the majority projection starts with \(a_1,b_1\).
+
+\paragraph{At least three predecessors.}
+Suppose \(d\ge3\). The preceding argument applies, and the first
+three steps do not use \(x\). Put
+\[
+ t=r_{30},\qquad t'=r_{12},\qquad c=r_{21}.
+\]
+Then
+\begin{equation}
+ t+c=r_{20},\qquad t'+c=r_{11},\qquad |t-t'|\le b-v.
+ \label{eq:deletion-three-steps}
+\end{equation}
+The set \(I_{21}=I_{20}\cup\{b_1\}\) is an ideal, so \(c>0\).
+If \(t=t'=0\), the first three points always form \(I_{21}\),
+which gives an ordinal-sum decomposition. Indeed, any
+incomparable pair across this cut could occur in either order in a
+linear extension.
+
+Suppose \(t=0<t'\). The only possible ordered rank pairs for
+\((a_1,b_1)\) in the first three positions are
+\((1,2),(2,1),(1,3)\). On the event that \(b_2\) has its majority
+rank in the projection, with probability at least \(v\), the full
+rank of \(b_2\) has at most two possible values. Move
+\(a_1,b_1,b_2\) to the front in that order, which is legal since
+\(I_{12}\) is an ideal. The three original ranks determine the
+preimage, so \(t'\ge v/6>b-v\), contrary to
+\eqref{eq:deletion-three-steps}. If \(t'=0<t\), the possible ordered
+rank pairs for \((a_1,a_2)\) are \((1,2),(1,3),(2,3)\).
+Apply the same argument to \(a_3\) and move \(a_1,a_2,a_3\) to
+the front to obtain \(t\ge v/6>b-v\). Thus \(t,t'>0\).
+
+The third-rank atom of \(b_1\) is exactly \(c\), and the mass at
+ranks three and higher is \(r_{20}\). By Lemma~\ref{lem:hazard},
+\[
+ c\ge r_{01}r_{20}\ge v^2.
+\]
+Also \(\Pr(b_2\prec a_2)=2t'\), from the two legal orders of
+\(I_{12}\). Since \(2t'\le 2(b-v^2)<1-b\), the balance bound
+implies \(2t'\le b\).
+
+Suppose \(D\ne I_{21}\). After the first three points form \(I_{21}\),
+the only possible fourth choices are \(a_3,b_2\).
+The states \(I_{30},I_{12}\) already decide their comparison.
+Consequently
+\[
+ p_A=\Pr(a_3\prec b_2)=t+3r_{31},\qquad
+ p_B=\Pr(b_2\prec a_3)=2t'+3r_{22}.
+\]
+By inclusion of ideals and by the suffix log-concavity inequality
+(Lemma~\ref{lem:suffix}), applied along \(A\) from \(I_{01}\) and
+along \(B\) from \(I_{20}\), respectively,
+\[
+ r_{31}\le t,\qquad r_{22}\le t',\qquad
+ r_{31}\le c^2/r_{11},\qquad r_{22}\le c^2/r_{20}.
+\]
+If \(p_A\ge1-b\), then \(t\ge(1-b)/4\). Also
+\(t\le b/2+(b-v)<19/100\) and \(c\le b-t<18/100\).
+Since \(v>32/100\), these bounds give
+\(p_A\le t+3c^2/v<1/2<1-b\), a contradiction.
+
+If \(p_B\ge1-b\), then \(t'\ge(1-b)/5\). By
+\eqref{eq:deletion-three-steps},
+\[
+ p_B\le 2t'+\frac{3(b-t')^2}{v},
+ \qquad \frac{1-b}{5}\le t'\le\frac b2.
+\]
+The right side is convex in \(t'\). At \(t'=b/2\) it is
+\(b+3b^2/(4v)<1-b\), using \(b<339/1000\).
+At \(t'=(1-b)/5\) it is less than \(1-b\) exactly when
+\(26b^2+3b-4<0\), which holds for \(b<\lambda\).
+Again this is a contradiction. One of \(p_A,p_B\) must be at
+least \(1-b\), so \(D=I_{21}\).
+
+This proves that \(d=3\) whenever \(d\ge3\). Also \(r_{20}>0\)
+shows \(a_2\parallel b_1\). The positive probabilities \(t,t'\)
+show that \(a_3,b_2\) each can precede the other and can occur
+before \(x\). Neither lies in \(D\), so \(\{a_3,b_2,x\}\)
+is an antichain. Applying this argument to the dual gives
+\(u\le3\) and the dual three-point description.
+
+\paragraph{Two predecessors.}
+It remains to rule out \(d=k=2\) in the first-step argument.
+Write \(s_3,s_4\) for the masses on \(E_2\) at full ranks
+three and four of \(b_1\), respectively. Each rank class has
+two disjoint images in \(E=\{b_1\prec a_2\}\), obtained by
+moving \(b_1\) directly before \(a_1\) or \(a_2\).
+Call the two image unions \(H_3,H_4\). Thus \(s_3+s_4\ge v\),
+each \(s_i\le b/2\), and
+\begin{equation}
+ \Pr(E\setminus(H_3\cap H_4))\le 2b-2v.
+ \label{eq:deletion-two-rank-images}
+\end{equation}
+In particular \(s_4\ge v-b/2>0\). On the original rank-four
+event, the first three points are \(a_1,a_2,x\), in that order
+because \(d=2\). Thus \(D=\{a_1,a_2\}\). An extension in
+\(H_3\cap H_4\) that starts with \(b_1\) must have prefix
+\(b_1,a_1,a_2,x\). Upon deleting \(b_1\),
+the rank-three preimage fixes the first two remaining labels
+and the rank-four preimage fixes the third.
+
+Conditional on the prefix \(b_1,a_1,a_2\), the remaining
+extension is uniform. The remaining poset \(P'\) has \(n-3\)
+points and \(x\) is a minimal element with \(u\le3\) successors.
+By Lemma~\ref{lem:insertion-lower}, its probability of coming
+first is \(e(P'-x)/e(P')\le(u+1)/(n-3)\le1/2\).
+All extensions that start with \(b_1\) belong to \(E\), and
+moving \(b_1\) before \(a_1\) in the rank-three class shows
+\(r_{01}\ge s_3\). The left side of
+\eqref{eq:deletion-two-rank-images} is therefore at least
+\(r_{01}/2\ge(v-b/2)/2\). Hence
+\[
+ 6b-2=2b-2v\ge(v-b/2)/2,
+\]
+which gives \(b\ge10/29>\lambda\). This rules out the delayed
+second point, so the two-point description follows from the
+first-step argument. Applying the same argument to the dual
+finishes the proof.
+\end{proof}

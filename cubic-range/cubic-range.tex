@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{letterpaper,left=1.05in,right=1.05in,top=0.92in,bottom=0.90in}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sd}{sd}
+\title{A sharp cubic bound for rank ranges in random linear extensions}
+\author{Xiyu Chen}
+\date{28 November 2026}
+\hypersetup{pdfauthor={Xiyu Chen},pdftitle={A sharp cubic bound for rank ranges in random linear extensions}}
+\begin{document}
+\makeatletter
+\begin{center}
+{\LARGE\@title\par}\medskip
+{\large\@author\par}\smallskip
+{\@date\par}
+\end{center}
+\makeatother
+
+\begin{abstract}
+Let \(D\) be the maximum number of elements incomparable with one element
+of a finite poset, and let \(\sigma\) be the largest standard deviation
+of an element's rank in a uniform linear extension. We prove
+\(D\le C(1+\sigma)^3\) with an absolute constant. The exponent is sharp
+even at width two. The upper bound follows by comparing the colors in a short segment
+of an extension with a uniform shuffle of the same segment. For sharpness
+we realize a random walk above a concave floor as a two-chain extension.
+At each fixed width, the optimal number of comparisons involving a common
+element whose probabilities belong to any prescribed open subinterval
+of \((0,1)\) is of order \(D^{1/3}\) in the worst case.
+\end{abstract}
+
+\section{Range, variance and comparisons}
+Let \(P\) be a finite nonempty poset. Give each of its linear extensions
+the same probability, and write \(R_x\) for the rank of \(x\), starting
+at one. Set
+\[
+ D(P)=\max_{x\in P}|\{y:y\parallel x\}|,\qquad
+ \sigma(P)=\max_{x\in P}\sd(R_x),
+\]
+where \(x\parallel y\) denotes incomparability. The diameter of the
+support of \(R_x\) is exactly the number of elements incomparable with
+\(x\). Indeed, \(x\) can occur immediately after all its strict
+predecessors or immediately before all its strict successors. Thus \(D(P)\)
+measures the largest possible displacement of an element, whereas
+\(\sigma(P)\) measures the largest fluctuation under uniform sampling.
+The two maxima can have different witnesses.
+
+Aires and Kahn proved that \(D(P)\to\infty\) implies
+\(\sigma(P)\to\infty\) \cite[Theorem~1.3]{AKrange}. We determine the
+optimal power in this implication.
+
+\begin{theorem}\label{thm:range}
+There are absolute constants \(C,C'>0\) such that every finite nonempty
+poset satisfies
+\[
+ D(P)\le C(1+\sigma(P))^3.
+\]
+For every positive multiple \(n\) of \(64\), there is a width-two poset
+\(P_n\) on \(n\) elements with
+\[
+ D(P_n)=n/2-2,\qquad \sigma(P_n)\le C'n^{1/3}.
+\]
+\end{theorem}
+
+In particular, among posets with \(D(P)\ge d\), the smallest possible
+maximum rank standard deviation is of order \(d^{1/3}\) as
+\(d\to\infty\). For an individual element, a large range need not give
+large variance: the first element of either of two disjoint chains of
+equal length has bounded rank variance as their length grows
+\cite[\S1]{AKrange}.
+
+Write \(y\prec x\) for the event that \(y\) precedes \(x\) in the random
+extension, and fix \(0<a<b<1\). Let
+\[
+ N_{a,b}(x)=|\{y\ne x:a<\PP(y\prec x)<b\}|,\qquad
+ N_{a,b}(P)=\max_x N_{a,b}(x).
+\]
+The width of \(P\), denoted by \(w(P)\), is its largest antichain size.
+
+\begin{theorem}\label{thm:partners}
+For each fixed \(w\ge2\) and \(0<a<b<1\),
+\[
+ \inf_{\substack{w(P)\le w\\D(P)\ge d}}N_{a,b}(P)
+       \asymp_{w,a,b} d^{1/3}\qquad(d\to\infty).
+\]
+The lower bound holds with any element of largest rank variance as the
+common element. The examples in Theorem~\ref{thm:range} give the upper bound.
+\end{theorem}
+
+For instance, the interval may be \((0.49,0.51)\): the theorem counts the
+number of nearly even comparisons available at the \emph{same} element.
+Aires and Kahn's bounded-width balance theorem guarantees a comparison
+arbitrarily close to a fair one as \(D\) grows
+\cite[Theorems~1.3 and~1.5]{AKrange}.
+
+The proof of the cubic bound uses two scales. On ranks where a color has
+probability of order \(t\), the expected number of labels of that color
+crossing a given rank cut is \(O((1+\sigma)t)\), away from the ends of
+the interval. A uniform shuffle would create fluctuations of order
+\(\sqrt{Lt}\) on a block of length \(2L\). Comparing the two estimates
+forces the color probabilities to change across the block.
+Section~\ref{sec:universal} sums these changes over dyadic values of \(t\).
+Section~\ref{sec:construction} gives a matching family using an estimate
+of Ott and Velenik \cite{OV}. Section~\ref{sec:comparisons} counts
+comparison partners using rank log-concavity and the XYZ inequality.
+
+\section{The universal cubic bound}\label{sec:universal}
+Throughout this section \(s=\lceil\max(1,\sigma(P))\rceil\).
+For each \(z\), choose an integer \(c_z\) within \(2s\) of \(\E R_z\)
+with
+\[
+ \PP(R_z=c_z)\ge\alpha,\qquad \alpha=\frac{3}{4(4s+1)}.
+\]
+Such an integer exists by Chebyshev's inequality. The centers \(c_z\)
+may coincide. An interval of \(8s\) consecutive ranks contains the
+centers of at most \(22s\) labels: each such label has probability at
+least \(3/4\) to lie in the interval enlarged by \(4s\) positions at
+each end, and there are at most \(16s\) ranks there. We use the same
+bound for integer intervals extending beyond the poset's ranks.
+
+\subsection{What a shuffle changes}
+Color the elements of an order ideal zero and those of its complement
+one. Let \(X_j\) be the color at rank \(j\) and \(p_j=\E X_j\).
+An adjacent \(10\) must consist of incomparable elements. Swapping
+them pairs such extensions bijectively with those having an incomparable
+\(01\) in the same positions. Consequently
+\begin{equation}\label{eq:gradient}
+ d_j:=p_{j+1}-p_j
+  =\PP(\text{positions \(j,j+1\) contain comparable elements of different colors})
+  \ge0.
+\end{equation}
+For either choice of color, write \(N_T\) for its count on a set \(T\)
+of ranks.
+
+\begin{lemma}\label{lem:shuffle}
+Let \(J=[u,v]\) be a rank interval of length \(h\), and let
+\(\widetilde N_T\) be the count after uniformly permuting the colors in
+\(J\). For any rank set \(T\) and real \(z\),
+\[
+ \left|\E|\widetilde N_T-z|-\E|N_T-z|\right|\le h(p_v-p_u).
+\]
+\end{lemma}
+\begin{proof}
+For the transposition at \(j,j+1\), couple the color swap to the
+operation on extensions that swaps the two labels if they are incomparable
+and have different colors, and fixes the extension otherwise. This
+operation is an involution and preserves the uniform law. Its output
+agrees in color with the proposed swap except on the event
+in \eqref{eq:gradient}. The swap changes any subset count by at most one,
+so the difference of the two expectations is at most \(d_j\).
+Every permutation of \(J\) is a product of adjacent swaps using each
+edge at most \(h\) times, by bubble sort. Telescope the expectations
+along this product: previously applied permutations simply change the
+set \(T\) in the test function. Summing and then averaging over the
+permutations gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+Suppose \(J=[u,v]\) has length \(2L\) and \(t\le p_j\le1-t\) throughout
+\(J\), where \(0<t\le1/2\). For either color let \(K\) be its count on
+\(J\) and \(W\) its count on the left half. If
+\(\E|K-\E K|,\E|W-\E W|\le B\), with \(B\ge1\), and
+\(L=\lceil512 B^2/t\rceil\), then
+\[
+                         p_v-p_u\ge B/L.
+\]
+\end{lemma}
+\begin{proof}
+Let \(W'\) count that color on the left half after a uniform shuffle.
+Since \(2Lt\le\E K\le2L(1-t)\), the event
+\(\min(K,2L-K)\ge Lt\) has probability at least \(1-B/(Lt)\ge511/512\).
+Conditional on \(K\), generate the left half by pairing the \(2L\)
+sites uniformly at random and independently choosing one site from
+each pair. This gives a uniform \(L\)-subset. If \(U\) pairs are mixed,
+\(W'-K/2\) is half a sum of \(U\) independent uniform signs.
+The second and fourth moments of that sum are \(U\) and \(3U^2-2U\).
+Interpolation gives an absolute first moment at least \(\sqrt{U/3}\).
+The distribution is symmetric about \(K/2\), hence for any real \(z\)
+\(\E(|W'-z|\mid K,\text{pairing})\ge\sqrt{U}/(2\sqrt3)\).
+
+Writing \(m=\min(K,2L-K)\), we have \(U\le m\) and
+\(\E(U\mid K)=K(2L-K)/(2L-1)\ge m/2\).
+Thus \(\E(\sqrt U\mid K)\ge\sqrt m/2\), also for \(m=0\).
+Taking \(z=\E W\) gives
+\[
+ \E|W'-z|\ge(511/512)\sqrt{Lt}/(4\sqrt3)>3B.
+\]
+The unshuffled expectation is at most \(B\). Applying
+Lemma~\ref{lem:shuffle} with \(h=2L\) proves the inequality.
+\end{proof}
+
+\subsection{Counting labels near a rank cut}
+The estimate below uses only concentration of the individual ranks and
+the fact that each rank is occupied exactly once.
+
+\begin{lemma}\label{lem:cuts}
+Let \([u,v]\) be a rank interval on which the probability of a specified
+color is at most \(2t\), with \(\alpha\le t\le1/2\).
+There are absolute constants \(C_1,C_2\) with the following property.
+Discard \(H=\lceil C_1s/t\rceil\) ranks at each end. For each interval
+\(J\) in the remainder, its count of the specified color satisfies
+\(\E|N_J-\E N_J|\le C_2st\).
+\end{lemma}
+\begin{proof}
+Consider a cut between ranks \(k\) and \(k+1\) at either boundary of
+such a \(J\). Partition the integers on each side of the cut into
+successive intervals of \(8s\) sites, numbered \(j=0,1,\ldots\) starting
+at the cut. A label with center in interval \(j\ge1\) crosses the cut
+only if \(|R_z-\E R_z|\ge (8j-2)s\). Its crossing probability is
+therefore at most \(1/(36j^2)\).
+
+Put \(M=\lceil1/t\rceil+1\) and take \(C_1=24\).
+The first \(M\) intervals on each side, even after enlargement by \(4s\)
+at each end, lie in \([u,v]\). Each enlarged interval has expected
+occupancy of the specified color at most \(32st\). As each label
+centered in the original interval lands in its enlargement with
+probability at least \(3/4\), the original interval contains at most
+\(43st\) centers of that color. For \(j\ge M\) use instead the all-color
+bound \(22s\). On both sides together the expected number of crossings
+by labels of the specified color is at most
+\[
+ 86st\left(1+\sum_{j\ge1}\frac1{36j^2}\right)
+       +44s\sum_{j\ge M}\frac1{36j^2}\le Cst ,
+\]
+since \(\sum_{j\ge M}j^{-2}\le1/(M-1)\le t\).
+The count before the cut differs from the deterministic count of centers
+before it by at most the number of crossings. Subtract the counts at the
+two cuts bounding \(J\) and use
+\(\E|Y-\E Y|\le2\E|Y-z|\) for deterministic \(z\).
+\end{proof}
+
+\subsection{Summing the increase}
+Fix incomparable \(x,y\) and order them so that \(c_x\le c_y\). Color
+the principal ideal of \(y\) zero. Then \(p_{c_x}\ge\alpha\) and
+\(p_{c_y}\le1-\alpha\). By \eqref{eq:gradient},
+\(p_j\in[\alpha,1-\alpha]\) for \(c_x\le j\le c_y\).
+Divide this interval at \(p_j=1/2\), assigning ties to the first part.
+In either part group consecutive ranks according to the probability of
+the less frequent color: its value belongs to \([t,2t)\), with
+\(t=2^i\alpha\le1/2\), \(i\ge0\). Monotonicity makes each nonempty group
+an interval, and the total increase of \(p_j\) within it is at most \(t\).
+
+Trim both ends of a group as in Lemma~\ref{lem:cuts}. In the remainder
+take consecutive disjoint blocks of length \(2L\), where
+\(B=C_2st\) and \(L=\lceil512B^2/t\rceil\), leaving fewer than \(2L\)
+ranks at the end. Increase the absolute constant \(C_2\) if necessary so
+that \(B\ge1\), using \(s\alpha\ge3/20\). Lemma~\ref{lem:block} forces an
+increase of at least \(B/L\) per full block. There can be at most \(tL/B\)
+of them. Including the trimmed ranks, the length of the group is at most
+\begin{equation}\label{eq:group}
+ 2H+2L(1+tL/B)\ \le\ C\bigl(s/t+s^3t^2\bigr).
+\end{equation}
+Indeed \(L=O(B^2/t)\), and the two terms involving \(L\) are
+\(O(B^2/t+B^3/t)=O(s^3t^2)\). The same bound covers a group shorter
+than \(2H\). On either side of \(1/2\), the dyadic values satisfy
+\(\sum_t1/t\le2/\alpha\) and \(\sum_t t^2\le1/3\).
+Summing \eqref{eq:group} gives
+\[
+                         |c_x-c_y|=O(s/\alpha+s^3)=O(s^3).
+\]
+For a fixed \(x\), the centers of all its incomparable partners lie in
+an interval of length \(O(s^3)\). The bound of \(22s\) centers per \(8s\)
+sites shows there are \(O(s^3)\) such partners. This proves the upper
+bound in Theorem~\ref{thm:range}.
+
+\section{A matching family of width two}\label{sec:construction}
+Let \(n\) be a positive multiple of \(64\), write \(m=n/2\), and set
+\[
+                 q_u=u+\left\lceil\frac{u(m-u)}{4n}\right\rceil
+                 \qquad(0\le u\le m).
+\]
+On two chains
+\(A_1<\cdots<A_m\) and \(B_1<\cdots<B_m\), impose the additional
+relations
+\begin{equation}\label{eq:floorposet}
+                    A_{q_u}<B_{\,2u-q_u+1}
+\end{equation}
+whenever both subscripts belong to \([1,m]\), and take the transitive
+closure. Denote the poset by \(P_n\). A linear extension is a word with
+\(m\) letters of each type, the \(i\)-th letter of type \(A\) representing
+\(A_i\), and likewise for \(B\).
+
+If \(M_A(v)\) counts the \(A\)'s in the first \(v\) letters, the
+extensions are precisely the words satisfying
+\begin{equation}\label{eq:prefixfloor}
+                        M_A(2u)\ge q_u\qquad (0\le u\le m).
+\end{equation}
+For valid subscripts exactly one of the indicated \(A,B\) lies in the
+first \(2u\) letters, since the two subscripts sum to \(2u+1\). It is
+the \(A\) precisely when \eqref{eq:prefixfloor} holds at \(u\).
+To check the boundary convention, \(q_0=0\),
+\(q_m=m\), and the integer sequence \(q_u\) has increments in
+\(\{0,1,2\}\). Hence \(q_u\le\min(2u,m)\). An out-of-range subscript
+can only make \eqref{eq:prefixfloor} automatic.
+
+The word with all \(A\)'s first satisfies \eqref{eq:prefixfloor} and
+puts \(A_m\) at rank \(m\). A second word realizes \(M_A(2u)=q_u\) at
+every even rank by taking \(q_u-q_{u-1}\) letters \(A\) in the \(u\)-th
+pair. By the formula for \(q_u\), the last three
+values are \(q_{m-2}=m-1\), \(q_{m-1}=m\), \(q_m=m\).
+Use \(BA\) in the penultimate pair. This puts \(A_m\) at rank \(n-2\).
+Its rank range has diameter at least \(m-2\). Conversely, \(q_1=2\) and
+\(q_{m-1}=m\) give \(A_2<B_1\) and \(A_m<B_{m-1}\). Each label is
+therefore comparable with at least two labels on the opposite chain,
+so \(D(P_n)=m-2\) and \(w(P_n)=2\). For instance the \(64\)-element
+example has rank range \(30\) and largest rank standard deviation
+\(2.667905\) to six decimal places. The accompanying
+\texttt{check\_construction.py} counts extensions through each lattice
+step using both \eqref{eq:floorposet} and \eqref{eq:prefixfloor}.
+
+\subsection{Fluctuations of prefix counts}
+To obtain estimates uniform up to the first and last ranks of \(P_n\),
+we embed its word in the central half of a longer bridge.
+Put \(a=n/4\), \(b=3n/4\), \(h(t)=t(1-t)/4\) and \(H(j)=nh(j/n)\).
+Then \(H(a)=H(b)=3n/64\) is an integer and
+\(q_u=u+\lceil H(a+u)\rceil-H(a)\).
+Start with \(2n\) independent fair letters \(A,B\) and write
+\(S_j=\#\{A\text{ in the first }2j\text{ letters}\}-j\). This random
+walk has step probabilities \(1/4,1/2,1/4\) at \(-1,0,1\).
+Condition it on \(S_n=0\) and \(S_j\ge H(j)\) for all \(j\), and denote
+the resulting law of the underlying words by \(\mu\). We first show that
+\begin{equation}\label{eq:centralmoment}
+ \sup_{a\le j\le b}\E_\mu|S_j-H(j)|^4\le Cn^{4/3}.
+\end{equation}
+The increments are centered, aperiodic and irreducible on the integer
+lattice and have exponential moments of all orders. The floor has
+\(h''=-1/2\), vanishes at both endpoints, and its slopes lie in the
+compact subinterval \([-1/4,1/4]\) of the attainable tilted mean slopes
+\((-1,1)\). Thus Lemma~3.7 of Ott and Velenik \cite{OV} applies.
+Fix \(0<\beta<1/6\). For
+\(\lambda_0\le\lambda\le n^\beta\) it gives
+\[
+ \PP_\mu(S_j-H(j)\ge\lambda n^{1/3})
+                  \le\exp(-c\lambda^{3/2})
+\]
+when \(j\) is at distance at least \(r_0\sqrt\lambda\,n^{2/3}\) from
+both ends. Our whole central interval satisfies this condition for all
+large \(n\). Integrate the tail up to \(n^\beta\). Above this cutoff use
+the bound at the cutoff and the deterministic bound \(S_j-H(j)\le n\);
+the remaining contribution is \(O(n^4 e^{-c n^{3\beta/2}})\).
+This proves \eqref{eq:centralmoment}, with small \(n\) absorbed in \(C\).
+
+We now pin \(S_a=H(a)\) and \(S_b=H(b)\). These two conditions can hold
+simultaneously: \(j\mapsto\lceil H(j)\rceil\) itself is attainable
+by pairs of letters and joins the two prescribed endpoints \(0,0\).
+In the coordinatewise order on the prefix \(A\)-counts at \emph{all}
+times, the feasible words form a finite distributive lattice. Indeed
+the minimum and maximum of two count paths still have increments
+in \(\{0,1\}\) at the single-letter times and satisfy the same floor and
+endpoint conditions. The law \(\mu\) is uniform on this lattice, so it
+has positive association by the FKG inequality \cite{FKG}. The two pins
+together form a decreasing event because they are imposed at the floor.
+Hence conditioning on them can only decrease the expectation of the
+increasing function \((S_j-H(j))^4\).
+
+Given the pins, every allowed central word has the same number of
+completions, the product of the numbers of admissible left and right
+outer pieces. Its law is therefore uniform on the words of length \(n\)
+with the constraints \eqref{eq:prefixfloor}, exactly the extension law of
+\(P_n\). Set
+\[
+ f_A(v)=v/2+H(a+v/2)-H(a),\qquad f_B(v)=v-f_A(v)
+                    \quad(0\le v\le n),
+\]
+extending \(H\) to real arguments by its defining polynomial. Both
+functions increase from \(0\) to \(m\), with derivatives in
+\([3/8,5/8]\). For even \(v\), \(M_A(v)-f_A(v)\) is the walk height
+above its floor at time \(a+v/2\), and the \(B\)-count has the opposite
+error. A single-letter step changes each error by at most one. Thus
+\begin{equation}\label{eq:wordmoment}
+       \E|M_T(v)-f_T(v)|^4\le Cn^{4/3}
+       \qquad(T=A,B,\quad v=0,\ldots,n).
+\end{equation}
+
+\subsection{From counts to the rank of every element}
+Fix \(T_i\) in either chain and let \(r=f_T^{-1}(i)\). If
+\(R_{T_i}\le r-z\), then at \(v=\lfloor r-z\rfloor\) one has
+\(M_T(v)\ge i\) and \(f_T(v)\le i-3z/8\).
+If \(R_{T_i}>r+z\), then at \(v=\lfloor r+z\rfloor\) one has
+\(M_T(v)<i\) and \(f_T(v)\ge i+3(z-1)/8\).
+An event requiring a test time outside the word is empty. For \(z\ge2\),
+Markov's inequality and \eqref{eq:wordmoment} give
+\[
+ \PP(|R_{T_i}-r|>z)\le\min(1,Cn^{4/3}z^{-4}).
+\]
+Integrating \(2z\) times this tail, splitting at \(n^{1/3}\), gives
+\(\Var(R_{T_i})\le\E(R_{T_i}-r)^2\le Cn^{2/3}\), uniformly in \(T,i\).
+This completes the proof of Theorem~\ref{thm:range}.
+
+\section{How many comparisons share one element?}\label{sec:comparisons}
+We first relate the count of partners to an individual rank distribution.
+Write \(q_x=\max_i\PP(R_x=i)\) and \(s_x=\sd(R_x)\). By Stanley's
+log-concavity theorem \cite{Stanley} and the maximal-atom estimate for a
+log-concave integer law \cite[Proposition~2.3]{AKrange},
+\begin{equation}\label{eq:atom}
+                         q_x\asymp (1+s_x)^{-1}.
+\end{equation}
+The upper bound for \(q_x\) follows from \(s_x^2\le C/q_x^2\) and
+\(q_x\le1\); the lower follows by counting ranks within \(2(1+s_x)\)
+of the mean.
+
+\begin{lemma}\label{lem:onepoint}
+Suppose the elements incomparable with \(x\) have width \(d\ge1\). Then
+\[
+                    (1+N_{a,b}(x))q_x\ge(b-a)^{d^2}.
+\]
+\end{lemma}
+\begin{proof}
+Use the conditional XYZ argument of Aires and Kahn
+\cite[Theorem~2.6]{AKrange}, retaining the labels whose probabilities
+lie between the thresholds. Among the incomparable elements take
+\(L=\{y:\PP(y\prec x)\ge b\}\) and \(U=\{y:\PP(y\prec x)\le a\}\).
+They are respectively a down-set and an up-set within this induced
+poset. Write \(A=\max L\), \(B=\min U\), and \(\ell=b-a\). Both
+antichains have size at most \(d\). For \(u\in A,v\in B\),
+\(\PP(u\prec x\prec v)\ge b-a\) by the union bound.
+
+Suppose both \(A,B\) are nonempty. Conditioning on \(u\prec x\)
+amounts to adding that relation to \(P\). Shepp's XYZ inequality
+\cite{Shepp} in the resulting poset gives positive correlation for
+the events that \(x\) precedes any specified labels. It follows that
+\[
+ \PP(u\prec x\prec B)\ge
+ \PP(u\prec x)\prod_{v\in B}\frac{\ell}{\PP(u\prec x)}
+ \ge\ell^{|B|},
+\]
+where \(x\prec B\) means that \(x\) precedes every member of \(B\).
+Now condition on \(x\prec B\) and apply the dual inequality to \(A\).
+It gives
+\(\PP(A\prec x\prec B)\ge
+\PP(x\prec B)^{1-|A|}\prod_{u\in A}\PP(u\prec x\prec B)
+\ge\ell^{|A||B|}\).
+If just one side is empty, the original XYZ inequality gives probability
+at least \(b^{|A|}\) or \((1-a)^{|B|}\); if both are empty the event is
+certain. In all cases the probability is at least \(\ell^{d^2}\).
+On this event all of \(L\) precedes \(x\) and all of \(U\) follows it.
+Only the \(N_{a,b}(x)\) unassigned incomparable labels can affect its
+rank, which thus belongs to a fixed interval of \(1+N_{a,b}(x)\) ranks.
+\end{proof}
+
+There is also an upper bound independent of the width. Put
+\(s=1+\sigma(P)\) and \(\kappa=\min(a,1-b)>0\). For any partner \(y\)
+counted at \(x\), the rank difference \(R_y-R_x\) has standard deviation
+at most \(2s\) and takes both signs with probability at least \(\kappa\).
+Chebyshev's inequality gives
+\[
+                 |\E R_y-\E R_x|\le 2s/\sqrt\kappa.
+\]
+Each such \(y\) lies within \(2s\) of its own mean with probability at
+least \(3/4\). The enlarged interval of length
+\(4s/\sqrt\kappa+4s\) about \(\E R_x\) can accommodate at most its length
+plus one labels in each extension. Taking expectations gives
+\(N_{a,b}(x)\le C_{\kappa}s\).
+
+If \(w(P)\le w\), the incomparable neighborhood of \(x\) has width
+at most \(w-1\). For \(x\) of largest rank variance,
+Lemma~\ref{lem:onepoint} and \eqref{eq:atom} give
+\begin{equation}\label{eq:partners}
+ c(b-a)^{(w-1)^2}(1+\sigma(P))
+      \le 1+N_{a,b}(x)\le 1+N_{a,b}(P)
+      \le C_\kappa(1+\sigma(P)).
+\end{equation}
+If \(x\) has no incomparable neighbor its rank is deterministic, and
+the lower bound with this \(x\) is needed only when \(\sigma(P)=0\).
+Apply Theorem~\ref{thm:range} to the left side of \eqref{eq:partners}.
+For the other direction take the least multiple \(n\) of \(64\) with
+\(n\ge2(d+2)\) and use \(P_n\) on the right side. This proves
+Theorem~\ref{thm:partners}. Requiring width \emph{exactly} \(w\) gives
+the same order: place a \(w\)-element antichain entirely above \(P_n\).
+It contributes at most \(w-1\) partners at any of its elements.
+
+The partners at \(x\) can also give distinct comparison probabilities.
+They have width at most \(w-1\), so a chain contains at least a
+\(1/(w-1)\) fraction of them, by Dilworth's theorem \cite{Dilworth}.
+For two such partners \(y<z\), some extension has \(y\prec x\prec z\):
+adding those two relations creates no cycle. Hence
+\(\PP(y\prec x)>\PP(z\prec x)\) along the chain.
+
+\paragraph{The width-two estimate for short intervals.}
+At width two the interval length can also vary with \(d\).
+Uniformly for \(\eta\le a<b\le1-\eta\), where \(0<\eta<1/2\),
+\[
+ 1+\inf_{\substack{w(P)=2\\D(P)\ge d}} N_{a,b}(P)
+       \asymp_\eta 1+(b-a)d^{1/3}\qquad(d\ge1).
+\]
+For the lower bound use \eqref{eq:partners} with \(w=2\) together with
+the trivial lower bound one. For the upper bound list the incomparable
+neighbors of \(x\) as a chain \(y_1<\cdots<y_m\). Their number \(K\)
+preceding \(x\) is a deterministic translate of \(R_x\), and hence has
+log-concave masses \(u_i=\PP(K=i)\) with maximum \(q_x\).
+The comparison probabilities are \(T_i=\PP(K\ge i)\). For \(i\)
+at or to the right of a mode, \(u_i/T_i\ge q_x\): indeed
+\(T_i/u_i=1+\sum_{j\ge1}u_{i+j}/u_i\) is nonincreasing by log-concavity.
+To the left of the mode the reflected argument gives
+\(u_i/\PP(K\le i)\ge q_x\). Whenever \(a<T_i<b\), both tails at \(i\)
+are at least \(\eta\), so \(u_i\ge\eta q_x\).
+The eligible indices form an interval. Subtracting its last tail from
+its first gives \((N_{a,b}(x)-1)\eta q_x\le b-a\).
+By \eqref{eq:atom} this bounds \(N_{a,b}(P_n)\) by
+\(1+C_\eta(b-a)(1+\sigma(P_n))\), as required.
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed this research. GPT-6.2 Astra and
+GPT-6.2 Sol developed the cubic bound and the matching width-two
+construction and drafted the manuscript. The accompanying program checks
+the rank distribution of every element in finite instances of the
+construction by two exact counts.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{AKrange}
+M. Aires and J. Kahn,
+\emph{Variance vs.\ range for linear extensions, and balancing extensions
+in posets of bounded width}, 2025.
+\href{https://arxiv.org/abs/2510.26134}{arXiv:2510.26134}.
+\bibitem{Dilworth}
+R. P. Dilworth, A decomposition theorem for partially ordered sets,
+\emph{Ann. of Math. (2)} \textbf{51} (1950), 161--166.
+\bibitem{FKG}
+C. M. Fortuin, P. W. Kasteleyn and J. Ginibre,
+Correlation inequalities on some partially ordered sets,
+\emph{Comm. Math. Phys.} \textbf{22} (1971), 89--103.
+\bibitem{OV}
+S. Ott and Y. Velenik,
+\emph{Random walk conditioned to stay above a non-flat floor:
+curvature effects}, 2025.
+\href{https://arxiv.org/abs/2511.09280}{arXiv:2511.09280}.
+\bibitem{Shepp}
+L. A. Shepp, The XYZ conjecture and the FKG inequality,
+\emph{Ann. Probab.} \textbf{10} (1982), 824--827.
+\bibitem{Stanley}
+R. P. Stanley, Two combinatorial applications of the Aleksandrov--Fenchel
+inequalities, \emph{J. Combin. Theory Ser. A} \textbf{31} (1981), 56--65.
+\end{thebibliography}
+\end{document}

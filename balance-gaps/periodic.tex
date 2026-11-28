@@ -1,0 +1,148 @@
+\section{A periodic family attaining the infimum in the limit}
+\label{sec:periodic}
+
+Use the interval encoding \(2\Delta l+\Delta u\), starting at
+\([l_0,u_0]=[0,0]\). For a word \(W\), let \(W^\dagger\) reverse the
+letters and interchange \(1\) and \(2\). With
+\[
+ H=\mathrm{1312031201320132100333002132},\qquad
+ Q=\mathrm{03120132},\qquad S=\mathrm{0312},
+\]
+set \(W_m=HQ^mS\) for \(m\ge1\). The word \(W_m\,0\,W_m^\dagger\)
+prescribes two boundary paths with a common endpoint. Define \(P_m\)
+as the intersection of the two total orders encoded by these paths on
+chains of lengths \(33+8m\) and \(32+8m\). Its linear extensions are
+exactly the paths between the two boundaries. Every internal layer
+has at least two states, so \(P_m\) has width two and is indecomposable
+as an ordinal sum.
+
+\begin{proposition}\label{prop:family}
+The \(65+16m\) element posets \(P_m\) satisfy
+\[
+             \delta(P_m)-R=\Theta(\sigma^m),\qquad
+             \sigma=\frac{18}{(42+32z)^2}.
+\]
+For every \(m\ge1\) the only maximizing comparisons are the pair of
+chain minima and the pair of chain maxima.
+\end{proposition}
+
+\begin{proof}
+At a two-state layer write \(y\) for the high-to-low ratio of prefix
+counts and \(x\) for the high-to-low ratio of continuation counts.
+In low, high order, the forward column vectors after \(H\), first for
+all paths and then for those taking the low state at rank one, are
+\[
+ \binom{1998180}{1449492},\qquad \binom{697050}{505644}.
+\]
+Consequently the first low-state probability is
+\[
+             g(x)=\frac{697050+505644x}{1998180+1449492x}
+\]
+when the continuation ratio at the end of \(H\) is \(x\).
+The forward matrices of \(Q\) and \(S\) are
+\[
+  M_Q=\begin{pmatrix}42&27\\32&21\end{pmatrix},\qquad
+  M_S=\begin{pmatrix}5&3\\4&3\end{pmatrix}.
+\]
+The transpose of \(M_Q\) therefore sends the right continuation ratio
+to the left ratio \(F(x)=(27+21x)/(42+32x)\).
+
+For the rational bounds below, put
+\[
+ I=[725,768]/1000,\quad J=[644,649]/1000,\quad
+ J_H=[6472,6474]/10000,\quad J_C=[536,538]/1000.
+\]
+The initial ratio \(1449492/1998180\) belongs to \(I\), and
+\((32+21y)/(42+27y)\) maps \(I\) into itself. Write \(y_m\in I\)
+for the ratio after \(HQ^m\) and \(v_m=(4+3y_m)/(5+3y_m)\) for the
+ratio after \(HQ^mS\). At the layer just after the central step \(0\),
+reflection gives backward counts proportional to \((v_m,1)\). The
+step \(0\) thus gives backward counts \((1+v_m,1)\) on the preceding
+layer. The two ratios at the right and left ends of \(S\) are consequently
+\[
+ c_m=\frac{1}{1+v_m}\in J_C,\qquad
+ h_m=\frac{3+3c_m}{5+4c_m}
+       \in K:=\left[\frac{576}{893},\frac{769}{1192}\right]\subset J,
+\]
+respectively. All interval inclusions follow by evaluating
+the increasing or decreasing fractional linear maps at their endpoints.
+In particular \(F(J)\subset J_H\subset J\). The continuation ratio at
+the end of \(H\) is \(x_m=F^m(h_m)\in J_H\).
+
+We give the finite arithmetic check that \(\delta(P_m)=g(x_m)\).
+Write \(t_i,r_i\) for prefix and continuation counts on one layer.
+A cut after state \(j\) has probability
+\(p_j=\sum_{i\le j}t_i r_i/\sum_i t_i r_i\).
+Taking all proper nonempty initial segments on all layers gives the
+nonconstant cross-chain comparisons. For each word in the table,
+propagate prefix counts by \(t'_i=t_{i-1}+t_i\) and continuation
+counts by \(r_i=r'_i+r'_{i+1}\), setting entries outside a layer to
+zero. Use \((1,y)^{\mathsf T}\) and \((1,x)^{\mathsf T}\) as boundary
+vectors at the indicated interval endpoints; \(H\) starts with the
+single weight \(1\). The final column is
+\(\max_j\min\{\max_{\rm corners}p_j,\max_{\rm corners}(1-p_j)\}\),
+where \(j\) runs over the indicated cuts.
+\[
+\begin{array}{lcccc}
+\hline
+ \text{word and cuts} & \text{number} & y & x & \text{bound}\\
+\hline
+ H\ \text{except its first cut}&43&\text{--}&J_H&142268057/407858489\\
+ Q&12&I&J&157165/451784\\
+ S&6&I&J_C&221/644\\
+\hline
+\end{array}
+\]
+For each cut this bounds one fixed side at every corner. After
+multiplication by the positive total weight the resulting inequality
+is affine in each boundary ratio separately, so the bound holds on
+the whole rectangle. All three entries are below \(34883/100000\),
+whereas \(34884/100000<g(x)<1/2\) on \(J_H\).
+The layer immediately before the central step is the terminal layer
+of \(S\); the next layer and the entire right half are covered by
+reflection. This proves the claim about the maximizing comparisons.
+
+The two fixed points of \(F\) are
+\[
+ z=\frac{-21+3\sqrt{433}}{64},\qquad
+ z_-=\frac{-21-3\sqrt{433}}{64}.
+\]
+The compact interval \(K\) lies strictly between \(z_-\) and \(z\);
+indeed \(769/1192<646/1000<z\). The cross-ratio identity gives
+\[
+  \frac{z-x_m}{x_m-z_-}
+       =\bigl(F'(z)\bigr)^m\frac{z-h_m}{h_m-z_-},
+  \qquad F'(z)=\sigma\in(0,1).
+\]
+Since \(h_m\in K\) and \(x_m\in J_H\), both \(x_m-z_-\) and
+\((z-h_m)/(h_m-z_-)\) are bounded above and below by positive
+constants independent of \(m\). Thus \(z-x_m=\Theta(\sigma^m)\).
+Finally \(g'(x)=-670680/(1998180+1449492x)^2\), so the mean value
+theorem gives \(\delta(P_m)-g(z)=\Theta(\sigma^m)\), with \(g(z)=R\).
+\end{proof}
+
+The first two members give the following exact finite bounds. The same
+path recurrence, now run from the two singleton boundary layers of
+the full word, gives
+\[
+\begin{array}{rcc}
+\hline
+ |P_m| & e(P_m)& \delta(P_m)\\
+\hline
+ 81&2200472369054668800&13162174248109/37731007699840\\
+ 97&8654273223970738164480&106513841785271/305335160346024\\
+\hline
+\end{array}
+\]
+
+The shorter counterexample in the introduction uses the same reflection.
+Let $V=13120312013201321003$ and take the word $V\,3\,V^\dagger$.
+Applying the path recurrence above to this full word gives
+$1\,583\,915\,616$ extensions. The largest minority count is
+$552\,536\,892$, obtained at the pairs of chain minima and chain maxima.
+The resulting ratio $15348247/43997656$ is less than Sah's $\beta$.
+Another finite example uses $V=1312031201320132031201320312$ and
+the word $V\,0\,V^\dagger$. It has 57 elements and balance constant
+$236624677/678311920<\beta$. The accompanying independent check
+reconstructs the two defining total orders and counts linear extensions
+for both orientations of every pair.

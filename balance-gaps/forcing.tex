@@ -1,0 +1,240 @@
+\section{Forcing the periodic continuation}
+\label{sec:forcing}
+
+Use the interval words $H,Q$ of Section~\ref{sec:periodic} and the
+majority coordinate $m_k$ of Lemma~\ref{lem:seed}.
+When a layer contains two ideals, order them by increasing \(A\)-count.
+If their prefix counts are \(t_0,t_1\) and their continuation counts
+are \(r_0,r_1\), put \(y=t_1/t_0\) and \(x=r_1/r_0\). Both denominators
+are positive. We use the rational constants
+\[
+ a=224681,\quad d=644076,\quad c=a/d,\qquad
+ z_0=\frac{64728056468835}{10^{14}},\qquad
+ \mathcal Y=\left[\frac{76690}{100000},\frac{76720}{100000}\right].
+\]
+
+\begin{proposition}
+\label{prop:forcing}
+Assume \(\delta(P)<c\), where \(c<U=0.348843\).
+\begin{enumerate}
+\item For the initial states of Lemma~\ref{lem:seed}, the branch \(w>0\)
+is impossible. In the branch \(w=0\), impose the following implication
+on a trajectory: if its initial interval word reaches \(H\), then the
+continuation ratio at the end of \(H\) exceeds \(z_0\).
+Every such trajectory starts with \(HQ\) and has \(m=l\) at its end.
+\item Start at any two-ideal layer with \(m=l\),
+\(y\in\mathcal Y\) and \(x>z_0\).
+The next eight digits are \(Q\), and their last layer again has \(m=l\).
+\end{enumerate}
+These conclusions apply up to the original terminal layer of a finite
+poset. In particular each asserted word ends strictly before that layer.
+\end{proposition}
+
+\begin{proof}
+For a fixed rank let \(X\) be the number of \(A\)-elements among the
+first \(k\) elements of a uniform extension. An attainable state \(i\)
+has probability \(t_i r_i/e(P)\). The two strict tails at \(m=m_k\)
+are each smaller than \(c\): the event \(X\ge i\) at rank \(k\) is
+the comparison \(a_i\prec b_{k+1-i}\) whenever both labels exist.
+At the boundaries the corresponding event is certain or empty.
+The side opposite the majority therefore has probability at most
+\(\delta(P)\).
+
+The sequences \(t_i,r_i\) on a layer are log-concave and have interval
+support. From either end of the path diagram they are obtained by
+successive convolution with \((1,1)\) and restriction to an interval.
+Both operations preserve log-concavity. For convolution this follows by
+expanding the new adjacent inequality and using
+\(v_{i-1}v_{i+2}\le v_iv_{i+1}\) in addition to the two original
+adjacent inequalities. Thus \(t_i r_i\) is log-concave as well. The
+partial sums in either direction of a log-concave sequence are
+log-concave, by summing \(v_{i+1}v_j\le v_iv_{j+1}\) over \(j<i\).
+
+Here are the integer linear forms used by the certificates. Each form
+acts on the vector of continuation counts at its own layer and has
+strictly negative value. The formulas also specify their order in
+the accompanying files. At every layer first list the two directions
+\(\epsilon=-1,+1\), omitting a direction if \(m+\epsilon\) lies outside
+the interval. Write \(E_{\epsilon,k}=\{i:\epsilon(i-m)\ge k\}\).
+\begin{enumerate}
+\item For each direction, the one-step tail row has coefficient
+\((d\,{\bf1}_{E_{\epsilon,1}}(i)-a)t_i\) in column \(i\).
+\item Next take the two directions in the same order, and within each
+take \(k=2,3,\ldots\) up to the lesser of the available distance and
+the lag in Table~\ref{tab:forcing-covers}. Put \(D_\epsilon=d\) if
+the side opposite \(\epsilon\) is empty, and \(D_\epsilon=d-a\)
+otherwise. The row has coefficient
+\[
+ \left(10^4{\bf1}_{E_{\epsilon,k}}(i)
+  -\left\lceil\frac{10^4a^k}{dD_\epsilon^{\,k-1}}\right\rceil\right)t_i .
+\]
+Indeed the tail at distance one is smaller than \(c\), and the tail at
+distance zero is at least \(1-c\), or equals one when the opposite
+side is empty. Log-concavity of the successive tails bounds each
+subsequent ratio by \(a/D_\epsilon\).
+\item In the head and repeated-block covers there are additional rows.
+Again take the two directions in order, and let \(k\) run from one to
+the end of that side. Write \(i=m+k\epsilon\), \(j=i-\epsilon\), and
+put \(S=d-a\) if the opposite side is empty and \(S=d-2a\) otherwise.
+First list
+\[
+                 S t_i r_i-a t_j r_j .
+\]
+When \(k>1\), also list
+\[
+                 S t_{m+\epsilon}r_i-a t_m r_j .
+\]
+The mass at \(m\) exceeds \(S/d\) and the mass at \(m+\epsilon\) is
+less than \(a/d\). For the first row, propagate their ratio along the
+log-concave mass sequence. For the second, first divide out their
+prefix counts and then propagate the resulting ratio along the
+log-concave continuation sequence.
+\end{enumerate}
+
+There is one further row at a two-state boundary,
+\[
+                    64728056468835\,r_0-10^{14}r_1 .
+\]
+In the head cover it is appended after the ordinary rows of rank
+\(|H|\) precisely on traces whose interval word there is \(H\). Its
+strict sign is exactly the implication in part~1. In the repeated-block
+cover, the first two rows, at its initial rank, are this boundary row
+and \(-a t_0r_0+(d-a)t_1r_1\), respectively. The second is the
+one-step upper-tail inequality at the prescribed majority state \(m=l\).
+The subsequent ranks have the ordinary rows above.
+
+For a trace ending at rank \(h\), multiply each earlier row by the
+path-count matrix from its layer to rank \(h\). Its new coefficient at
+state \(j\) is the sum of its old coefficients at states \(i\), each
+weighted by the number of paths from \(i\) to \(j\). This represents
+the same scalar form in the continuation counts at rank \(h\).
+Each excluded leaf supplies nonnegative integer multipliers for these
+rows, at least one positive. The weighted row has nonnegative
+coefficients in every terminal column. Its value is consequently
+nonnegative, contradicting the strict negativity of the weighted sum.
+
+The repeated-block cover allows the entire interval \(\mathcal Y\).
+Normalize the incoming prefix vector to \((100000,100000y)\);
+the scale is common to all prefix counts and preserves the strict
+sign of every row. Propagate \((100000,76690)\) and
+\((100000,76720)\) separately. At each occurrence of a prefix count in
+a row, take its lower bound for a positive coefficient and its upper
+bound for a negative coefficient. This gives a coefficientwise lower
+bound for the true row and preserves its strict negativity. Path-count
+matrices have nonnegative entries, so the same comparison holds
+after transport to the leaf. Alternatively, each true terminal
+coefficient is affine in \(y\), including the constant contribution
+of the boundary row. Nonnegativity at both endpoints proves it
+throughout \(\mathcal Y\).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrl}
+\hline
+Cover & Depth & Lag & Branch nodes & Excluded leaves & Permitted exit\\
+\hline
+\(w>0\) from the origin & 10 & 3 & 15 & 53 & none\\
+\(w=0\) from the origin & 41 & 5 & 1725 & 8885 & \(HQ,\ m=l\)\\
+Repeated block          & 13 & 5 & 564 & 2920 & \(Q,\ m=l\)\\
+\hline
+\end{tabular}
+\caption{Complete integer covers. The exit depths are \(36\) and \(8\).}
+\label{tab:forcing-covers}
+\end{table}
+
+For reproducibility, the origin is \((0,0,0)\), with the coordinates
+in the order \((l,u,m)\). In the first two covers the first four
+states are \((0,1,1),(1,2,1),(1,3,2),(2,3,2)\).
+For \(w>0\) the fifth is \((2,4,3)\), the sixth satisfies
+\((l,m)=(2,3)\), and the seventh has \(m=4\).
+For \(w=0\) the fifth and sixth are \((2,3,3),(3,4,3)\);
+the seventh satisfies \((l,m)=(3,4)\). These are the restrictions
+from Lemma~\ref{lem:seed}. The repeated-block root is \((0,1,0)\)
+in translated coordinates. At each branch the checker considers every
+choice of three zero-or-one increments for which \(l\le m\le u\),
+subject to the indicated initial restrictions. It terminates a branch
+only at a verified leaf or the indicated exit. The exit requires both
+the stated interval word and its final majority coordinate.
+
+The three JSON files in the accompanying archive store the traces and
+sparse lists of row indices and multipliers. The forward verifier
+reconstructs all children and verifies Table~\ref{tab:forcing-covers}
+with integer arithmetic. An independent backward verifier evaluates
+the original rows separately at the two endpoints of
+\(\mathcal Y\). It verifies \(219\), \(48545\), and \(31034\)
+terminal-column inequalities, respectively, and reconstructs the
+permitted exits as the missing children of the excluded-leaf trees.
+The archive's README gives the commands for both checks.
+
+For a finite poset with fewer ranks remaining than the depth of a
+cover, append a chain by ordinal sum and put its elements on chain
+\(A\). Each extension has a unique prolongation. Thus old rank
+states, prefix and continuation counts, and comparison probabilities
+are preserved. Each new comparison is deterministic. Every noninitial
+layer of \(HQ\) and of \(Q\) in the corresponding covers has at least
+two states. The original terminal layer has one state, so it must
+occur strictly after the forced word.
+\end{proof}
+
+\begin{theorem}
+\label{thm:forcing-lower}
+Every ordinally indecomposable width-two poset other than
+\(C_2\sqcup C_1\) has balance constant at least \(R\).
+\end{theorem}
+
+\begin{proof}
+The two-state transfer calculations give
+\[
+ M_Q=\begin{pmatrix}42&27\\32&21\end{pmatrix},\quad
+ F(x')=\frac{27+21x'}{42+32x'},\quad
+ G(y)=\frac{32+21y}{42+27y}.
+\]
+Here \(F\) takes the exit continuation ratio to its entrance value,
+and \(G\) takes the entrance prefix ratio to its exit value. At the
+end of \(H\) the prefix vector is \((1998180,1449492)\), and its
+subvector for prefixes beginning with \(b_1\) is
+\((697050,505644)\). All three integer arrays follow by adding the
+counts at predecessor states and retaining the new interval at each
+digit. Thus the first comparison has its minority probability equal to
+\[
+ g(x)=\frac{697050+505644x}{1998180+1449492x}.
+\]
+Set \(z=(3\sqrt{433}-21)/64\), the positive solution of
+\(32z^2+21z-27=0\). Then \(F(z)=z\) and \(R=g(z)\).
+The polynomial is strictly increasing on the positive half-line and
+its value at \(z_0\) is negative. The numerator of \(g'\) is
+\(-670680\), and direct subtraction gives
+\[
+ c-g(z_0)=\frac{82950096551}{1050705510657057178668324}>0.
+\]
+Consequently \(R<g(z_0)<c\).
+
+Suppose \(\delta(P)<R\). By Lemma~\ref{lem:seed} the two possible
+initial branches are those of Proposition~\ref{prop:forcing}. If the
+trajectory reaches \(H\), its comparison at the first rank satisfies
+\(g(x)\le\delta(P)<g(z)\). Hence \(x>z>z_0\), which establishes
+the conditional hypothesis of the head cover. Part~1 now forces \(HQ\).
+At its exit the prefix ratio is \(G(1449492/1998180)\in\mathcal Y\)
+and the majority state is the lower one. The entrance continuation
+ratio of this first \(Q\) is greater than \(z\). Since \(F\) is
+strictly increasing, its exit continuation ratio is also greater than
+\(z\).
+
+For each subsequent block, part~2 forces \(Q\) again. The inequalities
+\[
+ \min\mathcal Y<G(\min\mathcal Y)<G(\max\mathcal Y)<\max\mathcal Y
+\]
+follow by cross multiplication, and \(\det M_Q=18>0\).
+Thus the new prefix ratio lies in \(\mathcal Y\), the majority state
+is again the lower one, and monotonicity of \(F\) again gives an exit
+continuation ratio greater than \(z\). Induction forces arbitrarily
+many eight-step blocks strictly before the terminal layer of the
+finite poset. This contradiction proves the claim.
+\end{proof}
+
+Proposition~\ref{prop:family} gives $\alpha\le R$, and
+Theorem~\ref{thm:forcing-lower} applied to a nonexceptional summand
+gives $\alpha\ge R$. Substitution of $z=(3\sqrt{433}-21)/64$
+in $g$ gives the radical expression of Theorem~\ref{thm:exact}.
+Every finite balance constant is rational, being a ratio of integers.
+Since $433$ is not a square, no finite poset attains $R$.

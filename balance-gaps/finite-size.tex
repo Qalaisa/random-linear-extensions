@@ -1,0 +1,97 @@
+\section{Approach to the infimum at finite size}
+
+Let $\mathcal E$ consist of the ordinal sums of singletons and copies of
+$C_2\sqcup C_1$. For $N\ge2$ put
+\[
+ b_N=\min\{\delta(P): |P|\le N,\ \operatorname{width}(P)=2,\
+                              P\notin\mathcal E\}.
+\]
+Use $F$, $g$ and $z$ from the periodic construction, so that $F(z)=z$
+and $R=g(z)$. Write $\sigma=F'(z)=18/(42+32z)^2\in(0,1)$.
+
+\begin{theorem}\label{thm:size}
+As $N\to\infty$, the finite-size minimum satisfies
+\[
+ b_N-R=\Theta(\sigma^{N/16}).
+\]
+In particular, $(b_N-R)^{1/N}$ converges to $\sigma^{1/16}$.
+\end{theorem}
+
+\begin{proof}
+In an ordinal sum, the balance constant is the maximum of those of the
+summands, since the orders within the summands are uniform and all
+cross-summand comparisons are fixed. A poset contributing to $b_N$ has
+an ordinal-sum indecomposable summand of width two different from
+$C_2\sqcup C_1$. Thus the minimum can be taken over these indecomposable
+posets.
+
+Let $H,Q,z_0,c$ be as in Proposition~\ref{prop:forcing} and its application
+to the lower bound. The words $H$ and $Q$ have lengths $28$ and $8$.
+For $k\ge0$ define
+\[
+                     \theta_k=g(F^k(z_0)).
+\]
+Since $z_0<z$, the values $F^k(z_0)$ increase to $z$, and
+$R<\theta_k\le g(z_0)<c<0.348843$. The analytic proof of
+Lemma~\ref{lem:seed} applies throughout this range.
+
+Suppose $\delta(P)<\theta_k$. Whenever its initial word reaches $H$,
+the continuation ratio $x_0$ there satisfies
+$g(x_0)\le\delta(P)<g(F^k(z_0))$, so $x_0>F^k(z_0)\ge z_0$.
+Proposition~\ref{prop:forcing} therefore excludes the positive branch
+and forces the initial word $HQ$, with the majority at the lower ideal
+on its last layer. Its prefix ratio lies in the invariant interval
+$\mathcal Y$ of that proposition. For each already forced $HQ^j$ with
+$1\le j\le k$, the ratio $x_j$ at its exit satisfies
+$x_{j-1}=F(x_j)$. Inductively, $x_{j-1}>F^{k-j+1}(z_0)$ gives
+$x_j>F^{k-j}(z_0)\ge z_0$. The prefix ratio stays in $\mathcal Y$ and
+the majority stays at the lower ideal, so this exit forces one more
+block of $Q$. Together with the first block, this proves that $P$ starts
+with $HQ^{k+1}$. The same conclusion holds for $P^{\mathrm{op}}$. Each
+forced prefix ends before the original terminal layer, by
+Proposition~\ref{prop:forcing}.
+
+The incomparability graph of an ordinal-sum indecomposable poset is
+connected. Indeed, comparisons between distinct components point
+consistently, since changing an endpoint to an incomparable neighbor
+cannot reverse their direction. The components are therefore ordered
+as an ordinal sum. For a width-two poset, a chain partition is a
+two-coloring of this graph. The partitions used for the two ends thus
+agree up to exchanging the chains. In the common bottom-to-top
+coordinates, the upper segment's period is either the reversal of $Q$ with
+digits $1,2$ exchanged, or the reversal with each digit $d$ replaced
+by $3-d$. For the first rule the lower and upper counts in the dual
+are $|A|-u_{n-j}$ and $|A|-l_{n-j}$ at rank $j$ when $n=|P|$.
+The second rule follows by also exchanging the chains.
+
+Comparing the eight cyclic shifts of $Q=\mathrm{03120132}$ with those
+of $\mathrm{13201230}$ and $\mathrm{10231203}$ gives longest common
+factors of lengths $5$ and $4$, attained by $\mathrm{01320}$ and
+$\mathrm{3120}$, respectively. Put $L=28+8(k+1)$.
+In upward step numbers the two forced periodic segments occupy
+$[29,L]$ and $[n-L+1,n-28]$. If $k\ge4$ then $n\ge L\ge68$.
+If $n<L+28$, these segments overlap in $[29,n-28]$, of length
+$n-56\ge12$, which is impossible. Otherwise their overlap has length
+$\max(0,2L-n)$, which is at most $5$. Hence
+\[
+             \delta(P)<\theta_k\quad\Longrightarrow\quad
+             n\ge2L-5=67+16k \qquad(k\ge4).
+\]
+
+Let $z_-<0$ be the other fixed point of $F$. The cross-ratio formula for
+the fractional linear map gives
+\[
+ \frac{z-F^k(z_0)}{F^k(z_0)-z_-}
+      =\sigma^k\frac{z-z_0}{z_0-z_-}.
+\]
+Because $g'(z)<0$, this yields $\theta_k-R=\Theta(\sigma^k)$.
+For sufficiently large $N$ take $k=\lfloor(N-67)/16\rfloor+1$.
+Then $67+16k>N$, so the forced length bound gives $b_N\ge\theta_k$.
+Since $k=N/16+O(1)$, this is the required lower bound.
+
+For the upper bound take $m=\lfloor(N-65)/16\rfloor$. The mirror family
+of Proposition~\ref{prop:family} has $65+16m\le N$ points and balance
+constant $R+O(\sigma^m)$. This gives $b_N-R=O(\sigma^{N/16})$ and
+completes the proof.
+\end{proof}
+

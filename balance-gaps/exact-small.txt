@@ -1,0 +1,28 @@
+N=3 corridors=1 placements=1 x-passed=1 eligible=1 at-1/3=0 below-1/3=0 seconds=0.017
+  best=1/2, reps=1; A=1, L=[0,0,1], U=[0,1,1], D=(0,0), T=(1,1), e=6
+N=4 corridors=2 placements=5 x-passed=5 eligible=4 at-1/3=0 below-1/3=0 seconds=0.017
+  best=1/2, reps=4; A=1, L=[0,0,0,1], U=[0,0,1,1], D=(0,0), T=(1,2), e=8
+N=5 corridors=10 placements=42 x-passed=42 eligible=34 at-1/3=0 below-1/3=0 seconds=0.017
+  best=4/11, reps=3; A=1, L=[0,0,0,0,1], U=[0,0,1,1,1], D=(0,0), T=(1,2), e=11
+N=6 corridors=28 placements=151 x-passed=151 eligible=120 at-1/3=0 below-1/3=0 seconds=0.016
+  best=15/37, reps=2; A=2, L=[0,0,0,1,1,2], U=[0,1,1,2,2,2], D=(0,0), T=(2,2), e=37
+N=7 corridors=106 placements=802 x-passed=802 eligible=675 at-1/3=0 below-1/3=0 seconds=0.015
+  best=14/39, reps=2; A=2, L=[0,0,0,1,1,1,2], U=[0,1,1,1,2,2,2], D=(0,1), T=(2,3), e=39
+N=8 corridors=339 placements=3163 x-passed=3163 eligible=2716 at-1/3=0 below-1/3=0 seconds=0.023
+  best=19/50, reps=5; A=2, L=[0,0,0,0,0,0,1,2], U=[0,0,1,1,2,2,2,2], D=(0,0), T=(1,2), e=50
+N=9 corridors=1210 placements=14848 x-passed=14848 eligible=13213 at-1/3=0 below-1/3=0 seconds=0.041
+  best=31/81, reps=1; A=4, L=[0,0,0,0,1,2,2,3,4], U=[0,1,1,2,2,3,3,4,4], D=(0,1), T=(2,3), e=162
+N=10 corridors=4126 placements=62617 x-passed=62617 eligible=56859 at-1/3=0 below-1/3=0 seconds=0.063
+  best=56/151, reps=5; A=4, L=[0,0,0,0,0,1,1,2,3,4], U=[0,0,1,1,2,2,3,3,4,4], D=(0,0), T=(1,2), e=151
+N=11 corridors=14666 placements=280817 x-passed=280817 eligible=260146 at-1/3=0 below-1/3=0 seconds=0.128
+  best=41/114, reps=1; A=5, L=[0,0,0,0,1,2,2,2,3,4,5], U=[0,1,1,2,2,3,3,4,4,5,5], D=(1,2), T=(3,4), e=456
+N=12 corridors=51706 placements=1211837 x-passed=1211837 eligible=1138060 at-1/3=0 below-1/3=0 seconds=0.261
+  best=211/576, reps=2; A=5, L=[0,0,0,0,0,1,2,3,4,4,4,5], U=[0,1,1,2,2,3,3,4,4,5,5,5], D=(3,2), T=(5,5), e=576
+N=13 corridors=185560 placements=5319400 x-passed=5319400 eligible=5053297 at-1/3=0 below-1/3=0 seconds=0.598
+  best=13/36, reps=1; A=6, L=[0,0,0,1,1,1,1,2,3,4,4,5,6], U=[0,1,1,2,2,2,2,3,4,5,5,6,6], D=(1,3), T=(3,5), e=540
+N=14 corridors=667388 placements=22998977 x-passed=22998977 eligible=22036596 at-1/3=0 below-1/3=0 seconds=2.105
+  best=761/2122, reps=1; A=6, L=[0,0,0,0,1,2,2,2,3,4,4,5,5,6], U=[0,1,1,2,2,3,3,4,4,5,6,6,6,6], D=(1,2), T=(3,4), e=2122
+N=15 corridors=2422876 placements=99676274 x-passed=99676274 eligible=96171688 at-1/3=0 below-1/3=0 seconds=3.030
+  best=342/947, reps=1; A=7, L=[0,0,0,0,1,2,2,2,3,4,4,4,5,6,7], U=[0,1,1,2,2,3,3,4,4,5,6,6,6,7,7], D=(1,2), T=(3,4), e=3788
+N=16 corridors=8834379 placements=428881567 x-passed=428881567 eligible=416063963 at-1/3=0 below-1/3=0 seconds=9.071
+  best=1228/3411, reps=1; A=7, L=[0,0,0,0,1,2,2,2,3,4,4,4,5,6,6,7], U=[0,1,1,2,2,3,3,4,4,5,6,6,7,7,7,7], D=(1,2), T=(3,4), e=6822
