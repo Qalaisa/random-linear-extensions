@@ -1,0 +1,961 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{letterpaper,left=1.12in,right=1.12in,top=.95in,bottom=1in}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\title{Boundary cross-product inequalities for linear extensions}
+\author{Xiyu Chen}
+\date{29 November 2026}
+\hypersetup{pdfauthor={Xiyu Chen},pdftitle={Boundary cross-product inequalities for linear extensions}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For three specified elements of a finite poset, let \(F(k,l)\) count the
+linear extensions in which their successive rank differences are \(k,l>0\).
+We prove \(F(1,1)F(i,j)\le F(1,j)F(i,1)\) for all positive \(i,j\),
+answering a question of Brightwell, Felsner and Trotter.
+Under any positive exponential tilt of the two gaps, increasing functions
+of opposite gaps have nonpositive covariance. This yields cross-product
+inequalities at either end of each marginal support.
+For interior entries we prove the same inequality whenever the row and
+column separations both exceed or equal the maximum degree of the
+incomparability graph on the elements incomparable with the middle mark.
+The proof uses a likelihood-ratio comparison for the joint reverse ranks
+of marked elements under inclusion of an order ideal.
+\end{abstract}
+
+\section{The boundary problem}
+Let \(P\) be a finite poset. A linear extension is a word containing each
+element of \(P\) once, in an order consistent with \(P\). Write \(r(u)\)
+for the position of \(u\) in that word, starting at one.
+For distinct \(x,y,z\in P\), put
+\[
+ F(k,l)=\#\{r(y)-r(x)=k,\quad r(z)-r(y)=l\},
+\]
+where the count is over linear extensions. The cross-product conjecture
+of Brightwell, Felsner and Trotter concerns the four adjacent entries
+with rows \(k,k+1\) and columns \(l,l+1\), for \(k,l\ge1\).
+They proved its first square, \(k=l=1\), and asked whether one could
+compare the first entry with any other entry in the positive quadrant
+\cite[pp.~337--338]{BFT}. Our first result gives this comparison.
+
+\begin{theorem}\label{thm:boundary}
+For every finite poset, every ordered triple of distinct elements and
+all positive integers \(i,j\),
+\[
+                 F(1,1)F(i,j)\ \le\ F(1,j)F(i,1).
+\]
+\end{theorem}
+
+All counts in the positive quadrant are preserved on imposing
+\(x<y<z\) and taking the transitive closure. If this introduces a
+cycle they all vanish. We henceforth work with the resulting poset.
+Choose a linear extension with probability proportional to \(s^Kt^L\),
+where \(K=r(y)-r(x)\), \(L=r(z)-r(y)\) and \(s,t>0\).
+
+\begin{theorem}\label{thm:field}
+For nondecreasing real functions \(f,g\) on the positive integers,
+\[
+                       \Cov_{s,t}(f(K),g(L))\le0 .
+\]
+\end{theorem}
+
+In particular, the gap generating polynomial
+\(Z(s,t)=\sum_{k,l}F(k,l)s^kt^l\) satisfies
+\(Z_s Z_t\ge Z Z_{st}\) on the positive quadrant. This follows by
+using \(f(k)=k\), \(g(l)=l\) and differentiating the finite sum.
+Threshold indicators give a family of inequalities from which individual
+coefficients at the boundary can be recovered.
+
+\begin{theorem}\label{thm:separated}
+Let \(W\) be the set of elements incomparable with \(y\), and let
+\(\Delta\) be the maximum degree in the incomparability graph of the
+induced poset on \(W\), with \(\Delta=0\) if \(W\) is empty. For positive
+integers \(i<j,\ a<b\) one has
+\begin{equation}\label{eq:point}
+             F(i,a)F(j,b)\ \le\ F(i,b)F(j,a)
+\end{equation}
+if \(j-i\ge\Delta\) and \(b-a\ge\Delta\). In particular, if
+\(\Delta\le1\), \eqref{eq:point} holds for all such choices.
+\end{theorem}
+
+The condition on \(W\) puts no width restriction on the strict
+predecessors or strict successors of \(y\). For instance, any poset can
+be attached below \(x\) without altering \(W\).
+For an illustration of the sign, take the disjoint union of \(x<y<z\)
+and a chain of length \(m\). After assigning \(k-1\) and \(l-1\) members
+of this chain to the two gaps, the remaining members split into a prefix
+and a suffix. Hence \(F(k,l)=\max(0,m+3-k-l)\).
+On a rectangle of positive entries the right side of \eqref{eq:point}
+exceeds the left side by \((j-i)(b-a)\).
+
+Chan, Pak and Panova proved the full cross-product conjecture for
+width-two posets, including four-parameter inequalities \cite{CPP2}.
+For arbitrary width they proved an adjacent-square inequality with
+coefficient \(1/2+\varepsilon_P\) and exhibited counterexamples to an
+extension allowing signed gaps \cite{CPPgen}.
+The question of coefficient one for unrestricted interior adjacent
+squares in the positive quadrant remains open.
+Our argument cuts the word at \(y\), as in \cite{BFT}. The two
+gaps become independent once the prefix ideal is specified.
+Sections~\ref{sec:fields} and~\ref{sec:single} prove the boundary
+theorem using a single marked rank. The separated-entries theorem
+uses the joint rank comparison of Theorem~\ref{thm:ideal-lr}.
+Both arguments develop the conditional exchange-chain method used by
+Virtanen for single-mark prefix couplings \cite{Virtanen}.
+
+\section{Exponential tilts and the boundary}\label{sec:fields}
+For an induced subposet \(H\) containing a mark \(u\), write
+\(h_{H,u}(k)\) for the number of extensions with \(u\) in position
+\(k\) from the end, and put
+\[
+              B_{H,u}(q)=\sum_{k\ge1}h_{H,u}(k)q^k .
+\]
+An order ideal contains the predecessors of each of its elements.
+The reverse-rank comparison of Theorem~\ref{thm:ideal-lr}, in its
+one-mark case, states that for \(I\) an ideal of \(J\), \(u\in I\)
+and \(k<l\),
+\begin{equation}\label{eq:one-lr}
+            h_{I,u}(k)h_{J,u}(l)\ \ge\ h_{I,u}(l)h_{J,u}(k).
+\end{equation}
+We first derive the gap inequalities from this comparison.
+
+\begin{lemma}\label{lem:weighted}
+For two ideals \(I,J\) of the same finite poset, both containing \(u\),
+and every \(q>0\),
+\[
+              B_{I,u}(q)B_{J,u}(q)
+              \le B_{I\cap J,u}(q)B_{I\cup J,u}(q).
+\]
+\end{lemma}
+\begin{proof}
+For an ideal \(H\) containing \(u\), integrate
+\(\exp(-qv+(q-1)d_u)\) over the cone with \(0\le d_i\le v\) for
+\(i\in H\) and \(d_i\ge d_j\) whenever \(i<j\).
+In the chamber for a word of length \(m\) with \(u\) at position \(r\),
+use the \(m+1\) gaps from \(v\) down to zero. The Jacobian is one.
+The first \(r\) gaps occur in the exponent with coefficient \(-q\);
+the others have coefficient \(-1\). The integral over the chamber
+is \(q^{-r}\). The integral over the cone is therefore
+\(q^{-m-1}B_{H,u}(q)\).
+
+Put \(M=I\cap J\). Conditional on \(v\) and the \(M\)-coordinates,
+the volumes of the fibers adding \(I\setminus M\) and \(J\setminus M\)
+are coordinatewise nondecreasing functions of these base variables:
+all cross relations impose upper bounds on the new heights.
+The two difference sets are mutually incomparable, so their simultaneous
+fiber volume is the product. The base cone is closed under coordinatewise
+minimum and maximum, and its density is a product of one-coordinate
+factors restricted to this cone. Its probability law is positively
+associated by FKG \cite{FKG}. To apply the finite-lattice version,
+one may first truncate \(v\le T\), use a common mesh for the coordinates,
+and pass to the limit by Riemann integration. The fiber volumes are
+bounded on each truncation and Riemann integrable by their defining
+linear inequalities. Monotone convergence then removes the truncation
+in the four unnormalized integrals. The powers of \(q\) cancel since
+\(|I|+|J|=|M|+|I\cup J|\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field}]
+Write \(D=\{u:u<y\}\), \(U=\{u:y<u\}\), and \(W=P\setminus(D\cup U\cup\{y\})\).
+The set of elements preceding \(y\) is \(I_A=D\cup A\) for an ideal
+\(A\) of \(W\); every such ideal occurs. The suffix set is
+\(S_A=U\cup(W\setminus A)\). Each extension is specified by \(A\),
+a word on \(I_A\), and a word on \(S_A\), with \(y\) between them.
+Let \(h_A\) count the reverse rank of \(x\) in \(I_A\), and \(g_A\)
+the ordinary rank of \(z\) in \(S_A\). In particular
+\begin{equation}\label{eq:decompose}
+                       F(k,l)=\sum_A h_A(k)g_A(l).
+\end{equation}
+Under the stated tilt the two words are independent conditional on \(A\).
+The marginal weight of \(A\) is
+\[
+                   B_{I_A,x}(s)B_{S_A^{\rm op},z}(t).
+\]
+It is log-supermodular on the ideal lattice of \(W\) by
+Lemma~\ref{lem:weighted} applied to \(P\) and its dual, since complementation
+interchanges union and intersection on the suffix side.
+
+For \(A\subseteq A'\), multiply \eqref{eq:one-lr} by \(s^{k+l}\).
+The conditional expectation of \(f(K)\) for \(A'\) is at least that
+for \(A\): after clearing the positive normalizers the difference
+is the sum over \(k<l\) of the tilted determinants times \(f(l)-f(k)\).
+On the suffix side inclusion reverses, so the conditional mean of
+\(g(L)\) decreases. FKG on the ideal lattice gives nonpositive covariance
+of the two conditional means. Conditional independence identifies it
+with the covariance in the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:extreme}
+Let \(i<j\) be supported row indices and \(a<b\) supported column
+indices. If their pair on each axis contains an endpoint of its
+marginal support, \eqref{eq:point} holds.
+\end{corollary}
+\begin{proof}
+Suppose first that \(i,a\) are the smallest supported indices.
+Split the rows at \(j\) and the columns at \(b\), giving four sums
+of tilted cell weights. Applying Theorem~\ref{thm:field} to the two
+upper-tail indicators says that the determinant of this two-by-two
+table is nonpositive. Divide the low and high rows by \(s^i,s^j\)
+and the low and high columns by \(t^a,t^b\), respectively. As
+\(s,t\downarrow0\) the four entries converge to the four indicated
+coefficients, even when a coefficient is zero.
+If \(j\) is instead the largest supported row, split just after \(i\)
+and send \(s\) to infinity using the same row divisors.
+The corresponding change on the column axis handles a largest column.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+If \(i=1\) or \(j=1\), the two products agree. If either left-hand
+factor vanishes, the inequality follows from nonnegativity. Otherwise
+both marginal supports start at one, and
+Corollary~\ref{cor:extreme} applies.
+\end{proof}
+
+\section{A single-mark proof of the rank comparison}\label{sec:single}
+
+This section proves \eqref{eq:one-lr} directly. Together with
+Section~\ref{sec:fields} it gives a proof of the boundary theorem using
+only one marked rank. The joint rank comparison below will also control
+interior entries.
+
+For a nonempty poset \(H\), denote its uniform first- and last-letter
+probabilities by \(\beta_H(c)\) and \(\lambda_H(c)\).
+We use the following endpoint observation. When a maximal element is
+added, \(|H|\beta_H(c)\) increases weakly for every old \(c\), and
+\(|H|\lambda_H(c)\) decreases weakly. Adding a minimal element reverses
+these directions. Indeed, take uniform coordinates
+\(0\le v_i\le1,\ v_i\le v_j\) if \(i<j\).
+Projection from the enlarged order polytope reweights the original law
+by \(1-\max_{i<d}v_i\) for a new maximal \(d\), with empty maximum zero.
+This decreasing weight and FKG show that each projected coordinate
+is stochastically smaller. At zero and one its one-sided marginal
+densities are \(|H|\beta_H(c)\) and \(|H|\lambda_H(c)\):
+each extension chamber has the same volume, and in each chamber
+the coordinates are the order statistics of independent uniforms.
+Comparing the probabilities in an interval of length \(\epsilon\) at
+either endpoint and sending \(\epsilon\) to zero proves the observation.
+Reversal deals with a minimal addition.
+
+It suffices first to compare \(H\) with \(H'=H\cup\{d_*\}\), where
+\(d_*\) is maximal and the mark \(x\) belongs to \(H\). At a common
+reverse rank \(k\), the prefix and suffix sets \(A,S\) around \(x\)
+have sizes \(p=|H|-k,\ q=k-1\). Primes denote the enlarged system;
+there \(|A'|=p+1,\ |S'|=q\). We construct a coupling with \(A\subset A'\).
+On a prefix layer of either system, exchange \(a\in A\) with \(b\in S\)
+at rate
+\[
+ r_{ab}=\lambda_A(a)\beta_S(b)
+             \mathbf1_{\{a,b,x\ {\rm pairwise\ incomparable}\}} .
+\]
+With an empty side the chain has no jumps. Its stationary weight at \(A\)
+is proportional to \(e(A)e(S)\), where \(e\) counts extensions.
+For a legal swap the stationary flux is proportional to
+\(e(A\setminus\{a\})e(S\setminus\{b\})\) in either direction.
+Irreducibility follows by moving towards a target prefix: choose a
+maximal element of the current prefix outside the target and a minimal
+element of the target outside the current prefix. The two are eligible
+endpoints and are incomparable by the ideal property. This is the
+prefix-layer chain of \cite{Virtanen}.
+
+Start at a nested pair. Such a pair exists: take any new prefix \(A'\)
+and remove \(d_*\) if present; otherwise remove a maximal element
+outside the strict predecessor set of \(x\). Such an element exists
+since \(|A'|=p+1\) and \(p\) is a feasible old prefix size. In the
+latter case \(d_*\) is in the new suffix. In either case the remaining
+set is a feasible old prefix.
+
+Write \(d\) for the sole element of \(A'\setminus A\), and \(t_{ab}\)
+for the exchange rates on the primed layer. The endpoint observation
+gives \(\lambda_{A'}(a)\le\lambda_A(a)\) for \(a\in A\).
+If \(d=d_*\), the suffix is unchanged. Match every primed common
+swap with the same old swap. For each \(b\), the excess of old rates
+summed over common \(a\)'s is at most
+\(\beta_S(b)\lambda_{A'}(d)\). It may be matched with a primed swap
+\(d\to b\): when the excess is positive, \(d\parallel x\) since
+\(d\) is maximal and lies before \(x\), and \(b<d\) would place \(b\)
+in \(A'\). The unused primed \(d\)-swaps can occur alone.
+
+Now suppose \(d\ne d_*\). Then \(d\parallel x\), it is minimal in
+\(S\), and \(S'=(S\setminus\{d\})\cup\{d_*\}\). For every
+\(b\in S\cap S'\) the endpoint observation gives
+\[
+ q\beta_S(b)\le(q-1)\beta_{S\setminus\{d\}}(b)\le q\beta_{S'}(b).
+\]
+Match common swaps at rate \(\min(r_{ab},t_{ab})\).
+For each common \(b\) the unmatched old rate is bounded by
+\[
+ \sum_{a\in A}(r_{ab}-t_{ab})_+
+ \le\beta_S(b)\sum_{a\in A}\big(\lambda_A(a)-\lambda_{A'}(a)\big)
+ \le\beta_{S'}(b)\lambda_{A'}(d).
+\]
+Match it with primed \(d\to b\) swaps. If there is positive demand,
+\(b\) and \(d\) are distinct minimal elements of \(S\), so the matching
+swap is legal. For each common \(a\), the unmatched primed rate,
+including a possible \(a\to d_*\) swap, is bounded by
+\[
+ \sum_{b\in S\cap S'}(t_{ab}-r_{ab})_+ +t_{a d_*}
+ \le \lambda_{A'}(a)
+       \left(\sum_{b\in S\cap S'}(\beta_{S'}(b)-\beta_S(b))
+                      +\beta_{S'}(d_*)\right)
+ \le\lambda_A(a)\beta_S(d).
+\]
+Match this rate with old \(a\to d\) swaps. Positive demand implies
+that \(a,d\) are distinct maximal elements of \(A'\); the old swap is
+therefore legal. The remaining old \(a\to d\) and primed \(d\to b\)
+swaps occur individually. In each of these matched or single moves
+inclusion of prefixes is preserved. Empty sums require no matching;
+when \(q=0\) both prefixes are fixed.
+A stationary law of this finite coupled chain projects to the stated
+stationary laws by marginal irreducibility.
+
+Given a prefix, choose both internal words independently and uniformly.
+Let \(\ell_H(k),u_H(k)\) be the probabilities, conditional on reverse
+rank \(k\), that the immediate predecessor or successor of \(x\) in
+the word is comparable with \(x\); missing neighbors contribute zero.
+Every strict predecessor of \(x\) is old and lies in both prefixes.
+Every old strict successor is common to the suffixes, and the new
+point can add a successor. The endpoint comparisons above give
+\(\ell_{H'}(k)\le\ell_H(k)\) and \(u_{H'}(k)\ge u_H(k)\).
+For consecutive feasible reverse ranks \(k,k+1\), swapping \(x\)
+with its preceding incomparable neighbor gives
+\[
+ h_H(k)(1-\ell_H(k))=h_H(k+1)(1-u_H(k+1)).
+\]
+The common value is positive whenever both ranks are feasible: the
+extension graph is connected by adjacent incomparable swaps, and a
+path between the two rank levels must cross their common boundary.
+Taking the ratio for the two posets proves \eqref{eq:one-lr} at
+neighboring ranks on their common support.
+
+The reverse-rank support of a mark in \(H\) is the integer interval
+from one plus its number of strict successors to \(|H|\) minus its
+number of strict predecessors. The endpoints are attainable by putting
+all incomparable elements on the appropriate side of the mark, and
+adjacent swaps fill the interval. On adding a maximal element both
+endpoints are weakly increasing. Thus if \(h_I(l)h_J(k)>0\) for
+\(k<l\) and an ideal inclusion \(I\subseteq J\), every intermediate
+rank is feasible along any sequence of maximal additions from \(I\) to
+\(J\). Multiplying consecutive rank ratios and composing the comparisons
+proves \eqref{eq:one-lr} in full. A vanishing right side is immediate.
+\section{Rank regression for a free union}\label{sec:regression}
+
+Throughout this section \(A\sqcup B\) is the disjoint union of two
+finite posets, with no relations between the two parts. A word is a
+linear extension, and \(r_L(v)\) is the position of \(v\) in the word
+\(L\), starting at one. Its comparison table is the set
+\[
+  C(L)=\{(a,b)\in A\times B:r_L(a)<r_L(b)\}.
+\]
+Tables are ordered by inclusion. Positions specified for named
+elements will be called pins. A specification is feasible if it occurs
+in a word.
+
+\begin{theorem}\label{thm:table}
+Let \(M\subseteq A\), and let \(t=(t_a)_{a\in M}\) and
+\(s=(s_a)_{a\in M}\) be feasible position vectors with \(t_a\le s_a\)
+for every \(a\). The uniform words with pins \(t\) and \(s\) admit a
+coupling in which \(C(L_t)\supseteq C(L_s)\) and the restrictions of
+\(L_t,L_s\) to \(B\) are identical. In particular, every label of \(B\)
+is weakly later in \(L_t\).
+\end{theorem}
+
+We first establish endpoint estimates for a free union. We then connect
+the words with prescribed pins by local changes. A coupling on this
+connected state space compares the frequencies of the exchanges that
+move a specified label one step forward.
+
+\subsection{Endpoint estimates}
+
+For a poset \(J\), let \(\lambda_J(c)\) and \(\beta_J(c)\) be the
+probabilities that a uniform word ends or starts at \(c\), respectively.
+An ideal contains all predecessors of its elements, and a filter
+contains all successors.
+
+\begin{lemma}\label{lem:table-end}
+If \(K\) is an ideal of \(J\) and \(c\in K\), then
+\[
+ |J|\lambda_J(c)\le |K|\lambda_K(c),\qquad
+ |J|\beta_J(c)\ge |K|\beta_K(c).
+\]
+For a filter the inequalities reverse. In a free union \(A\sqcup B\),
+tilting the uniform law by any positive inclusion-increasing function
+\(w(C)\) decreases the probability of each named \(A\)-label being
+last and increases its probability of being first, in the weak sense.
+\end{lemma}
+
+\begin{proof}
+Write \(v(J)=e(J)/|J|!\), where \(e(J)\) is the number of words and
+\(v(\varnothing)=1\). We recall the ideal inequality
+\[
+ v(U)v(V)\le v(U\cap V)v(U\cup V)
+ \qquad(U,V\text{ ideals}).
+\]
+Indeed, \(v(K)\) is the volume of the order polytope
+\(\{0\le h_i\le1,\ h_i\le h_j\text{ for }i<j\text{ in }K\}\):
+each word contributes one simplex of volume \(1/|K|!\).
+Given the coordinates on \(U\cap V\), the volumes of the two extension
+fibers are decreasing in all the given coordinates. There are no
+relations between \(U\setminus V\) and \(V\setminus U\); the joint
+fiber volume is their product. The uniform measure of the common
+order polytope associates the two decreasing functions by FKG.
+Equivalently, use uniform mesh points on each coordinate: the
+admissible common vectors form a sublattice, the two discrete fiber
+counts are decreasing, and the scaled counts converge to the volumes
+by Riemann sums. This also covers an empty common poset.
+Apply the inequality to \(J-c,K\) if \(c\) is maximal in \(J\), and
+use \(\lambda_J(c)=e(J-c)/e(J)\). If \(c\) is not maximal the desired
+upper bound is immediate.
+
+We give the coupling that supplies the other endpoint estimates.
+Let \(D\) be an ideal of a poset \(P\), with complementary filter \(E\).
+Compare the uniform word of \(P\) with the uniform word of the free
+union \(D\sqcup E\). Generate both backwards, keeping the free
+remaining subset \(K\) of \(D\) inside the true remaining ideal \(J\).
+Then \(K\) is an ideal in \(J\). At the next backward step, whose
+remaining word length is \(m=|J|\), the free probability of deleting
+\(c\in K\) is \(|K|\lambda_K(c)/m\), at least the true probability
+\(\lambda_J(c)\). Match the entire true mass of each such choice to
+the same free choice, and couple the unused mass arbitrarily. This
+preserves containment and places every \(D\)-label weakly earlier in
+the true word. In particular its first-position probability is at
+least its free probability. This gives the other assertion for ideals;
+duality gives both assertions for filters.
+
+One can impose the corresponding order on both parts simultaneously.
+Write \(H\) for the free remaining subset of \(E\), and keep
+\(K\subseteq J\cap D\) and \(F=J\cap E\subseteq H\).
+Here \(F\) is an ideal of \(H\) and a filter of \(J\). For \(b\in F\),
+\[
+ |H|\lambda_H(b)\le |F|\lambda_F(b)\le m\lambda_J(b).
+\]
+Thus each free choice of \(b\in F\) can be matched to that same true
+choice, in addition to the compulsory matches for the disjoint set
+\(K\). Any coupling of the residual choices preserves both
+containments. The resulting true word places every \(D\)-label weakly
+earlier and every \(E\)-label weakly later.
+
+Now fix a maximal \(a\in A\), and write \(w_0\) for \(w\) evaluated
+with the row of \(a\) set to zero. If \(a\) is last, the remaining
+word is uniform on \((A-a)\sqcup B\). Start instead with the free
+union of \(A-a\) and \(B\sqcup\{a\}\), and restore the predecessors
+of \(a\) in \(A\). The preceding two-sided coupling moves \(A-a\)
+earlier and \(B\) later, so the expectation of \(w_0\) can only
+increase. In the starting poset \(a\) is isolated and deletion of it
+preserves the uniform word law. As \(w_0\le w\), we get
+\(\mathbb E[w\mid a\text{ last}]\le\mathbb E w\).
+For a maximal \(b\in B\), set its column to one to get \(w_1\ge w\).
+Starting with the free union of \(B-b\) and \(A\sqcup\{b\}\), restore
+the predecessors of \(b\) in \(B\). This moves \(B-b\) earlier and
+\(A\) later, decreasing the expectation of \(w_1\). Hence
+\(\mathbb E[w\mid b\text{ last}]\ge\mathbb E w\).
+These are the weighted last-position bounds. Reverse the words and
+exchange the names of the two parts; the table becomes its transpose.
+This yields the weighted first-position bounds.
+\end{proof}
+
+\subsection{Words with fixed pins}
+
+Put the pins in their prescribed order by adding chain relations among
+them in \(A\) and taking the transitive closure. Remove the pinned
+slots and number the remaining slots \(1,\ldots,N\). The free slots
+between successive pins, or between a pin and an end, form bins.
+Each unpinned label \(v\) has a window \([l_v,u_v]\) consisting of
+whole bins between its last pinned predecessor and first pinned
+successor. All \(B\)-labels have the full window. For \(v<v'\) the
+two endpoints are ordered in the same direction. A permutation of the
+unpinned labels yields a word precisely when it respects the windows
+and the induced order among those labels.
+
+\begin{lemma}\label{lem:table-windows}
+For a feasible system of windows on \(N\) slots, temporarily ignore
+the order among the labels. Suppose every interval \([i,j]\) with
+\(1<i\le j<N\) contains strictly fewer than \(j-i+1\) entire windows.
+Then the feasible permutations are connected by feasible adjacent
+exchanges.
+\end{lemma}
+
+\begin{proof}
+Induct on \(N\), the cases \(N\le1\) being immediate. For fixed first
+label, remove it and truncate all remaining windows at the new left
+endpoint. Internal intervals of the new instance still satisfy the
+hypothesis; induction connects the class. Among possible first labels
+choose \(c\) with smallest deadline \(u_c\). Let \(a\ne c\) be any
+other possible first label. Both can occupy slots 1 and 2, since a
+label forced to slot 1 would be the only first label.
+
+We claim that \(a,c\) can occupy the first two slots together.
+The window form of Hall's criterion requires that the number of
+windows contained in each slot interval be at most its length:
+the union of any collection of windows has interval components.
+After putting \(a,c\) in the first two slots, the only possible
+obstruction is therefore a deadline \(2\le j<N\) with at least
+\(j-1\) remaining labels of deadline at most \(j\); \(j=2\) includes
+an empty residual window. Indeed intervals not touching the new left
+edge have unchanged contained windows, and the whole residual interval
+has the right cardinality. Let \(d\) count all original deadlines at
+most \(j\). Feasibility with \(a\) first, and with \(c\) first, gives
+\(d-\mathbf1_{\{u_a\le j\}},d-\mathbf1_{\{u_c\le j\}}\le j-1\).
+The obstruction gives
+\(d-\mathbf1_{\{u_a\le j\}}-\mathbf1_{\{u_c\le j\}}\ge j-1\).
+Thus \(d=j-1\) and \(u_a,u_c>j\). If any of these \(d\) labels were
+released at slot 1, exchanging it with \(a\) in an \(a\)-first
+assignment would produce a first label with deadline below \(u_c\).
+All \(j-1\) windows must therefore lie in \([2,j]\), contrary to
+the hypothesis. The claim follows. Exchanging \(a,c\) joins their
+two first-label classes and completes the induction.
+\end{proof}
+
+An allocation records the set of labels in each bin. Within a bin,
+legal words with the same labels are connected by adjacent exchanges
+of incomparable elements. This follows by moving the first element
+of a target word to the front and repeating on the suffix. The
+following connectivity assertion also allows moves across one pin.
+
+\begin{lemma}\label{lem:table-allocation}
+With prescribed positions of any pins in \(A\), one may successively
+contract contiguous blocks with fixed label sets in \(A\) to single
+pinned labels until the graph of bin allocations is connected. In the
+resulting word graph the moves are exchanges within a bin and
+\(a\,z\,b\leftrightarrow b\,z\,a\) across a pin \(z\) when the three
+labels are pairwise incomparable. Each contraction factors the word
+set into the quotient word set times the set of legal internal words
+of the block with its prescribed pins. Its original comparison rows
+are all copies of the quotient row.
+\end{lemma}
+
+\begin{proof}
+Merge adjacent pins first. If an internal interval \([i,j]\) is
+saturated, its slots are occupied in every permutation by exactly the
+labels whose windows it contains. They belong to \(A\), as a
+\(B\)-window is full. Its first and last slots must be bin boundaries:
+a window contained in \([i,j]\) that covers slot \(i\) must include
+the whole bin containing \(i\), and likewise at \(j\).
+The interval together with the two pins flanking it and any pins
+inside is a contiguous block with fixed position and fixed label
+set. Contract it. On the quotient retain each comparison of an
+outside label with a block label, and take the transitive closure.
+The projection of a feasible word orders these comparisons, so
+the quotient is a poset. Expanding its block using any admissible
+internal word satisfies all original relations. This proves
+factorization and the row assertion, also for adjacent pins. Repeat
+until there is no internal saturated interval and no adjacent pins.
+Each contraction reduces the number of labels.
+
+In the remaining system first ignore the order on unpinned labels.
+Lemma~\ref{lem:table-windows} connects these permutations. Project
+its paths to bin numbers \(b_v\). Each step either does nothing or
+interchanges two adjacent bin numbers on a pair of labels. Restore
+the order constraints by applying to every comparable pair \(v<v'\)
+the comparator
+\[
+ (b_v,b_{v'})\longmapsto
+ (\min(b_v,b_{v'}),\max(b_v,b_{v'})).
+\]
+It respects windows since their endpoints are ordered, and preserves
+capacities. A pair of allocations differing by a single interchange
+of consecutive bin numbers is sent to equal allocations or to a
+pair of the same kind. If both changed entries meet the comparator,
+the outputs coincide; if just one meets it, its unit change passes
+to one output coordinate. Sweep repeatedly through a fixed list of
+all comparators. Every correction strictly increases
+\(\sum_v t_v b_v\), where \(t_v\) is a strictly increasing integer
+numbering of the poset. Hence a fixed finite number of sweeps,
+uniform over the finite set of allocations, yields an order-preserving
+allocation; every allocation already order-preserving is fixed.
+Applying this composition to a path connects any two order-preserving
+allocations by legal bin interchanges. In such an interchange the
+labels are incomparable with each other and with the intervening pin.
+The departing left label is maximal in its bin and the departing
+right label is minimal in its bin, since both allocations respect
+the order. Internal rearrangements therefore put them next to the
+pin and implement the asserted word move.
+\end{proof}
+
+\subsection{Comparing the two laws at the same positions}
+
+Fix a set of pinned labels with specified positions and an increasing
+weight \(w(C)>0\). The subscript \(0\) denotes the uniform law on
+the pinned words, and \(1\) its \(w\)-tilt. Under either law we may
+make all the contractions of Lemma~\ref{lem:table-allocation}.
+The induced weight on the quotient is increasing in the quotient
+table, since expanding a row into identical rows preserves inclusion.
+Internal words of contracted blocks retain their independent uniform
+laws.
+
+\begin{lemma}\label{lem:table-neighbors}
+Let \(x\) be one of the pins. If its preceding slot is unpinned,
+the probability that this neighbor is comparable to \(x\) is at most
+as large under law \(1\) as under law \(0\). For an unpinned following
+slot the inequality is reversed.
+\end{lemma}
+
+\begin{proof}
+Work first on the fully contracted system. For each pin, consider the
+set of \(A\)-labels strictly before it. We couple the two allocations
+so that at every pin the set in law \(0\) is contained in that in law
+\(1\). Thus the bin index of each unpinned \(A\)-label in allocation
+\(1\) is at most its index in allocation \(0\). In a given bin let
+\(S_i\) be its \(A\)-part in allocation \(i\) and put \(K=S_0\cap S_1\).
+Then \(K\) is an ideal of \(S_1\) and a filter of \(S_0\).
+Indeed labels in \(S_1\setminus K\) are in a later bin of allocation
+\(0\), and labels in \(S_0\setminus K\) are in an earlier bin of
+allocation \(1\).
+
+Here are the endpoint estimates used to build the coupling. Fix the
+allocations, satisfying the stated containments, and let \(m\) be
+the length of a nonempty bin. With uniform words in all other bins
+integrated out, the law in this bin under the tilt has increasing
+weight on its own table. All inter-bin comparisons are already
+determined, and the other uniform bin words are independent.
+The same holds if an endpoint of another bin is specified first:
+integrate over the uniform words having that endpoint. For each
+\(c\in K\), Lemma~\ref{lem:table-end} applied first to this weight
+and then to the ideal and the filter gives
+\begin{align*}
+ m\,\Pr_1(\text{last}=c)
+ &\le |S_1|\lambda_{S_1}(c)
+ \le |K|\lambda_K(c)\le |S_0|\lambda_{S_0}(c)
+ =m\,\Pr_0(\text{last}=c),\\
+ m\,\Pr_1(\text{first}=c)
+ &\ge |S_1|\beta_{S_1}(c)
+ \ge |K|\beta_K(c)\ge |S_0|\beta_{S_0}(c)
+ =m\,\Pr_0(\text{first}=c).
+\end{align*}
+
+On allocations use the following Markov step. Choose a pin uniformly;
+if one adjacent bin is empty, stay. Otherwise sample the bin words
+conditional on the allocation under the relevant law. If the last
+letter \(a\) of the left bin, the pin \(z\), and the first letter \(b\)
+of the right bin are pairwise incomparable, propose
+\(a z b\mapsto b z a\). Accept with probability \(\min(1,w'/w)\)
+in the tilted law, and always in the uniform law. Record the resulting
+allocation. The flow of a full word and its reverse move is proportional
+to the smaller of their weights. Summing over the words gives detailed
+balance for the allocation marginal. Positivity and
+Lemma~\ref{lem:table-allocation} give irreducibility. With no pins,
+or no movable allocation, the allocation space is a singleton.
+
+Choose the same pin for both steps. Sample the left endpoints, using
+the first estimate to ensure that if \(a_1\) is in the common left
+\(A\)-set then \(a_0=a_1\). Conditional on both sampled endpoints,
+sample the right endpoints using the second estimate, so that if
+\(b_0\) is in the common right \(A\)-set then \(b_1=b_0\). The free
+right marginal is independent of the left endpoint, and the tilted
+right marginal is conditional only on its own sampled left endpoint.
+These couplings assign the required common mass label by label on
+the diagonal and distribute the residual masses arbitrarily.
+Complete each word with its conditional law and sample its prescribed
+acceptance decision. Call the resulting accepted or stationary moves
+the two tentative moves. We implement a half-lazy version of each
+marginal chain, coupling the additional holding decisions below.
+
+Only the cut at \(z\) can change its prefix set. First consider
+the labels that start in both prefixes or outside both prefixes.
+\begin{enumerate}
+\item If law \(1\) exports an \(A\)-label \(a_1\) that was in the
+free prefix, then it is in both immediate left bins, by the ordering
+of the bin indices. Hence \(a_0=a_1\). If \(b_0\in B\) its exchange
+is legal. If \(b_0\) is in both right \(A\)-bins, then \(b_0=b_1\)
+and the free exchange is legal as well. Otherwise the free right
+\(A\)-label \(b_0=d\) is already to the left of \(z\) in law \(1\).
+Thus \(d\) and \(z\) are incomparable. The relation \(d<a_0\)
+contradicts the free prefix being an ideal, and \(a_1<d\) contradicts
+\(a_1\) being last before \(z\) in law \(1\). The free exchange is
+therefore always accepted.
+\item If law \(0\) imports an \(A\)-label \(b_0\) that was outside the
+tilted prefix, it is in both immediate right bins, so \(b_1=b_0\).
+For \(a_1\in B\) the tilted exchange moves this \(B\)-label past \(z\)
+and \(b_1\) to the right and only adds table entries. If \(a_1\)
+is in both left \(A\)-bins, then \(a_1=a_0\); the legal exchange
+involves only \(A\)-labels and leaves the weight fixed. In the
+remaining case \(a_1=d\in A\) lies after \(z\) in law \(0\). It is
+incomparable with \(z\). The relation \(d<b_1\) contradicts \(b_0\)
+being first after \(z\) in law \(0\), and \(b_1<d\) contradicts the
+tilted prefix being an ideal. Once more the tilted exchange is
+accepted.
+\end{enumerate}
+The remaining possible violation comes from a label \(d\) initially
+in the tilted prefix alone. It can violate containment only if both
+moves are accepted and \(d=a_1=b_0\): the tilted move exports \(d\)
+while the free move imports it. In this case execute just one of the
+two tentative moves, choosing each with probability \(1/2\). The
+free move alone imports a label already in the tilted prefix, and the
+tilted move alone exports a label absent from the free prefix. Each
+therefore preserves containment. In every other case execute both
+tentative moves with probability \(1/2\), and otherwise execute
+neither. The two cases in the list protect labels initially common
+to both prefixes and labels outside both; the exceptional rule
+protects the only other possible initial membership. Conditional on the
+whole pair of tentative moves, each nontrivial marginal move is
+executed with probability exactly \(1/2\), so its marginal kernel is
+the half-lazy version of its original reversible irreducible kernel.
+Starting from identical allocations, this constructs a finite Markov
+chain supported on the desired containments. Any stationary limit of
+Ces\`aro averages gives a coupling of the two allocation marginals,
+by irreducibility of each marginal chain.
+
+Return to the original pins. If a neighbor of \(x\) is in its
+contracted block, the block factorization gives its same distribution
+under the two laws. Otherwise suppose it is an unpinned predecessor
+neighbor in the tilted word. The label \(c\) of such a neighbor, when
+comparable with \(x\), is a predecessor of \(x\) and must also precede
+its block in the free word. Since its tilted bin can only be earlier
+than its free bin, \(c\) is in the immediate left bin in both
+allocations whenever it is a possible tilted endpoint. The last-position estimate bounds its tilted endpoint
+probability by its free one. Sum over labels and average over the
+coupled allocations. In the other direction a comparable following
+neighbor in the free word must be in the immediate right bin in both;
+the first-position estimate applies.
+\end{proof}
+
+\subsection{Moving one pinned label}
+
+Hold pins \(Z\subset A\) fixed and let \(x\in A\setminus Z\).
+For a feasible rank \(r\) write \(H_r^0\) for the number of extensions
+with \(x\) at \(r\), and \(H_r^w\) for their total weight. We claim
+that \(H_r^w/H_r^0\) is nonincreasing over the feasible ranks \(r\).
+We induct on the total number of labels, the one-label case being
+immediate. Initially contract the system pinned only at \(Z\).
+If a nontrivial block contains \(x\), its internal rank controls the
+event in question and is independent of the comparison table; the
+ratio is constant. If a nontrivial block excludes \(x\), use the
+induction hypothesis on the quotient. Expansion preserves the order
+of all feasible positions of \(x\), and the block multiplicity cancels
+in the ratio. We may thus assume that no contraction is needed for
+the system pinned only at \(Z\).
+
+Consider consecutive physical slots \(r,r+1\), neither pinned in
+\(Z\), such that \(x\) can visit both sides of the boundary. The
+connected word graph of Lemma~\ref{lem:table-allocation} has an edge
+moving \(x\) across this boundary: a move across a pin can cross only
+boundaries incident to that pin. Hence this edge is an ordinary swap
+and both slots are feasible. Write \(\ell_i(j),u_i(j)\) for the
+probabilities of a comparable preceding or following neighbor of
+\(x\) under law \(i\), given \(x\) at \(j\); we only use neighbors
+at the displayed boundary. The comparabilities may be tested in the
+poset with the ordered pins \(Z\) adjoined. Adjoining also the order
+of \(x\) relative to \(Z\) makes no difference to an adjacent swap
+within the bin, since it preserves that order. Moving \(x\) forward
+over a swappable neighbor preserves the table or adds an entry.
+Pairing these forward moves with their inverses gives
+\begin{align*}
+ H_r^w(1-u_1(r))&\ge H_{r+1}^w(1-\ell_1(r+1)),\\
+ H_r^0(1-u_0(r))&= H_{r+1}^0(1-\ell_0(r+1))>0 .
+\end{align*}
+Lemma~\ref{lem:table-neighbors}, with \(x\) temporarily pinned,
+gives \(\ell_1(r+1)\le\ell_0(r+1)\) and \(u_1(r)\ge u_0(r)\).
+The two identities therefore give
+\(H_r^w/H_r^0\ge H_{r+1}^w/H_{r+1}^0\).
+
+It remains to cross a fixed pin \(z\) at position \(p\). If \(x\)
+can visit both sides, connectivity supplies a move taking it between
+\(p-1\) and \(p+1\); in particular, \(x,z\) are incomparable even
+after the pin order on \(Z\) has been added. Contract \(x,z\) to a
+single label \(c\) of \(A\), retaining all incident relations.
+A cycle would give a path from \(x\) to \(z\) or conversely, so the
+quotient is a poset. Words with \(x\) at \(p-1\) correspond to
+quotient words with \(c\) at \(p-1\), by expanding \(c\) to \(xz\);
+words with \(x\) at \(p+1\) correspond to \(c\) at \(p\), by
+expanding to \(zx\). The other pins have the same positions in both
+quotients. Both expansions duplicate the row of \(c\). Apply the
+induction hypothesis to \(c\) and this common increasing weight.
+Chaining these comparisons proves the claim: between any two
+feasible positions every ordinary boundary separating them has an
+exchange as above, and every intervening pin has the stated bypass.
+\par
+Adding a constant \(\varepsilon>0\) and then taking
+\(\varepsilon\downarrow0\) proves the same comparison for all
+nonnegative increasing weights, in particular for indicators of
+up-sets of comparison tables.
+
+\subsection{Simultaneous pins and embedded ideals}
+
+\begin{proof}[Proof of Theorem~\ref{thm:table}]
+We show that \(s\) can be changed to \(t\) by a sequence of feasible
+changes, each moving a single label earlier. Process the marks in
+increasing order of their target positions. At the step for \(x\)
+let \(r=t_x\), change its current position to \(r\), and keep all
+others fixed. Marks already placed lie before \(r\); every other
+remaining mark has current position at least its target, which is
+larger than \(r\). The positions after the change are distinct and
+respect the order on the marks. Indeed all marked predecessors of
+\(x\) have been placed, and any marked successor of \(x\) was later
+than \(x\) before the move.
+
+For completeness, feasibility of this operation includes the
+unmarked labels. Given a position vector \(p\), give every unmarked
+\(v\) the window in all \(n\) physical slots
+\[
+ \left[
+ \max\big(\{1\}\cup\{p_a+1:a\in M,\ a<v\}\big),\
+ \min\big(\{n\}\cup\{p_a-1:a\in M,\ v<a\}\big)\right].
+\]
+Marked labels have singleton windows. Their endpoints and those of
+unmarked labels are ordered along comparable pairs (for an ordered
+mark vector). Any matching of labels to slots respecting the windows
+can thus be sorted to an extension by the position comparators in
+Lemma~\ref{lem:table-allocation}. Write \(p'\) for the vector after
+the step from \(p\). A window whose deadline shortens belongs to a
+predecessor of \(x\); all its marked predecessors already have their
+target positions and its new deadline is at least its target
+deadline. Other unmarked windows can only expand. Thus all windows
+remain nonempty.
+
+Consider Hall's condition on any interval \([i,j]\). If \(i\le r\),
+every label released at or after \(i\) under \(p'\) remains so under
+the target \(t\): a not-yet-placed mark has target position greater
+than \(r\), and the other marked positions are unchanged. All
+deadlines under \(t\) are at most the corresponding deadlines under
+\(p'\). Thus every window contained in \([i,j]\) under \(p'\) is
+contained there under \(t\), giving Hall's bound. If \(i>r\), neither
+\(x\) nor a predecessor of \(x\) is counted under \(p'\); for each
+predecessor all marked predecessors occur strictly before \(r\).
+All other deadlines stayed fixed and releases could only advance, so
+the constrained count is no greater than under the feasible \(p\).
+Hall's criterion applies and completes the construction of the path.
+
+Along this path the one-label result gives the required ordering of
+the probabilities of all up-sets. To retain the \(B\)-word, first
+choose its uniform internal order. This word is independent of the
+internal \(A\)-word and the pattern of \(A\)-slots in a uniform free
+union, hence also of the specified \(A\)-positions. Given this order,
+replace \(B\) by the corresponding chain; the comparisons just proved
+apply. On a finite ordered set, domination on all up-sets gives an
+ordered coupling: in the bipartite transport graph join a smaller
+table to every larger table containing it. For a set of source
+tables its target neighborhood is the up-closure; the required cut
+inequality follows by applying the probability comparison to that
+up-closure. A full-mass flow exists, and the words are recovered by
+their respective conditional laws given the tables and the shared
+\(B\)-word. Finally each \(b\in B\) has the same number of earlier
+\(B\)-labels in both words and at least as many earlier \(A\)-labels
+in \(L_t\), which gives the last assertion.
+\end{proof}
+
+For \(M\) in a finite poset \(I\), define the named end-rank count
+\[
+ h_{I,M}(k)=\#\{L\text{ a word of }I:
+         |I|+1-r_L(a)=k_a\text{ for all }a\in M\}.
+\]
+It is zero for any infeasible vector.
+
+\begin{theorem}\label{thm:ideal-lr}
+Let \(I\) be an ideal of \(J\) and \(M\subseteq I\). For all integer
+vectors \(k\le k'\) coordinatewise,
+\[
+       h_{I,M}(k)\,h_{J,M}(k')
+       \ \ge\ h_{I,M}(k')\,h_{J,M}(k).
+\]
+\end{theorem}
+
+\begin{proof}
+Start with the free union \(A=I,\ B=J\setminus I\). The event
+\(C=\varnothing\) is decreasing and forces \(B\) to precede \(I\).
+At end ranks \(k\) its count is \(e(B)h_{I,M}(k)\), as prepending a
+word of \(B\) leaves the end ranks of \(I\) unchanged. The event that
+all prescribed cross relations of \(J\) occur in \(C\) is increasing,
+because \(I\) is an ideal. At end ranks \(k\) its count is
+\(h_{J,M}(k)\). If the right hand side of the assertion is positive,
+both vectors are feasible in this free union. By Theorem~\ref{thm:table}
+the probability of the former event conditional on the end ranks
+decreases weakly from \(k\) to \(k'\), and that of the latter
+increases weakly. Multiply the two comparisons and cancel the common
+free count denominators and \(e(B)\). A zero right hand side is
+immediate.
+\end{proof}
+
+\section{Separated rows and columns}
+For a poset \(H\) containing \(x\), abbreviate \(h_{H,x}\) by \(h_H\).
+The following inequality controls two ideals that need not be nested.
+\begin{lemma}\label{lem:separate}
+Let \(I,J\) be ideals of a finite poset with \(x\in M=I\cap J\),
+and let \(N=I\cup J\). For \(i<j\),
+\[
+                   h_I(i)h_J(j)\le h_M(i)h_N(j)
+\]
+whenever \(I,J\) are nested or \(j-i\ge|J\setminus I|\).
+\end{lemma}
+\begin{proof}
+If \(I\subseteq J\) the two sides are equal, and if \(J\subseteq I\)
+this is \eqref{eq:one-lr}. Otherwise put \(Y=J\setminus I\) and
+\(m=|Y|\). Apply Theorem~\ref{thm:ideal-lr} to the ideal
+\(J\subseteq N\) with the named marks \(\{x\}\cup Y\).
+At the higher vector take \(x\) at reverse rank \(j\) and the
+elements of \(Y\) at any specified distinct reverse ranks compatible
+with this choice. At the lower vector place \(Y\) in the last \(m\)
+positions, preserving its specified internal order, and place \(x\)
+at reverse rank \(i+m\). Each coordinate is then at most its
+corresponding higher coordinate. All comparisons between \(M\) and
+\(Y\) point towards \(Y\), and \(I\setminus J\) is incomparable with
+\(Y\). Thus every smaller word with \(x\) at reverse rank \(i\)
+extends uniquely by the prescribed final \(Y\)-word. The lower-vector
+counts in \(J,N\) are \(h_M(i),h_I(i)\), respectively.
+Sum the resulting inequality over all higher vectors on \(Y\).
+One may sum over all specifications with a legal internal order on
+\(Y\), taking infeasible entries to have count zero. Each higher
+word is counted once.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:separated}]
+Use the decomposition \eqref{eq:decompose}. For two ideals \(A,B\)
+of \(W\) which are not nested, each member of either difference set
+is incomparable with every member of the other. Hence
+\(|A\setminus B|,|B\setminus A|\le\Delta\).
+Lemma~\ref{lem:separate} applied below \(y\), and to the reversed
+suffix above \(y\), gives
+\[
+\begin{aligned}
+ h_A(i)h_B(j)&\le h_{A\cap B}(i)h_{A\cup B}(j),\\
+ g_A(a)g_B(b)&\le g_{A\cup B}(a)g_{A\cap B}(b).
+\end{aligned}
+\]
+These comparisons hold for nested ideals by the same lemma.
+Multiply them and apply the Ahlswede--Daykin four-functions theorem
+\cite{AD} on the ideal lattice. In detail, the functions at \(A,B\)
+are \(h_A(i)g_A(a)\) and \(h_B(j)g_B(b)\); those at the intersection
+and union are \(h_{A\cap B}(i)g_{A\cap B}(b)\) and
+\(h_{A\cup B}(j)g_{A\cup B}(a)\).
+The product-of-sums conclusion is exactly \eqref{eq:point}.
+\end{proof}
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed this research. OpenAI language models
+developed and checked the proofs, drafted the manuscript, and used exact
+enumeration of small posets to check the rank comparisons and gap inequalities.
+
+\noindent This preprint is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License}.
+
+\begin{thebibliography}{9}
+\bibitem{AD} R. Ahlswede and D. E. Daykin, An inequality for the
+weights of two families of sets, their unions and intersections,
+\emph{Z. Wahrscheinlichkeitstheorie verw. Gebiete} \textbf{43} (1978), 183--185.
+\bibitem{BFT} G. R. Brightwell, S. Felsner and W. T. Trotter,
+\href{https://doi.org/10.1007/BF01110378}{Balancing pairs and the cross product conjecture},
+\emph{Order} \textbf{12} (1995), 327--349.
+\bibitem{CPP2} S. H. Chan, I. Pak and G. Panova,
+\href{https://doi.org/10.1090/tran/8679}{The cross-product conjecture for width two posets},
+\emph{Trans. Amer. Math. Soc.} \textbf{375} (2022), 5923--5961.
+\bibitem{CPPgen} S. H. Chan, I. Pak and G. Panova,
+\href{https://doi.org/10.4153/S0008414X24000087}{On the cross-product conjecture for the number of linear extensions},
+\emph{Canad. J. Math.} \textbf{77} (2025), 535--562.
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre,
+Correlation inequalities on some partially ordered sets,
+\emph{Comm. Math. Phys.} \textbf{22} (1971), 89--103.
+\bibitem{Virtanen} J. T. Virtanen,
+An inclusion coupling of prefix laws and the Chan--Pak rank inequality for all finite posets,
+\href{https://arxiv.org/abs/2610.25227}{arXiv:2610.25227}, 2026.
+\end{thebibliography}
+\end{document}

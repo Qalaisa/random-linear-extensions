@@ -1,0 +1,525 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{letterpaper,left=1.12in,right=1.12in,top=.95in,bottom=1in}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\dd}{\,dt}
+\title{Sharp product bounds for concave functions\\and deletion of two blocks in a poset}
+\author{Xiyu Chen}
+\date{29 November 2026}
+\hypersetup{pdfauthor={Xiyu Chen},pdftitle={Sharp product bounds for concave functions and deletion of two blocks in a poset}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a log-concave probability density on a convex body and two nonnegative
+concave functions \(f,g\), we determine the largest constant \(C_{a,b}\)
+such that \(\E[f^a g^b]\ge C_{a,b}\E[f^a]\E[g^b]\), for all real
+\(a,b>0\). The optimal constant is attained by \(f(t)=t\) and
+\(g(t)=1-t\) on the unit interval with density proportional to
+\(e^{\gamma t}\). The minimizing parameter is unique and has the sign of
+\(b-a\). For \(a=b=p\) this gives
+\(C_{p,p}=(p+1)^2\mathrm B(p+1,p+1)\), including \(C_{1,1}=2/3\).
+For positive integers \(a,b\), the same constant is the infimum of a
+normalized linear-extension ratio for deleting two blocks of those sizes
+with no cover relation between them. Posets of width at most three approach
+the infimum even when the two blocks are mutually incomparable chains.
+In this class the inequality is strict for each finite poset.
+\end{abstract}
+
+\section{The two inequalities}
+
+Let \(K\subset\R^n\) be a compact convex body with nonempty interior.
+For a probability measure \(\mu\) on \(K\), consider the ratio
+\begin{equation}\label{eq:ratio}
+  \frac{\E_\mu[f^ag^b]}{\E_\mu[f^a]\,\E_\mu[g^b]}
+\end{equation}
+for nonnegative continuous concave functions \(f,g\) with positive
+denominators. A small value means that the two functions concentrate
+their large values in different parts of \(K\). On a uniformly weighted
+interval the greatest separation is achieved by affine functions
+vanishing at opposite endpoints. The choice of density becomes decisive
+when the two exponents differ.
+
+For \(\gamma\in\R\), let \(\nu_\gamma\) have density proportional to
+\(e^{\gamma t}\) on \([0,1]\). Write \(T(t)=t\), and put
+\[
+ R_{a,b}(\gamma)=
+ \frac{\E_{\nu_\gamma}[T^a(1-T)^b]}
+      {\E_{\nu_\gamma}[T^a]\,\E_{\nu_\gamma}[(1-T)^b]}.
+\]
+
+\begin{theorem}\label{th:analytic}
+For all \(a,b>0\), all \(K\) as above, every log-concave probability
+density on \(K\), and all nonnegative continuous concave \(f,g\),
+\[
+   \E_\mu[f^a g^b]\ \ge\ C_{a,b}\,\E_\mu[f^a]\E_\mu[g^b],
+       \qquad C_{a,b}=\min_{\gamma\in\R} R_{a,b}(\gamma).
+\]
+There is a unique minimizing parameter \(\gamma_{a,b}\), with
+\(\operatorname{sgn}(\gamma_{a,b})=\operatorname{sgn}(b-a)\).
+In particular, for \(p>0\),
+\[
+   C_{p,p}=(p+1)^2\mathrm B(p+1,p+1).
+\]
+The constant is sharp already on an interval.
+\end{theorem}
+
+Here \(\mathrm B(s,t)=\int_0^1 x^{s-1}(1-x)^{t-1}\,dx\).
+For ordinary concave functions the estimate is
+\(\E_\mu[fg]\ge\tfrac23\,\E_\mu[f]\E_\mu[g]\).
+Even for uniform measure in a prescribed dimension the coefficient \(2/3\)
+is sharp, by taking \(K=[0,1]^n\), \(f(x)=x_1\), \(g(x)=1-x_1\).
+For \(a=2,b=1\) the uniform interval gives \(1/2\), whereas a small
+negative tilt gives a strictly smaller ratio.
+
+The application concerns how the number of linear extensions changes
+when two sets of elements are removed from a finite poset \(P\).
+For an induced subposet \(S\), put
+\(v(S)=e(S)/|S|!\), where \(e(S)\) counts its linear extensions
+and \(v(\varnothing)=1\). Thus \(v(S)\) is the probability that a random
+permutation of \(S\) respects its order. For disjoint nonempty sets \(A,B\)
+of sizes \(a,b\), put \(Q=P\setminus(A\cup B)\) and write
+\begin{equation}\label{eq:del}
+   D_P(A,B)=
+   \frac{v(P)v(Q)}{v(Q\cup A)\,v(Q\cup B)}.
+\end{equation}
+A cover is a comparable pair with no third element strictly between its
+members. The width of a poset is its largest antichain size.
+
+\begin{theorem}\label{th:poset}
+If no cover of \(P\) joins \(A\) to \(B\), then
+\[
+                          D_P(A,B)\ge C_{a,b}.
+\]
+For \(a=b\) and each \(|Q|\ge1\), some finite poset attains equality.
+If every pair in \(A\times B\) is incomparable, the inequality is
+strict. The infimum is still \(C_{a,b}\) when the width is at most three,
+each of \(A,B\) is a chain, and all cross pairs are incomparable.
+\end{theorem}
+
+For example, two incomparable elements have deletion ratio strictly
+greater than \(2/3\), yet this bound cannot be increased. The endpoints
+of a three-element chain give equality under the cover hypothesis.
+
+\paragraph{Relation to earlier results.}
+Borell's inverse H\"older inequality gives the exact uniform-interval
+constant \((a+1)(b+1)\mathrm B(a+1,b+1)\) for arbitrary positive
+exponents \cite[Theorem 5.2]{Borell}, as stated in \cite[Theorem C]{Pecaric}.
+Barnard and Wells \cite{BW} study exponential weights on the half-line
+for reverse H\"older inequalities with conjugate norm exponents.
+For weighted intervals Heinig and Maligranda \cite[Theorem 5.3]{HM}
+characterize sharp reverse H\"older constants by pairs of tent functions,
+including the case of first powers. On boxes with product weights,
+Pe\v cari\'c and Persson \cite[Theorem 3]{PP} obtain sharp endpoint
+comparisons under coordinatewise monotonicity conditions. In one dimension
+their result gives the opposite-endpoint ratio for a fixed weight and
+oppositely monotone concave functions raised to arbitrary positive powers.
+For a general uniformly weighted convex body, Barza and Niculescu
+\cite[Corollary 3]{BN} give the coefficient \(2/(n+2)\) for two first
+powers. Theorem~\ref{th:analytic} treats arbitrary concave factors and
+optimizes over all log-concave densities. The reduction in dimension
+uses the exponential localization theorem of Kannan, Lov\'asz and
+Simonovits \cite{KLS}.
+
+For general \(A,B\) with \(Q\ne\varnothing\), the coordinate-section inequality of
+Alonso-Guti\'errez et al.\ \cite[Theorem 1.6]{AG} applied to the chain
+polytope gives the baseline \(D_P(A,B)\ge\binom{a+b}{a}^{-1}\).
+An isolated old element may be adjoined without affecting this ratio,
+which gives the same bound when \(Q=\varnothing\).
+For one minimal and one maximal element with no cover between them,
+Chan, Pak and Panova \cite[Lemma 9.2]{CPP} give the complementary upper
+bound \(D_P\le1\) by taking leading coefficients in an order-polynomial
+inequality. The geometric reason for the sharper lower bound in
+Theorem~\ref{th:poset} is that the cover hypothesis splits the joint
+insertion region into two factors over each point of the order polytope
+of \(Q\).
+
+\section{Endpoint functions on a weighted interval}
+
+Write \(L_-(t)=1-t\), \(L_+(t)=t\). For a probability measure \(\nu\)
+on \([0,1]\) let \(J_\nu(f,g)\) denote the ratio in
+\eqref{eq:ratio}, with \(a,b\) fixed.
+
+\begin{proposition}\label{prop:endpoints}
+Suppose that \(\nu\) has a positive continuous density on \([0,1]\).
+Then the infimum of \(J_\nu(f,g)\) over all nonzero nonnegative
+continuous concave \(f,g\) equals
+\[
+           \min\{J_\nu(L_+,L_-),J_\nu(L_-,L_+)\}.
+\]
+\end{proposition}
+
+\begin{proof}
+First fix a continuous \(h\ge0\) whose superlevel sets are intervals.
+For \(a>0\) define
+\[
+ c=\inf_\ell \frac{\int h\ell^a\,d\nu}{\int\ell^a\,d\nu},
+\]
+where \(\ell\) ranges over nonzero nonnegative affine functions.
+We claim that \(\int(h-c)f^a\,d\nu\ge0\) for every nonnegative
+concave \(f\). This is immediate if \(h\ge c\) throughout. Otherwise
+\(\{h\ge c\}=[s,t]\) has positive length. Indeed \(c\le\int h\,d\nu\)
+by the constant test function, which rules out both an empty set and
+a singleton. Extend the chord through \((s,f(s)),(t,f(t))\) to an
+affine function \(\ell\) on \([0,1]\). Concavity gives
+\(f\ge\ell\ge0\) on \([s,t]\) and \(\ell\ge f\ge0\) outside it. Hence
+\((h-c)(f^a-\ell^a)\ge0\) pointwise. The integral of
+\((h-c)\ell^a\) is nonnegative by the definition of \(c\), also when
+the chord is identically zero. This proves the claim.
+
+Take \(h=g^b\). The claim permits the infimum over \(f\) to be restricted
+to affine functions. Now fix an affine \(f\) and apply the same argument
+with \(h=f^a\) and exponent \(b\). Thus both functions can be taken
+affine. Up to scaling they have the form
+\(\ell_s=(1-s)L_-+sL_+\), \(0\le s\le1\). For \(s'>s\),
+\(\ell_{s'}/\ell_s\) is increasing on \((0,1)\), so the probability
+measures proportional to \(\ell_s^a\,d\nu\) are increasing in
+likelihood-ratio order. In particular the expectation of any increasing
+test function increases with \(s\), by the covariance inequality for
+two increasing functions of one variable. For a fixed affine second
+factor its \(b\)-th power is monotone, so the first factor can be taken
+at the opposite endpoint of the parameter interval. Repeating this
+choice for the second factor gives one of the two displayed pairs.
+A constant second factor allows either first endpoint.
+\end{proof}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{th:analytic}]
+Set \(C=\inf_\gamma R_{a,b}(\gamma)\). On any segment in \(K\) with
+density exponential in an affine parameter, Proposition~\ref{prop:endpoints}
+proves the inequality with this coefficient. The two orientations of a
+segment correspond to \(\gamma\) and \(-\gamma\). The same statement
+therefore holds on every subsegment.
+
+We give the domain details for the localization step. The interval
+localization lemma \cite[Lemma 2.6]{KLS} says that a product inequality
+between four integrals of continuous nonnegative functions, valid for
+every exponential weight on every subinterval, holds for every
+log-concave weight on the interval. Apply this with the four factors
+\(Cf^a,g^b,f^ag^b,1\), the first two on the smaller side. Thus the
+inequality holds on segments in \(K\) for all log-concave weights.
+
+For the ambient-space version \cite[Theorem 2.7]{KLS}, extend the four
+factors continuously outside \(K\) by composition with metric projection
+onto \(K\). Multiply all four by
+\(\eta_m(x)=\min\{1,m\,\mathrm{dist}(x,\R^n\setminus K)\}\).
+This common cutoff is log-concave because inside \(K\) the distance
+is the infimum of the affine distances to supporting hyperplanes, and
+truncation from above preserves concavity. The extension by zero
+preserves log-concavity. On every exponential needle meeting the interior
+of \(K\), the cutoff times the exponential is a log-concave weight on
+the intersection segment. On the remaining needles the four integrals
+vanish. The ambient theorem now gives the inequality for these four
+continuous factors integrated against \(\mu\). As \(m\to\infty\) the
+cutoff tends to one in the interior, and the boundary is Lebesgue null.
+Dominated convergence proves the assertion. The endpoint functions under
+\(\nu_\gamma\) give the reverse bound on the optimal coefficient.
+\end{proof}
+
+\section{The minimizing exponential density}
+
+Write \(R(\gamma)=R_{a,b}(\gamma)\). At every finite \(\gamma\),
+\(0<R(\gamma)<1\) by strict negative covariance of \(t^a\) and
+\((1-t)^b\). At \(+\infty\) put \(y=\gamma(1-t)\). Under
+\(\nu_\gamma\) the density of \(y\) is proportional to \(e^{-y}\)
+on \([0,\gamma]\). Hence \(\E t^a\to1\), and both
+\(\gamma^b\E[t^a(1-t)^b]\) and \(\gamma^b\E[(1-t)^b]\)
+tend to \(\Gamma(b+1)\) by dominated convergence. Reflection gives
+\(\lim_{\gamma\to-\infty}R(\gamma)=1\) as well. A finite minimum follows.
+At zero, the beta integral gives
+\begin{align}
+ R(0)&=(a+1)(b+1)\mathrm B(a+1,b+1),\label{eq:zero}\\
+ (\log R)'(0)
+ &=\frac{a+1}{a+b+2}+\frac12-\frac{a+1}{a+2}-\frac1{b+2}\notag\\
+ &=\frac{ab(a-b)}{2(a+b+2)(a+2)(b+2)}.\label{eq:slope}
+\end{align}
+
+\begin{lemma}\label{lem:two}
+Each horizontal line intersects the graph of \(R\) at most twice.
+\end{lemma}
+\begin{proof}
+Take independent variables
+\[
+ U\sim\mathrm{Unif}[0,1],\quad V\sim\Beta(a+1,b+1),\quad
+ X\sim\Beta(a+1,1),\quad Y\sim\Beta(1,b+1).
+\]
+Set \(S=U+V\), \(W=X+Y\) and write \(M_S,M_W\) for their moment
+generating functions, and \(p_S,p_W\) for the densities. By independence
+\(R(\gamma)/R(0)=M_S(\gamma)/M_W(\gamma)\). For \(0<z<1\),
+the convolution integrals yield
+\[
+ \frac{p_W(z)}{p_S(z)}
+ =R(0)\,
+   \frac{\int_0^1(1-t)^a(1-zt)^b\,dt}
+        {\int_0^1 t^a(1-zt)^b\,dt}.
+\]
+The probability measure proportional to the denominator integrand has
+increasing density ratio \((t/(1-t))^a\), up to a positive constant,
+relative to the corresponding numerator measure. The logarithmic
+derivative of the displayed ratio is \(b\) times the difference of
+the expectations of \(t/(1-zt)\) under these two measures, in that
+order. This difference is strictly positive. Reflecting the sums about
+\(1\) exchanges \(a\) and \(b\), so the same density ratio is strictly
+decreasing for \(1<z<2\). The densities are positive and continuous
+on \((0,2)\).
+
+For every \(d>0\), \(p_W-dp_S\) consequently has \(j\le2\) sign
+changes. If its bilateral Laplace transform vanished at \(j+1\) distinct
+real values, a nontrivial linear combination of the corresponding
+\(j+1\) exponentials could be chosen to vanish at all \(j\) sign-change
+points. Such a combination has at most \(j\) real zeros counting
+multiplicity, by dividing by the exponential of smallest exponent and
+applying Rolle's theorem inductively. All these zeros are thus simple.
+Choose the overall sign so the combination agrees in sign with
+\(p_W-dp_S\). The integral of the product is strictly positive, yet it
+is a linear combination of the assumed zero transforms. This proves
+the asserted bound on the level sets of \(R\).
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:analytic}]
+The ratio is real analytic and nonconstant. Two distinct minimizers
+would enclose a point of strictly greater value. Since both end limits
+are one, an intermediate horizontal line would then meet the graph at
+least four times. This contradicts Lemma~\ref{lem:two}. Every level
+strictly between the minimum and one occurs once on each side of the
+minimizer, so \(R\) strictly decreases before it and strictly increases
+after it. Formula~\eqref{eq:slope} locates the minimizer on the side
+of zero with sign \(b-a\) for unequal exponents. When \(a=b\),
+reflection makes \(R\) even, and uniqueness forces \(\gamma_{a,a}=0\).
+Formula~\eqref{eq:zero} gives the stated beta value.
+\end{proof}
+
+\section{Two-block deletion and fiber volumes}
+
+The order polytope \(\cO(S)\) consists of \(x\in[0,1]^S\) satisfying
+\(x_i\le x_j\) whenever \(i<j\) in \(S\). Its volume equals \(v(S)\)
+because the coordinates partition the cube, apart from ties, into equiprobable
+orders and precisely \(e(S)\) are admissible \cite{Stanley}.
+The chain polytope \(\cC(S)\) consists of nonnegative vectors with
+\(\sum_{i\in C}x_i\le1\) on every chain \(C\) of \(S\).
+It has the same volume by Stanley's transfer map \cite{Stanley}.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:poset}]
+Write \(q\) for a point of \(\cO(Q)\). Let \(F(q)\) and \(G(q)\)
+be the \(a\)- and \(b\)-dimensional volumes of the fibers over \(q\)
+in \(\cO(Q\cup A)\) and \(\cO(Q\cup B)\), respectively.
+Both polytopes project onto \(\cO(Q)\), since an order-preserving
+assignment on \(Q\) extends by assigning to each new element the
+largest assigned value among its old predecessors, with empty maximum
+zero. The fiber over a convex combination contains the corresponding
+Minkowski combination of the two fibers. The Brunn--Minkowski inequality
+makes \(F^{1/a}\) and \(G^{1/b}\) concave on \(\cO(Q)\). They
+are continuous there because in the defining fiber integrals the indicators
+converge for almost every vector of new coordinates as \(q\) varies.
+The exceptional equalities involving a new coordinate lie in finitely
+many hyperplanes. Constraints solely among old coordinates are already
+satisfied.
+
+Any comparability joining \(A\) to \(B\) factors through an element of
+\(Q\). Indeed a saturated chain crossing between the blocks without
+visiting \(Q\) would use a cover between them. Consequently the two
+individual fibers at \(q\) have Cartesian product equal to the fiber
+of \(\cO(P)\). With uniform probability on \(\cO(Q)\), Fubini gives
+\[
+  D_P(A,B)=\frac{\E[FG]}{\E[F]\E[G]}.
+\]
+Apply Theorem~\ref{th:analytic} to \(F^{1/a},G^{1/b}\). If \(Q\)
+is empty, the absence of a cross cover makes \(P\) the disjoint union
+of the two blocks and the ratio is one.
+
+For \(a=b\), place a point \(x\) between two \(a\)-element chains,
+\(A<x<B\). Conditional on its coordinate \(t\), the two insertion
+volumes are \(t^a/a!\) and \((1-t)^a/a!\), and the coordinate of \(x\)
+in \(\cO(Q)\) is uniform. This gives \(C_{a,a}\). Adjoining any
+disjoint poset on additional old points preserves the ratio and
+realizes any prescribed \(|Q|\ge1\).
+\end{proof}
+
+\begin{proposition}\label{prop:strict}
+If every element of \(A\) is incomparable with every element of \(B\),
+then \(D_P(A,B)>C_{a,b}\).
+\end{proposition}
+
+\begin{proof}
+Use the chain polytope representation. No chain meets both blocks, so
+the joint fiber over \(q\in\cC(Q)\) is again a product. The individual
+fiber volumes \(F,G\) have concave \(a\)-th and \(b\)-th roots and
+are continuous, by the same Minkowski inclusion and hyperplane
+argument. They attain their maxima at \(q=0\), because increasing old
+coordinates only tightens chain constraints. If one of the two volumes
+is constant, the ratio is \(1>C_{a,b}\). This includes \(Q=\varnothing\).
+
+Suppose both are nonconstant. Each has global mean strictly less than
+its value at zero, by continuity and full-dimensionality. Cut \(\cC(Q)\)
+by \(\sum_{i\in Q}q_i=\varepsilon\). For small \(\varepsilon>0\) the
+piece at the origin has positive volume and tends to the origin in
+diameter. Its conditional means of both \(F\) and \(G\) exceed the
+corresponding means on the other piece. Let \(I\) indicate the choice
+of piece. Apply Theorem~\ref{th:analytic} on each convex piece with
+uniform measure. The strict positive covariance of the two conditional
+means gives
+\[
+ \E[FG]\ \ge\ C_{a,b}\E\big[\E(F\mid I)\E(G\mid I)\big]
+       \ >\ C_{a,b}\E[F]\E[G].
+\]
+\end{proof}
+
+\section{Realizing an exponential tilt in width three}
+
+We now construct a poset for which the two normalized fiber volumes
+behave like \(t^a\) and \((1-t)^b\) under a prescribed exponential
+density. The construction first holds two coordinates fixed. A long
+reference chain then supplies those coordinates as ordinary order
+statistics. This also explains why finite strictness is compatible with
+sharpness.
+
+\begin{proposition}\label{prop:realization}
+For each \(\gamma\in\R\) and positive integers \(a,b\), there exists
+a sequence of posets of width at most three, with mutually incomparable
+marked chains \(A,B\) of sizes \(a,b\), for which
+\(D_P(A,B)\longrightarrow R_{a,b}(\gamma)\).
+\end{proposition}
+
+\begin{proof}
+Let \(M\) tend to infinity through the integers and put
+\[
+ r=M^{-3/4},\qquad l=(1-r)/2,\qquad h=(1+r)/2,\qquad
+ k=M+\left\lfloor\frac{\gamma}{2r}+\frac12\right\rfloor .
+\]
+For large \(M\) both \(k\) and \(M\) are positive. Take an old chain
+consisting in order of \(k\) points, two adjacent points \(y<x\), and
+\(M\) points. Take another chain containing two reference points
+\(L<H\). Impose
+\[
+                   L<y<x<H,\qquad L<A<x,\qquad y<B<H ,
+\]
+where \(A,B\) each denote an entire chain. Take the transitive closure
+of just these orders. No directed path from either marked chain can
+reach the other. A three-chain cover consists of the reference chain,
+the \(k\) points followed by \(y\) and \(B\), and \(A\) followed by
+\(x\) and the \(M\) points.
+
+First prescribe the coordinates of \(L,H\) to be \(l,h\) and omit the
+other reference coordinates. Under uniform measure on the feasible
+old coordinates, the coordinates \(s,t\) of \(y,x\) have density
+proportional to
+\[
+                     s^k(1-t)^M\,\mathbf1_{\{l<s<t<h\}} .
+\]
+Indeed, integration over the two unmarked parts of the old chain gives
+\(s^k/k!\) and \((1-t)^M/M!\). The marked-chain volumes at \(s,t\)
+are \((t-l)^a/a!\) and \((h-s)^b/b!\).
+
+Write \(s=l+rv,\ t=l+ru\), so \(0<v<u<1\). Uniformly on this
+triangle,
+\begin{equation}\label{eq:density}
+ k\log(l+rv)+M\log(1-l-ru)
+       =c_M-2Mr(u-v)+\gamma v+O_\gamma(Mr^2+r)
+\end{equation}
+for a constant \(c_M\) independent of \(u,v\).
+To see this, expand the two logarithms at \(1/2\).
+Their linear contributions are \(2kr(v-1/2)\) and
+\(-2Mr(u-1/2)\), and \(2(k-M)r=\gamma+O(r)\).
+Here \(Mr^2\to0\) and \(Mr\to\infty\).
+For any continuous \(\varphi\) on the closed triangle, substitution
+\(w=2Mr(u-v)\) gives
+\begin{align*}
+ &2Mr\int_0^1\int_v^1
+     \varphi(v,u)e^{-2Mr(u-v)+\gamma v}\,du\,dv\\
+ &\hspace{2em}=\int_0^1 e^{\gamma v}
+    \int_0^{2Mr(1-v)}
+       \varphi\big(v,v+w/(2Mr)\big)e^{-w}\,dw\,dv
+ \ \longrightarrow\ \int_0^1\varphi(v,v)e^{\gamma v}\,dv .
+\end{align*}
+By \eqref{eq:density}, after normalization the actual pair \((v,u)\)
+converges in distribution to \((T,T)\), \(T\sim\nu_\gamma\).
+The scaled marked-chain volumes are \(u^a\) and \((1-v)^b\), all
+constant factors canceling in the ratio. Their two means and their
+product mean therefore yield \(R_{a,b}(\gamma)\) in the limit.
+
+It remains to implement the prescribed coordinates. For fixed \(M\)
+choose a reference chain of length \(N\) and take \(L,H\) at positions
+\(\lfloor(N+1)l\rfloor,\lfloor(N+1)h\rfloor\), respectively, for
+large \(N\). Under uniform measure on the reference chain's order
+polytope these are uniform order statistics and converge in probability
+to \(l,h\). For any of the four induced posets in \eqref{eq:del}, its
+order-polytope volume divided by the reference chain volume \(1/N!\)
+is the expectation of the remaining coordinate volume at these two
+order statistics. That volume is a bounded continuous function of the
+two endpoints at \(l,h\) because the varying inequalities are comparisons of
+new coordinates with the endpoints, whose equality sets have measure
+zero. Constraints among reference coordinates are already satisfied.
+All four pinned volumes at \(l,h\) are positive. It follows that for
+fixed \(M\) the finite-poset ratio tends to the pinned ratio as
+\(N\to\infty\). Choosing \(N=N(M)\) so that their difference is at most
+\(1/M\) proves the proposition.
+\end{proof}
+
+Applying Proposition~\ref{prop:realization} with
+\(\gamma=\gamma_{a,b}\) completes Theorem~\ref{th:poset}. For equal
+block sizes the finite equality examples use a separating old element
+between the two chains. For incomparable chains the two old coordinates
+\(y,x\) remain distinct in every finite construction and coalesce after
+rescaling in the limit.
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed the research. OpenAI's GPT-6.2 models
+were used to develop and check the proofs, compare the results with
+earlier literature, and draft the manuscript.
+
+\noindent This preprint is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License}.
+
+\begin{thebibliography}{10}
+\bibitem{AG}
+D. Alonso-Guti\'errez, S. Artstein-Avidan, B. Gonz\'alez Merino,
+C. H. Jim\'enez, and R. Villa,
+Rogers--Shephard and local Loomis--Whitney type inequalities,
+\href{https://doi.org/10.1007/s00208-019-01834-3}{\emph{Math. Ann.}
+\textbf{374} (2019), 1719--1771}.
+\bibitem{BW}
+R. W. Barnard and J. Wells, Weighted inverse H\"older inequalities,
+\href{https://doi.org/10.1016/0022-247X(90)90393-T}{\emph{J. Math. Anal. Appl.}
+\textbf{147} (1990), 198--213}.
+\bibitem{BN}
+S. Barza and C. P. Niculescu,
+Integral inequalities for concave functions,
+\emph{Publ. Math. Debrecen} \textbf{68} (2006), 139--159.
+\bibitem{Borell}
+C. Borell, Inverse H\"older inequalities in one and several dimensions,
+\emph{J. Math. Anal. Appl.} \textbf{41} (1973), 300--312.
+\bibitem{CPP}
+S. H. Chan, I. Pak, and G. Panova, Effective poset inequalities,
+\href{https://doi.org/10.1137/22M1532317}{\emph{SIAM J. Discrete Math.}
+\textbf{37} (2023), 1842--1880}.
+\bibitem{HM}
+H. P. Heinig and L. Maligranda,
+Weighted inequalities for monotone and concave functions,
+\emph{Studia Math.} \textbf{116} (1995), 133--165.
+\bibitem{KLS}
+R. Kannan, L. Lov\'asz, and M. Simonovits,
+Isoperimetric problems for convex bodies and a localization lemma,
+\emph{Discrete Comput. Geom.} \textbf{13} (1995), 541--559.
+\bibitem{Pecaric}
+J. Pe\v cari\'c, Remarks on some results of Alzer, Yang and Teng,
+\emph{Tamkang J. Math.} \textbf{26} (1995), 9--11.
+\bibitem{PP}
+J. Pe\v cari\'c and L.-E. Persson,
+Some weighted multidimensional Berwald, Thunsdorff and Borell inequalities,
+\emph{Math. Pannon.} \textbf{7} (1996), 281--290.
+\bibitem{Stanley}
+R. P. Stanley, Two poset polytopes,
+\emph{Discrete Comput. Geom.} \textbf{1} (1986), 9--23.
+\end{thebibliography}
+\end{document}

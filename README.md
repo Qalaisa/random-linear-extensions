@@ -1,8 +1,18 @@
 # Random Linear Extensions of Finite Posets
 
-**Xiyu Chen · 28 November 2026**
+**Xiyu Chen · 29 November 2026**
 
-A finite partial order allows many ways to arrange its elements in a line. If each valid arrangement is equally likely, how far can an element move, and which pairs have nearly even odds of appearing in either order? The four preprints below study these questions through rank distributions and the geometry of order polytopes.
+A finite partial order allows many ways to arrange its elements in a line. These preprints study the ranks of individual elements, the gaps between them, and the probability that one element precedes another in a uniformly chosen valid arrangement.
+
+## Preprints of 29 November 2026
+
+| Preprint | Main result | Files |
+| --- | --- | --- |
+| **Boundary cross-product inequalities for linear extensions** | For three marked elements, let $F(k,\ell)$ count extensions with successive rank gaps $k,\ell$. For every finite poset and all positive $i,j$, we prove $F(1,1)F(i,j)\le F(1,j)F(i,1)$, answering the boundary question of Brightwell, Felsner and Trotter. | [PDF](boundary-cross-products/boundary-cross-products.pdf) · [TeX](boundary-cross-products/boundary-cross-products.tex) |
+| **The simplex of rank distributions in random linear extensions** | Fix a mark's numbers of predecessors, successors and incomparable elements. The convex hull of its possible rank distributions has explicit vertices, each attained at width at most two. The paper characterizes all posets attaining each vertex. | [PDF](rank-simplex/rank-simplex.pdf) · [TeX](rank-simplex/rank-simplex.tex) |
+| **Sharp product bounds for concave functions and deletion of two blocks in a poset** | We determine the sharp lower bound for the product moment of two nonnegative concave functions under a log-concave density. The same constant governs the deletion of two blocks without a cover relation between them and can be approached by width-three posets. | [PDF](concave-products/concave-products.pdf) · [TeX](concave-products/concave-products.tex) |
+
+## Preprints of 28 November 2026
 
 | Preprint | Main result | Files |
 | --- | --- | --- |
@@ -17,9 +27,17 @@ Run each command from the indicated paper directory with Python 3.10 or later. T
 
 | Directory | Command | What it checks |
 | --- | --- | --- |
+| [boundary-cross-products](boundary-cross-products/) | `python check_gap_fields.py` | Tests the boundary and separated-entry inequalities on exact gap tables for 9,792 six-element marked triples, then checks 32 larger examples by counting paths through order ideals. |
+| [boundary-cross-products](boundary-cross-products/) | `python check_pinned_ranks.py --samples 35` | Tests the marked-rank coupling by exact integer transport on 225 pairs of posets, including 35 seeded examples with seven elements. |
+| [rank-simplex](rank-simplex/) | `python check_rank_simplex.py` | Reconstructs 7,125 count profiles by exact arithmetic and checks rank distributions and vertex equality on 960 marked posets. |
+| [concave-products](concave-products/) | `python verify_deletion_blocks.py --through 6` | Tests the equal-block lower bound on 89,105 deletion pairs and checks strictness when every cross-block pair is incomparable. |
 | [beta-window](beta-window/) | `python verify_window_variance.py --through 6` | Enumerates naturally labeled posets through six elements and tests the discrete variance inequality and its equality condition for every marked element. |
 | [balance-gaps](balance-gaps/) | `python sah_nine_frontier_sharp_verify.py --extremal` | Checks the three integer certificates for the width-two lower bound. The [verification instructions](balance-gaps/README.txt) also give the backward check, upper-bound construction and finite enumeration. |
 | [interval-spectrum](interval-spectrum/) | `python check_interval_spectrum.py` | Reconstructs the certificate posets and checks their interval bounds by counting order ideals. To build an example close to 0.45 and verify all its comparison probabilities, run `python construct_balance.py 9/20 --width 3 --degree 6 --verify`. |
 | [cubic-range](cubic-range/) | `python check_construction.py` | Counts every element's rank distribution in two ways for the width-two examples on 64, 128 and 256 elements. The paper proves the bounds for arbitrary size. |
 
 Each manuscript closes with an authorship and AI disclosure describing the models' roles in developing the arguments, writing the paper and checking its results.
+
+## Licenses for the 29 November preprints
+
+In `boundary-cross-products/`, `rank-simplex/` and `concave-products/`, the PDFs and their LaTeX sources are licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Please credit Xiyu Chen and cite the relevant paper by title. The Python verification scripts in these three directories are licensed under the [MIT License](LICENSES/MIT.txt).

@@ -1,0 +1,395 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{letterpaper,left=1.05in,right=1.05in,top=.9in,bottom=.95in}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{The simplex of rank distributions in random linear extensions}
+\author{Xiyu Chen}
+\date{29 November 2026}
+\hypersetup{pdftitle={The simplex of rank distributions in random linear extensions},pdfauthor={Xiyu Chen}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix the numbers of predecessors, successors, and incomparable elements
+of an element \(x\) in a finite poset. We determine the convex hull of
+the distributions of the position of \(x\) in a uniform random linear
+extension. If \(N\) elements are incomparable with \(x\) and at least
+one other element is comparable with \(x\), the hull is an
+\(N\)-dimensional simplex. Its \(N+1\) vertices have explicit
+binomial entries, and each is realized by a poset of width at most
+two. We characterize all posets realizing each vertex and recover
+the barycentric coordinates from adjacent rank probabilities.
+The same simplex contains the conditional distribution obtained by
+fixing the three internal orders of the predecessors, successors,
+and incomparable elements. As a consequence we obtain the sharp
+upper bound for the probability of every individual rank.
+\end{abstract}
+
+\section{The hull of the possible rank distributions}
+
+Let \(P\) be a finite poset with a marked element \(x\). A linear
+extension is a total ordering of its elements respecting \(P\).
+Choose an extension uniformly and let \(\rk(x)\) be the position of
+\(x\), starting at \(1\). Partition \(P\setminus\{x\}\) into
+its strict predecessors \(D\), strict successors \(U\), and elements
+\(I\) incomparable with \(x\). Write
+\[
+ d=|D|,\qquad u=|U|,\qquad N=|I|,\qquad J=\rk(x)-d-1.
+\]
+Thus \(J\) counts the elements of \(I\) that appear before \(x\).
+For \(0\le j\le N\), set \(p_j=\Prb(J=j)\).
+
+To describe the convex hull of these rank distributions, define
+\begin{align}
+ A_j&=\binom{j+d}{d}, & B_j&=\binom{N-j+u}{u},\nonumber\\
+ K_s(j)&=A_{\min(j,s)} B_{\max(j,s)},&
+ \pi_s(j)&=K_s(j)/Z_s,\qquad Z_s=\sum_{i=0}^N K_s(i).
+ \label{eq:vertices}
+\end{align}
+Here \(0\le s\le N\). Write
+\(\mathcal H_{d,u,N}\) for the set of distributions \(p\) obtained
+from marked posets with the given three cardinalities.
+
+\begin{theorem}\label{th:hull}
+For all nonnegative integers \(d,u,N\),
+\[
+ \conv\mathcal H_{d,u,N}=\conv\{\pi_0,\dots,\pi_N\}.
+\]
+Every \(\pi_s\) is realized by a poset of width at most two. If
+\(d+u>0\), the vectors \(\pi_0,\dots,\pi_N\) are affinely
+independent, so the hull is an \(N\)-simplex. If \(d=u=0\),
+the only distribution is uniform on \(\{0,\dots,N\}\).
+The conditional law of \(J\) given the relative order within
+each of \(D,U,I\) belongs to the same hull.
+\end{theorem}
+
+Stanley proved that the number of linear extensions at each position
+of \(x\), called its height sequence, is log-concave
+\cite{Stanley}. Bir\'o and Trotter gave a combinatorial proof when
+\(I\) is a chain or a two-element antichain \cite{BT}.
+Theorem~\ref{th:hull} determines all \emph{linear} inequalities on
+the normalized height sequence when only \(d,u,N\) are specified:
+an inequality holds for every such sequence exactly when it holds
+at each of the \(N+1\) distributions in \eqref{eq:vertices}.
+
+For example, when \(d=u=1\) and \(N=2\), the vertices are
+\[
+ (3,2,1)/6,\qquad (2,4,2)/8,\qquad (1,2,3)/6 .
+\]
+The central position has probability at most \(1/2\), attained at
+the middle vertex. An endpoint position also has probability at most
+\(1/2\), attained at the corresponding outer vertex.
+Section~\ref{sec:scores} gives the corresponding formulas for every
+choice of parameters.
+
+\section{Interleaving the three internal orders}
+
+Fix a linear extension on each of \(D,U,I\), writing the elements of
+\(D\) as \(v_1,\dots,v_d\) and those of \(I\) as \(c_1,\dots,c_N\)
+in their fixed order. These three choices always occur together:
+list \(D\), then \(x\), then \(I\), then \(U\). Comparabilities between
+different parts can only go from \(D\) to \(I\), from \(I\) to \(U\),
+or from \(D\) to \(U\). For fixed \(J=j\), the prefix before \(x\)
+therefore consists of a legal interleaving of \(D\) with
+\(c_1,\dots,c_j\); the suffix is an independent choice of a legal
+interleaving of \(c_{j+1},\dots,c_N\) with \(U\). Here independence
+of choices means that every legal prefix can be concatenated with
+every legal suffix.
+
+Let \(L(j)\) be the number of prefix interleavings. For each \(i\)
+let \(h_i\) be one less than the smallest \(k\) with \(v_i<c_k\),
+or \(N\) when no such \(k\) exists. If \(y_i\) counts elements of
+\(I\) before \(v_i\), the permitted interleavings correspond exactly
+to the integer vectors
+\[
+ 0\le y_1\le\cdots\le y_d\le j,\qquad y_i\le h_i\quad(1\le i\le d).
+\]
+Without the bounds \(h_i\), this count is \(A_j\).
+
+\begin{lemma}\label{lem:cap}
+For some probability vector \(\alpha=(\alpha_0,\dots,\alpha_N)\),
+the prefix counts satisfy \(L(j)=\sum_{a=0}^N\alpha_a A_{\min(j,a)}\).
+\end{lemma}
+\begin{proof}
+If \(d=0\), both \(L(j)\) and \(A_j\) equal \(1\). Suppose \(d>0\).
+Set \(m_0=1\), \(m_{N+1}=0\), and for \(1\le j\le N\) let
+\[
+ m_j=\frac{L(j)-L(j-1)}{A_j-A_{j-1}} .
+\]
+The numerator counts the admissible tuples with \(y_d=j\).
+Consequently \(m_j\) equals the indicator of \(j\le h_d\) times
+the probability that a uniformly chosen weakly increasing
+\((d-1)\)-tuple in \(\{0,\dots,j\}\) satisfies its coordinate bounds.
+This probability is nonincreasing in \(j\). Indeed,
+\((y_i+i)_{i=1}^{d-1}\) is a uniform ordered subset of size \(d-1\)
+in \(\{1,\dots,j+d-1\}\). To couple with a sample in the next
+larger set, delete a uniformly chosen position from that larger
+ground set, take a uniform subset in the remaining set, and compare
+its original labels with their renumbering after the deletion.
+The original labels are coordinatewise at least as large. The
+marginal subsets in both ground sets are uniform by symmetry.
+For \(d=1\) the sampled tuple is empty and contributes probability
+one. Thus \(m_0\ge\cdots\ge m_{N+1}\).
+Take \(\alpha_a=m_a-m_{a+1}\). Both sides of the desired formula
+equal \(1\) at \(j=0\); for \(j\ge1\) their increments equal
+\((A_j-A_{j-1})m_j\).
+\end{proof}
+
+By reversing the order and applying Lemma~\ref{lem:cap}, the suffix
+count is a mixture of \(B_{\max(j,r)}\), \(0\le r\le N\). Multiplying
+the two counts shows that the conditional extension counts, as a
+vector indexed by \(j\), are a nonnegative combination of the vectors
+\begin{equation}\label{eq:two}
+ H_{a,r}(j)=A_{\min(j,a)}B_{\max(j,r)}
+ \qquad(0\le a,r\le N).
+\end{equation}
+The coefficients are the products of the two sets of mixture weights.
+
+\section{A criterion in adjacent coordinates}
+
+Assume \(d+u>0\). Set \(q_j=A_j/B_j\). Then \(q_0>0\) and \(q_j\)
+is strictly increasing with \(j\). The matrix of the columns in
+\eqref{eq:vertices} is a Green matrix, whose inversion is classical
+\cite{DPP}. The following formula records the inversion in the
+coordinates needed here.
+
+\begin{lemma}\label{lem:cone}
+For a real vector \(f=(f_0,\dots,f_N)\), let \(\ell_0,\dots,\ell_N\)
+be the successive slopes of the linear interpolant through
+\[
+ (0,0),\ (q_0,f_0/B_0),\ \dots,\ (q_N,f_N/B_N).
+\]
+Set \(\ell_{N+1}=0\). Then
+\begin{equation}\label{eq:inv}
+ f=\sum_{s=0}^N\frac{\ell_s-\ell_{s+1}}{B_s}\,K_s .
+\end{equation}
+This representation is unique. All coefficients are nonnegative
+precisely when the interpolant is nondecreasing and concave.
+\end{lemma}
+\begin{proof}
+The interpolant at each node \(q_j\) is
+\(\sum_s(\ell_s-\ell_{s+1})\min(q_j,q_s)\), by summing its successive
+slope changes. Since
+\(B_j B_s\min(q_j,q_s)=K_s(j)\), multiplication by \(B_j\)
+gives \eqref{eq:inv}. The slope drop at \(q_s\) recovers the
+coefficient of the corresponding column independently of all others.
+\end{proof}
+
+\begin{lemma}\label{lem:middle}
+Every vector \(H_{a,r}\) in \eqref{eq:two} is a nonnegative
+combination of \(K_0,\dots,K_N\).
+\end{lemma}
+\begin{proof}
+When \(d=0\) we have \(H_{a,r}=K_r\), and when \(u=0\) we have
+\(H_{a,r}=K_a\). Suppose \(d,u\ge1\).
+For \(j\le\min(a,r)\), the values \(H_{a,r}(j)/B_j\) equal \(B_rq_j\).
+For \(j\ge\max(a,r)\), they equal \(A_a\).
+It suffices to show that the intervening slopes are nonnegative,
+nonincreasing and at most \(B_r\). This also handles a missing
+middle segment and either endpoint.
+
+If \(r\le a\), the middle values are \(A_j\) for \(r\le j\le a\).
+Writing \(\Delta v_j=v_{j+1}-v_j\), their slopes are
+\[
+ \frac{\Delta A_j}{\Delta q_j}
+ =B_{j+1}\,
+   \frac{d/(j+1)}{d/(j+1)+u/(N-j+u)}
+ \qquad(r\le j<a).
+\]
+Both factors are positive and nonincreasing with \(j\), and the
+first is at most \(B_r\).
+
+If \(a\le r\), the middle values are \(A_aB_r/B_j\) for
+\(a\le j\le r\). The reciprocal slope of \(1/B_j\) as a function
+of \(q_j\) satisfies
+\[
+ \frac{\Delta q_j}{\Delta(1/B_j)}
+ = A_j+\frac{N-j+u}{u}\binom{j+d}{d-1}.
+\]
+This quantity is at least \(A_j\), and it is nondecreasing.
+Indeed, its forward difference, multiplied by \(u\), equals
+\[
+  (u-1)\binom{j+d}{d-1}
+  +(N-j-1+u)\binom{j+d}{d-2}\ \ge\ 0 ,
+\]
+where a binomial coefficient with negative lower index is zero.
+It follows that the middle slopes are nonnegative and nonincreasing;
+each is at most \(A_a B_r/A_j\le B_r\). Lemma~\ref{lem:cone} gives
+the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:hull}]
+The conditional count vector lies in the cone generated by the
+\(K_s\), by the two preceding sections. Dividing by its coordinate
+sum places the conditional law in the convex hull of the \(\pi_s\).
+Averaging over the three internal orders gives the same inclusion
+for the unconditional law. This reasoning also covers \(d=u=0\):
+each fixed order on \(I\) then admits exactly one insertion at each
+position.
+
+To realize \(\pi_s\), start with two disjoint chains
+\[
+ v_1<\cdots<v_d<x<w_1<\cdots<w_u,\qquad
+ c_1<\cdots<c_N .
+\]
+When \(d>0\) and \(s<N\), add \(v_d<c_{s+1}\); when \(u>0\) and
+\(s>0\), add \(c_s<w_1\). Take the transitive closure. All \(c_i\)
+remain incomparable with \(x\). With \(j\) of them before \(x\),
+the prefix interleavings number \(A_{\min(j,s)}\): after \(s\)
+elements of the second chain, all predecessors must have appeared
+before the next one. The suffix count is \(B_{\max(j,s)}\) by
+reversal. Thus the rank counts are \(K_s\), giving the reverse
+inclusion. When \(d+u>0\), Lemma~\ref{lem:cone} proves linear
+independence of the \(K_s\), hence affine independence after
+normalization. The case \(N=0\) gives the single distribution
+concentrated at \(J=0\).
+\end{proof}
+
+For a probability vector \(p\) in the hull, its barycentric weight at
+\(\pi_s\) is \(Z_s(\ell_s-\ell_{s+1})/B_s\), with slopes computed
+from \(p\). Thus every interior weight uses only three consecutive
+probabilities. For \(d=u=1\), the columns are discrete tents with
+zeros at indices \(-1\) and \(N+1\). The slopes of \(K_s(j)\) in \(j\)
+drop by \(N+2\) at \(s\) and are constant on either side. Hence in
+this case the hull consists of all probability vectors satisfying
+\[
+              2p_j\ge p_{j-1}+p_{j+1}\quad(0\le j\le N),
+              \qquad p_{-1}=p_{N+1}=0 .
+\]
+Indeed, the coefficients of the unnormalized columns are the
+displayed second differences divided by \(N+2\).
+
+\section{All posets realizing a vertex}
+
+For disjoint subsets \(S,T\), write \(S<T\) if every element of \(S\)
+is below every element of \(T\), and write \(S\parallel T\) if every
+cross pair is incomparable. The ordinal sum \(S\oplus T\) retains
+the internal orders and imposes \(S<T\).
+
+\begin{theorem}\label{th:extreme}
+Suppose \(d+u>0\). A marked poset realizes \(\pi_s\) if and only if
+\(I=L\oplus R\) for subsets \(L,R\) with \(|L|=s\) such that
+\[
+    D\parallel L,\qquad D<R,\qquad L<U,\qquad R\parallel U .
+\]
+The orders internal to \(D,U,L,R\) may be arbitrary.
+\end{theorem}
+\begin{proof}
+Under the displayed conditions every choice of internal orders on
+\(D,U,I\) gives the two interleaving counts used in the vertex
+construction of Theorem~\ref{th:hull}, proving sufficiency.
+
+Conversely, suppose the unconditional law is \(\pi_s\). By
+extremality, every conditional law for a triple of internal orders
+equals \(\pi_s\). The same applies to every normalized \(H_{a,r}\)
+with positive product weight in that conditional law.
+If \(d,u>0\) and \(a\ne r\), at least one step \(j\) to \(j+1\) lies
+between \(a\) and \(r\). On that step \(H_{a,r}(j+1)/H_{a,r}(j)\)
+is either \(1\) or
+\((A_{j+1}/A_j)(B_{j+1}/B_j)\). Both values lie strictly between
+\(B_{j+1}/B_j\) and \(A_{j+1}/A_j\), whereas each \(K_s\) has one of
+these two endpoint ratios. Thus \(a=r\), and then \(a=r=s\) by
+independence. If \(d>0,u=0\), we have \(H_{a,r}=K_a\), so
+\(a=s\). The case \(u>0,d=0\) gives \(r=s\).
+In particular, whenever \(d>0\), every choice of internal orders
+has the prefix counts \(L(j)=A_{\min(j,s)}\).
+
+Assume \(d>0\). At \(j=s\) all interleavings are allowed, so each
+of \(c_1,\dots,c_s\) is incomparable with every element of \(D\).
+If \(s<N\), the count at \(s+1\) stays equal to \(A_s\). Appending
+\(c_{s+1}\) to each of the \(A_s\) interleavings gives that many
+legal words. If \(v_d\) were incomparable with \(c_{s+1}\), the
+word consisting of \(v_1,\dots,v_{d-1}\), followed by
+\(c_1,\dots,c_{s+1}\), then \(v_d\), would be an additional legal
+word. Hence \(v_d<c_{s+1}\). We may take any maximal element of
+\(D\) as \(v_d\) independently of the order on \(I\), so all of
+\(D\) is below \(c_{s+1}\).
+
+Let \(L_D\) consist of the elements of \(I\) incomparable with all
+of \(D\). It is an ideal in \(I\), and hence some extension of \(I\)
+starts with \(L_D\). In every extension the first \(s\) elements
+are in \(L_D\), and, when it exists, the next is above all of \(D\).
+Thus \(|L_D|=s\), including the cases \(s=0,N\). Every extension
+of \(I\) starts with exactly this set. It follows that \(L_D<I\setminus
+L_D\): an incomparable cross pair would have an extension in the
+opposite order. Every minimal element of \(I\setminus L_D\) can
+occur immediately after \(L_D\), so \(D<I\setminus L_D\).
+
+When \(u>0\), order reversal yields the corresponding ordinal
+split at size \(s\), with its lower set below \(U\) and its upper
+set incomparable with \(U\). If both sides are nonempty in the sense
+that \(d,u>0\), the two splits coincide since every extension of
+\(I\) has the same \(s\)-element initial set. With one parameter
+zero the other split already gives all required conditions.
+\end{proof}
+
+\section{Sharp bounds for rank scores}\label{sec:scores}
+
+For any real score \(h:\{0,\dots,N\}\to\mathbb R\), the minimum
+and maximum of \(\E h(J)\) among all marked posets with the given
+parameters are respectively the minimum and maximum of
+\[
+           \frac{1}{Z_s}\sum_{j=0}^N h(j)K_s(j)
+               \qquad (0\le s\le N).
+\]
+This follows by applying the linear functional to the simplex and
+using vertex realization. In particular one can ask for a single
+position even when that position is far from the mean.
+
+\begin{corollary}\label{cor:atom}
+For each \(0\le j\le N\),
+\[
+  \max_{(P,x)}\Prb\bigl(\rk(x)=d+1+j\bigr)
+       =\left(1+\frac{j}{d+1}+\frac{N-j}{u+1}\right)^{-1}.
+\]
+When \(d+u>0\), the equality cases are precisely the posets in
+Theorem~\ref{th:extreme} with \(s=j\).
+\end{corollary}
+\begin{proof}
+For \(0\le s<N\), the ratio \(K_{s+1}(i)/K_s(i)\) is constant for
+\(i\le s\), where it equals \(B_{s+1}/B_s\), and for \(i\ge s+1\),
+where it equals \(A_{s+1}/A_s\). If \(d+u>0\) the second constant
+is strictly larger. The normalization ratio \(Z_{s+1}/Z_s\) is a
+strict convex combination of the two constants. Consequently
+\(\pi_s(j)\) increases up to \(s=j\) and decreases thereafter.
+Summing \eqref{eq:vertices} on the two sides of \(j\) by the
+hockey-stick identity yields
+\[
+  Z_j= A_jB_j\left(1+\frac{j}{d+1}+\frac{N-j}{u+1}\right).
+\]
+The claimed value is \(\pi_j(j)\). For \(d=u=0\) uniformity gives
+the same formula.
+\end{proof}
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed the research. OpenAI models
+developed and reviewed the proofs, drafted the manuscript, and
+checked the decomposition and the vertex characterization by
+exact arithmetic on examples of finite posets.
+
+\noindent This preprint is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License}.
+
+\begin{thebibliography}{9}
+\bibitem{BT} C. Bir\'o and W. T. Trotter,
+A combinatorial approach to height sequences in finite partially ordered
+sets, \emph{Discrete Math.} \textbf{311} (2011), 563--569.
+\href{https://doi.org/10.1016/j.disc.2010.12.020}{doi:10.1016/j.disc.2010.12.020}.
+\bibitem{DPP} J. Delgado, G. Pe\~na and J. M. Pe\~na,
+Accurate and fast computations with Green matrices,
+\emph{Appl. Math. Lett.} \textbf{145} (2023), 108778.
+\href{https://doi.org/10.1016/j.aml.2023.108778}{doi:10.1016/j.aml.2023.108778}.
+\bibitem{Stanley} R. P. Stanley,
+Two combinatorial applications of the Aleksandrov--Fenchel inequalities,
+\emph{J. Combin. Theory Ser. A} \textbf{31} (1981), 56--65.
+\href{https://doi.org/10.1016/0097-3165(81)90053-4}{doi:10.1016/0097-3165(81)90053-4}.
+\end{thebibliography}
+\end{document}
