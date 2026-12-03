@@ -1,0 +1,636 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{letterpaper,left=1.05in,right=1.05in,top=0.92in,bottom=0.90in}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sd}{sd}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\U}{\mathcal U}
+\title{A sharp entropy threshold for nearly uniform orders\\
+in random linear extensions}
+\author{Xiyu Chen}
+\date{}
+\hypersetup{pdfauthor={Xiyu Chen},pdftitle={A sharp entropy threshold for nearly uniform orders in random linear extensions}}
+\begin{document}
+\makeatletter
+\begin{center}
+{\LARGE\@title\par}\medskip
+{\large\@author\par}
+\end{center}
+\makeatother
+
+\begin{abstract}
+Let $\pi_X$ be the relative order of a specified set $X$ in a uniformly
+random linear extension of an $n$-element poset.
+If $\liminf H(\pi_X)/(|X|\log n)\ge 1/2$, then for every fixed $k$
+there are $k$ elements of $X$ whose relative order converges to uniform
+in total variation. The coefficient $1/2$ is sharp for each $k\ge3$,
+both for the full extension and for the order of a maximum antichain.
+For every $\zeta>0$ we construct series-parallel posets in which both
+entropies exceed $(1/2-\zeta)\log n$ per element, yet every triple has
+an ordering of probability at most $1/6-\eta_\zeta$.
+The upper bound encodes relative orders using the geometry of the order
+polytope. The construction replaces the end chains of a recursive
+example of Aires by smaller copies at several scales.
+\end{abstract}
+
+\section{Entropy and local orders}
+Let $P$ be a finite poset with $n$ elements and $e(P)$ linear extensions.
+Choose an extension uniformly. For a nonempty $X\subseteq P$, let
+$\pi_X$ be its restriction to $X$, and write $H(\pi_X)$ for the Shannon
+entropy, with natural logarithms. In particular $H(\pi_P)=\log e(P)$.
+Write $\mathcal L(S)$ for the set of orders on $S$. For $|X|\ge k$ set
+\[
+ \delta_k(X;P)=
+ \max_{\substack{S\subseteq X\\ |S|=k}}
+ \ \min_{\sigma\in\mathcal L(S)}\PP(\pi_S=\sigma),
+ \qquad \delta_k(P)=\delta_k(P;P).
+\]
+We set $\delta_k(X;P)=0$ when $|X|<k$. Write $\U_S$ for the uniform law
+on the $k!$ orders of $S$. If all order probabilities are at least
+$1/k!-\xi$, the total variation distance to $\U_S$ is at most $k!\xi$,
+by summing the negative deviations. Conversely this distance bounds
+every single order deficit.
+
+\begin{theorem}\label{th:upper}
+Fix $k\ge2$ and $0<\varepsilon<1/k!$. There are constants
+$a=a(k,\varepsilon)>0$ and $C=C(k,\varepsilon)$ such that, for every
+$n$-element poset and every nonempty $X\subseteq P$,
+\[
+ \delta_k(X;P)\le 1/k!-\varepsilon
+ \quad\Longrightarrow\quad
+ \frac{H(\pi_X)}{|X|}\le
+      (1/2-a)\log n+C\log\log(3n).
+\]
+In particular, along any sequence with $n\to\infty$,
+$\liminf H(\pi_X)/(|X|\log n)\ge1/2$ implies
+$\delta_k(X;P)\to1/k!$ for each fixed $k$.
+\end{theorem}
+
+The parameter $\tau(P)=\max_{\varnothing\ne X\subseteq P}H(\pi_X)/|X|$
+was introduced by Aires and Kahn \cite[Section~2]{AK}. Theorem~\ref{th:upper}
+applies to every maximizing set. For the whole ground set, its
+qualitative conclusion already follows by combining two results of
+Aires and Kahn and of Aires, as we explain in Section~\ref{sec:global}.
+
+\begin{theorem}\label{th:lower}
+For every $0<\zeta<1/2$ there are $\eta>0$ and a sequence of
+series-parallel posets $P$ of orders $n\to\infty$, with specified
+maximum antichains $A$ of size $w$, such that
+\[
+ \min\left\{\frac{\log e(P)}{n},\frac{H(\pi_A)}{w},
+                   \log w\right\}\ \ge\ (1/2-\zeta)\log n,
+ \qquad \delta_3(P)\le 1/6-\eta .
+\]
+Every pair in $A$ has both orders with probability $1/2$.
+\end{theorem}
+
+For each fixed $k\ge3$ the same examples have
+$\delta_k(P)\le 1/k!-6\eta/k!$. Indeed, a specified order on a triple
+in a $k$-set is a disjoint union of $k!/6$ orders on the whole set.
+For pairs, $e(P)\le w(P)^n$ by
+counting the choices at each step of an extension, and
+$w(P)\to\infty$ implies $\delta_2(P)\to1/2$ by Aires \cite[Theorem~1]{Aires}.
+Thus the global threshold asserted to be sharp concerns $k\ge3$.
+
+Aires and Kahn \cite[Theorem~1.7 and the paragraph following
+Conjecture~2.12]{AK} proved several sufficient conditions for a pair with
+balance at least $1/e-o(1)$ and proposed that each should produce
+asymptotically uniform orders of every fixed size.
+Section~\ref{sec:four} gives a single family satisfying their hypotheses
+(b)--(e) while keeping a fixed triple deficit. This also answers their
+suggestion that $\tau(P)\to\infty$ might suffice for uniform $k$-orders.
+Their condition (a), $w(P)/\sqrt n\to\infty$, is a separate question.
+
+\section{Encoding the relative order of a specified set}
+Let $F$ be uniform in the order polytope
+\[
+ \OO(P)=\{z\in[0,1]^P:z_x\le z_y\text{ whenever }x<_P y\}.
+\]
+Its decomposition into simplices indexed by extensions
+\cite{Stanley} gives two facts. The order of the coordinates has the
+uniform extension law. Independently of this order, their sorted values
+have the law of the order statistics of $n$ independent uniforms on
+$[0,1]$. Put $\mu_x=\E F_x$, $\sigma_x=\sd F_x$, and define
+\[
+ \ell(x,y)=|\mu_x-\mu_y|+\sd(F_x-F_y).
+\]
+Every coordinate and every nonconstant linear image in one dimension
+has a log-concave density. We use the following two geometric estimates.
+All metric lengths here are in coordinate units, i.e., rank units
+divided by $n+1$.
+
+\begin{lemma}\label{lem:geometry}
+Suppose $\delta_k(X;P)\le1/k!-\varepsilon$. There are constants
+$C,D\ge1$, depending only on $k,\varepsilon$, with these properties.
+\begin{enumerate}
+\item For any subset $Y\subseteq X$ of $\ell$-diameter at most $b$,
+one can choose at most $C\max(1,b/u)^D$ centers in $Y$ so that every
+element of $Y$ is within $\ell$-distance $u$ of a center.
+\item For $0<v\le 1/2$ and $t\in\R$, at most $C/v$ elements of $X$
+have $\sigma_x\in[v,2v)$ and $\mu_x\in[t,t+v)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The second bound is the estimate for $K_X$ in
+\cite[proof of Theorem~4, just before (15)]{Aires}, with error
+$\varepsilon/2$. For the first, we recall the local argument of
+\cite[Lemma~9]{Aires} to make its applicability to $Y$ explicit.
+Take an $r/2$-separated family in an $r$-ball of $Y$ centered at $z$,
+and split its mean coordinates into intervals of length $r/8$.
+Within each interval set $V_x=(F_x-F_z)/r$. Then $\E V_x^2\le1$,
+and distinct $x,y$ in the interval satisfy $\sd(V_x-V_y)>3/8$.
+The bound $\|f_U\|_\infty\le\sqrt2/\sd(U)$ for a log-concave
+random variable $U$ with density $f_U$ \cite[(3)]{Aires} gives
+$\PP(|V_x-V_y|\le h)\le Ch$. The finite Koml\'os selection theorem
+\cite[Theorem~8]{Aires} bounds the number in each interval: sufficiently
+many would yield $k$ with every order probability at least
+$1/k!-\varepsilon/2$. The subtraction of the common random $F_z$
+preserves their relative order. There are only a bounded number of
+intervals. A maximal separated family therefore gives a bounded
+half-radius cover, also on every subset. Iteration gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+Write $m=|X|$. The conditional variance of a coordinate at rank $j$
+is $j(n+1-j)/[(n+1)^2(n+2)]$. Hence
+\[
+ \frac{n}{(n+1)^2(n+2)}\le\sigma_x^2\le1/4.
+\]
+Group the labels by their dyadic scales $v$ ($v\le\sigma_x<2v$);
+there are $O(\log(2n))$ choices. Within each scale make cells with index
+$i=\lfloor\mu_x/v\rfloor$. Each has at most $C/v$ elements by
+Lemma~\ref{lem:geometry}, and its $\ell$-diameter is at most $5v$.
+Set
+\[
+ a=\frac1{16(D+1)},\qquad u=n^{-1/2-2a}.
+\]
+Call a cell large if it contains more than $n^{1/2-a}$ labels.
+Then $v\le C n^{-1/2+a}$ for each large cell, so it has a $u$-net of
+at most $C'n^{3aD}$ labels. Fix such nets and the assignment $x\mapsto p(x)$
+of every large-cell label to a center before sampling. The total number
+of centers is at most $C'm n^{3aD-1/2+a}$.
+
+With probability $1-O(n^{-3})$ the following bounds hold jointly for
+absolute constants $C_1,C_2$:
+\begin{align*}
+ |F_x-\mu_x|&\le C_1\sigma_x\log(2n) &&(x\in X),\\
+ |F_x-F_{p(x)}|&\le C_1u\log(2n) &&(x\text{ in a large cell}),\\
+ \#\{y\in P:F_y\in I\}&\le C_2(nu+1)\log(2n)
+      &&(|I|\le C_1u\log(2n)).
+\end{align*}
+For the first two inequalities use the exponential tail for centered
+log-concave variables \cite[(4)]{Aires}, followed by a union bound.
+For the third, enlarge each interval to endpoints on a $1/n$ grid in
+$[0,1]$, adding at most $2/n$ to its length. For any fixed grid
+interval the count is binomial, by the order-statistic representation.
+The binomial upper tail gives the claim on all $O(n^2)$ grid intervals
+of the relevant lengths after increasing $C_2$.
+
+We count the possible restrictions on this event. For each $x$,
+record $d_x=\lfloor F_x/v\rfloor-i$, an integer with
+$O(\log(2n))$ possible values. Next record the sequence of pairs $(v,d_x)$
+in the order of the $m$ coordinates. These records cost
+$O(m\log\log(3n))$ in log cardinality. In a fixed $(v,d)$ subsequence
+the labels occur in increasing order of their original cells $i$, since
+their realized bin indices are $i+d$. The first record identifies the
+members of every such cell within the subsequence. It therefore remains
+to give their order within each cell.
+
+For a small cell give each of its labels its position within that
+subsequence and cell, costing at most $(1/2-a)\log n$ per label. For
+the large cells first give the actual ranks of the centers among all
+$n$ coordinates. These cost $O(m)$ altogether, since
+$3aD-1/2+a<0$. Give each label the signed difference from its
+center's rank. By the last two event bounds this costs at most
+\[
+ (1/2-2a)\log n+O(\log\log(3n))
+\]
+per label. The recovered global ranks sort each remaining cell. This
+decodes $\pi_X$ using at most
+$m((1/2-a)\log n+O_{k,\varepsilon}(\log\log(3n)))$ in log cardinality.
+Splitting the entropy according to the event adds at most
+$\log2+O(n^{-3})\log(m!)$. This proves the estimate, with constants
+enlarged for bounded $n$. Its limiting assertion follows on every
+subsequence with a fixed order deficit.
+\end{proof}
+
+\begin{corollary}\label{cor:packing}
+For fixed $k,\varepsilon$ there are $a',c>0$ such that, for sufficiently
+large $n$, if $H(\pi_X)/|X|\ge(1/2-a')\log n$, then $X$ contains at
+least $c|X|$ pairwise disjoint $k$-sets on each of which every order
+has probability greater than $1/k!-\varepsilon$.
+\end{corollary}
+\begin{proof}
+Remove a maximal disjoint family and let $B$ consist of the remaining
+labels. If $s=|X|-|B|$, insertion of the removed labels in a fixed
+label order gives $H(\pi_X)\le H(\pi_B)+s\log |X|$. Theorem~\ref{th:upper}
+bounds $H(\pi_B)$ by $|B|(1/2-a/2)\log n$ for large $n$; this also
+holds when $B$ is empty. Taking $a'=a/4$ forces
+$s\ge a|X|/[2(1+a)]$, and each selected set has $k$ elements.
+\end{proof}
+
+\subsection{A short proof for the whole extension}\label{sec:global}
+Given all coordinates except $F_x$, let $L_x$ be the length of its
+admissible interval and $c_x=\E L_x/2$. The interval has endpoints
+$\max_{y<x}F_y$ and $\min_{y>x}F_y$, with empty extrema taken as
+$0$ and $1$, respectively. Aires \cite[Theorem~4 and its proof]{Aires}
+shows that $\delta_k(P)\le1/k!-\varepsilon$ implies
+$\sum_x c_x\le Cn^{1/2-\gamma}$ for some $\gamma(k,\varepsilon)>0$.
+The chain-polytope centroid estimate of Aires and Kahn
+\cite[Lemma~5.8 and (29)--(30)]{AK}, with Stanley's volume formula
+\cite{Stanley}, gives $e(P)\le e\,n^n\prod_x c_x$. The
+arithmetic--geometric mean inequality now yields
+\[
+ \frac{\log e(P)}n\le\frac1n+\log\!\left(\sum_x c_x\right)
+       \le (1/2-\gamma)\log n+O_{k,\varepsilon}(1).
+\]
+The encoding proof above applies also when the high-entropy set occupies
+only a small part of $P$.
+
+\section{Recursive examples with high extension entropy}\label{sec:example}
+We use $Q\oplus R$ for the ordinal sum, in which every element of $Q$
+precedes every element of $R$. Parallel composition is disjoint union
+with no relations between components. Both operations preserve the
+relative order law inside a component. For the ordinal sum this follows
+by concatenation; for the disjoint union it follows by uniform
+interleaving of independent extensions.
+
+Aires's recursive example \cite[Theorem~6 and Section~5.1]{Aires} uses
+two identical parallel branches. Inside each branch, two recursive
+copies are placed between two end chains of lengths proportional to the
+copy size. We keep the two central copies, and use smaller recursive
+copies in place of the end chains. This makes nearly all labels
+participate in parallel interleavings at nearly every scale.
+
+Fix an integer $\ell\ge2$. Start with the singleton $P_0$. To form
+$P_r$ for $r\ge1$, let $D_r$ be the list consisting of a singleton
+followed by $P_0,P_1,\ldots,P_{r-\ell}$ in that order; the latter
+list is empty when $r<\ell$. Let $B_r$ be the ordinal sum in the list
+\[
+ D_r,\quad P_{r-1},\quad P_{r-1},\quad D_r^{\mathrm{rev}},
+\]
+where the reversal acts only on the list. Use a fresh copy at every
+occurrence. Form $P_r$ from two copies of $B_r$ in parallel. With
+$n_r=|P_r|$ and $w_r=w(P_r)$, the recurrences give
+\begin{equation}\label{eq:size}
+ n_r=4n_{r-1}+4+4\sum_{j=0}^{r-\ell}n_j,\qquad w_r=2^r .
+\end{equation}
+We use empty sums as zero. Since $n_r\ge4n_{r-1}$, we have
+\[
+ 4\le\frac{n_r}{n_{r-1}}
+ \le4+\frac4{n_{r-1}}+\frac{16}{3}\,4^{1-\ell}\le10 .
+\]
+In particular, writing $g_\ell=4+(16/3)4^{1-\ell}$,
+\begin{equation}\label{eq:ngrowth}
+ \limsup_{r\to\infty}r^{-1}\log n_r\le\log g_\ell.
+\end{equation}
+
+\subsection{Every label contributes to the entropy recursion}
+Put $h_r=\log e(P_r)/n_r$ and $f_r=n_r^{-1}\log\binom{n_r}{n_r/2}$,
+so $f_r\to\log2$. A uniform label of $P_r$ falls into a central copy
+at level $J=r-1$ with probability $4n_{r-1}/n_r$, or a copy on an
+end list at level $J=j$ with probability $4n_j/n_r$ for
+$0\le j\le r-\ell$. Assign $J=0$ to the four remaining singletons.
+Counting extensions by the top parallel interleaving and all internal
+extensions gives
+\[
+ h_r=f_r+\E h_J,\qquad
+ \E(r-J)\le1+\frac{4r}{n_r}+4\sum_{s\ge\ell}s\,4^{-s}.
+\]
+Indeed $n_{r-s}/n_r\le4^{-s}$. Define
+$d_\ell=1+4\sum_{s\ge\ell}s4^{-s}$. For every
+$t<\log2/d_\ell$ with $t>0$ and all sufficiently large $r$,
+$f_r\ge t\E(r-J)$. Induction now gives $h_r\ge tr-C_t$: enlarge
+$C_t$ to cover the finitely many initial levels, then use $J<r$.
+Together with \eqref{eq:ngrowth} this yields
+\begin{equation}\label{eq:entropywidth}
+ \liminf_r\frac{h_r}{\log n_r}
+      \ge\frac{\log2}{d_\ell\log g_\ell},\qquad
+ \liminf_r\frac{\log w_r}{\log n_r}
+      \ge\frac{\log2}{\log g_\ell}.
+\end{equation}
+Both right sides approach $1/2$ as $\ell\to\infty$.
+
+For example $\ell=2$ gives $n_1=8$ and $n_{r+1}=5n_r$ for $r\ge1$.
+Writing $L_r=\log e(P_r)$ and $F_r=\log\binom{n_r}{n_r/2}$, one has
+$L_r=F_r+4\sum_{j<r}L_j$. Subtraction gives
+$L_{r+1}-5L_r=F_{r+1}-F_r$. Since $F_r=n_r\log2+O(\log n_r)$,
+the increments of $h_r$ are $(4/5)\log2+O((\log n_r)/n_r)$,
+with summable errors. Thus this fixed construction has
+\[
+ \frac{\log e(P_r)}{n_r}=
+       \frac{4\log2}{5\log5}\log n_r+O(1).
+\]
+
+\subsection{Fluctuations within an ordinal summand}
+Consider one occurrence of an old $P_j$ in a branch of size $b=n_r/2$.
+Write $m=n_j$ and let $a,c$ be the numbers of elements before and
+after the occurrence, so $b=a+m+c$. There is $q=q_\ell>0$ with
+\begin{equation}\label{eq:padding}
+ a,c\ge qm,\qquad b\ge(2+2q)m .
+\end{equation}
+For a central copy $m=n_{r-1}$, each outer list contains at least
+$n_{r-\ell}\ge10^{1-\ell}m$ labels when $r\ge\ell$, and contains a
+singleton at earlier levels. For a noncentral $P_j$, its nearer end
+has a preceding $P_{j-1}$ in the direction from that end when $j>0$,
+and a singleton when $j=0$. This gives at least $m/10$ at each end.
+The second assertion follows by applying the central estimate to the
+two largest copies and the two exterior lists.
+
+Within an old copy let $X$ be the uniform order-polytope coordinate of
+any label and let $X'$ denote its coordinate at level $r$. The
+two branches have independent coordinate vectors. Within one branch
+we have the joint embedding, for every coordinate of the old copy,
+\begin{equation}\label{eq:dir}
+ X'=L+TX,\qquad (L,T,1-L-T)\sim\mathrm{Dirichlet}(a,m+1,c)
+\end{equation}
+independently of the old coordinate vector. Indeed the two adjacent
+boundary order statistics of the branch, at positions $a$ and
+$a+m+1$, give $L$ and $R=L+T$. Uniform spacings give \eqref{eq:dir},
+and conditional on the boundaries the $m$ interior order statistics
+rescale to fresh uniform order statistics. Their extension is uniform
+inside the copy by ordinal concatenation.
+
+\begin{lemma}\label{lem:variance}
+There is $C_\ell<\infty$ such that $n_r\Var F_x\le C_\ell$ at every
+level and for every label. Moreover, for distinct labels in the same
+old copy of a branch,
+$\operatorname{Corr}(X',Y')\ge\rho_\ell>0$, uniformly in the occurrence,
+its level and the choice of labels.
+\end{lemma}
+\begin{proof}
+With $\mu=\E X$, total variance gives
+\[
+ \Var X'=\E T^2\Var X+\Var((1-\mu)L+\mu R).
+\]
+The last term is the variance of a linear statistic of a Dirichlet
+vector with coefficients $1,\mu,0$. It is at most $1/[4(b+2)]$,
+since these coefficients lie in $[0,1]$. It follows that
+\[
+ 2b\Var X'\le
+  \frac{2b(m+1)(m+2)}{m(b+1)(b+2)}\,m\Var X+1/2 .
+\]
+For all sufficiently large $m$ the multiplier is at most some
+$\lambda_\ell<1$ by \eqref{eq:padding}. For bounded $m$ the entire
+right side is bounded uniformly in $b$, since $\Var X\le1/4$.
+The two outer singletons have the extreme order-statistic marginals
+of a $b$-sample, with variance $b/[(b+1)^2(b+2)]$.
+A single constant now propagates by induction.
+
+To compare the covariance to the local variance even in a small copy
+near the end, put $s=b+1$ and $K=ac/[s^2(s+1)]$. Dirichlet moments give
+\[
+ \Cov(L,R)=K,\quad
+ \Var L=(1+(m+1)/c)K,\quad \Var R=(1+(m+1)/a)K.
+\]
+All three quantities are between $K$ and $C_q K$. The old coordinates
+have nonnegative covariance by positive association of the uniform
+measure on the order polytope \cite[Section~2]{Aires}. For two labels
+in the same old copy total covariance thus gives
+\[
+ \Cov(X',Y')\ge
+ \Cov((1-\E X)L+(\E X)R,(1-\E Y)L+(\E Y)R)\ge K.
+\]
+On the other hand, $\E T^2=(m+1)(m+2)/[s(s+1)]$, and
+\[
+ \frac{\E T^2\Var X}{K}\le
+ C_\ell\frac{(m+1)(m+2)}{m}\frac{s}{ac}\le C'_\ell .
+\]
+Here $s/(ac)=1/a+1/c+(m+1)/(ac)=O_q(1/m)$. The boundary part of
+the variance is at most $C_qK$. The two variances are consequently at
+most $C''_\ell K$, proving the correlation bound.
+\end{proof}
+
+\subsection{A fixed deficit on every triple}
+The coordinate marginals in $P_r$ are totally ordered by stochastic
+dominance. Start at $P_0$. Within a copy \eqref{eq:dir} applies the
+same independent increasing affine map to all coordinates; between
+distinct ordinal summands there is a deterministic comparison.
+Parallel duplication repeats the same list of laws.
+
+Take any three mutually incomparable elements and descend to their
+smallest common recursive $P_s$. Their order law is preserved under
+this descent. Two lie in the same parallel branch, hence in the same
+old copy, since elements from different summands of that branch are
+comparable. Call their coordinates $X',Y'$. The third coordinate $Z'$
+is in the independent branch. The two-coordinate order-polytope
+marginal has monotone conditional laws in both directions
+\cite[Section~5.1, following Lemma~10]{Aires}. Thus if all six orders
+have probability at least $1/6-\xi$, the rectangle estimate of
+\cite[Lemma~10]{Aires} gives, for all $u,v$,
+\begin{equation}\label{eq:rect}
+ 0\le \PP(X'\le u,Y'\le v)-\PP(X'\le u)\PP(Y'\le v)\le48\xi .
+\end{equation}
+Standardize each coordinate separately, obtaining $V,W$ of variance
+one with $\Cov(V,W)\ge\rho_\ell$ by Lemma~\ref{lem:variance}. The
+rectangle bound is unchanged. If $T_M$ denotes clipping to $[-M,M]$,
+the exponential tail $\PP(|V|>t)\le e^{1-t}$ gives
+$\|V-T_M V\|_2\le\sqrt{2e}\,e^{-M/2}$, and similarly for $W$.
+Clipping does not increase variance. Cauchy--Schwarz therefore gives
+$\Cov(T_M V,T_M W)\ge\rho_\ell/2$ for a fixed $M=M_\ell$.
+Writing the clipped variables as integrals of threshold indicators
+expresses this covariance as the integral of the left side of
+\eqref{eq:rect} over $[-M,M]^2$ in standardized coordinates. Hence
+\[
+ \xi\ge\frac{\rho_\ell}{384 M_\ell^2}>0 .
+\]
+A triple containing a comparable pair has a zero order probability.
+This proves a uniform triple deficit throughout the family, for each
+fixed $\ell$.
+
+\section{Entropy on a maximum antichain}
+A useful local estimate compares the coordinate windows on an antichain
+with the spread of their positions around one common center.
+
+\begin{lemma}\label{lem:antichain}
+Let $A$ be an antichain of size $w\ge1$. Suppose $t\in\R$ and $s>0$
+satisfy $\sum_{x\in A}\E(F_x-t)^2\le ws^2$. With $c_x=\E L_x/2$
+as in Section~\ref{sec:global}, there is an absolute $C$ such that
+\[
+ H(\pi_A)\ge\log(w!)+\sum_{x\in A}\log(c_x/s)-Cw.
+\]
+\end{lemma}
+\begin{proof}
+Given the coordinates off $A$, the $F_x$ for $x\in A$ are independent
+and uniform on their admissible intervals: the slice is a product since
+the labels of $A$ are incomparable. The conditional differential
+entropy is therefore $\sum_{x\in A}\E\log L_x$.
+
+We verify the logarithmic integrability needed here. The function $L_x$
+is nonnegative and concave on the order polytope, since its upper
+endpoint is a minimum of affine functions and its lower endpoint a
+maximum. By convexity of its hypograph and Pr\'ekopa's theorem
+\cite[Theorem~4.1]{AK}, $S(u)=\PP(L_x\ge u)$ is log-concave on
+$[0,\infty)$, with $S(0)=1$. Thus $S(u+v)\le S(u)S(v)$, so
+$\E L_x^2=2\int_0^\infty\int_0^\infty S(u+v)\,du\,dv
+\le2(\E L_x)^2$. Paley--Zygmund gives $S(\E L_x/2)\ge1/8$.
+Log-concavity between this point and zero gives
+$\PP(L_x<v\E L_x)\le 1-8^{-2v}\le2v\log 8$ for $0<v\le1/2$.
+Integrating the tail of $(-\log(L_x/\E L_x))_+$ proves
+$\E\log L_x\ge\log\E L_x-C_0$. The use of a strict inequality here
+also covers constant window lengths.
+
+Now compare the joint coordinate law on $A$ to $w$ independent
+$N(t,s^2)$ variables. Its cross entropy is at most
+$w\log(s\sqrt{2\pi e})$, and its differential entropy is at least
+the conditional differential entropy just computed. Taking relative
+orders cannot increase relative entropy. The Gaussian order is uniform,
+so
+\[
+ \log(w!)-H(\pi_A)
+ \le w\log(s\sqrt{2\pi e})-\sum_{x\in A}\E\log L_x.
+\]
+Substitution gives the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:lower}]
+Choose the singleton at level zero, and at every level select the
+descendants of the previously chosen labels in the \emph{first central
+copy} of each branch. Their union $A_r$ is an antichain of maximum size
+$w_r=2^r$. The swaps of the parallel branches in the chosen copies act
+as the automorphisms of a complete rooted binary tree on its leaves.
+They act transitively on $A_r$, and any two leaves can be interchanged
+by an automorphism that preserves their unordered pair. In particular
+their means agree and every pair order is fair.
+
+The antichain window inequality of Aires and Kahn
+\cite[Theorem~5.4]{AK} gives $\sum_{x\in A_r}c_x\ge w_r^2/(2n_r)$;
+see also \cite[(6)]{Aires}. By transitivity $c_x\ge w_r/(2n_r)$
+for every chosen label. Set $t$ to their common mean and take
+$s=(C_\ell/n_r)^{1/2}$ by Lemma~\ref{lem:variance}. Lemma~\ref{lem:antichain}
+and $\log(w!)\ge w\log w-w$ give
+\[
+ \frac{H(\pi_{A_r})}{w_r}\ge 2\log w_r-\tfrac12\log n_r-O_\ell(1).
+\]
+By \eqref{eq:entropywidth}, choose $\ell$ sufficiently large that
+both the extension entropy coefficient and twice the width coefficient
+minus $1/2$ are greater than $1/2-\zeta$. Fix this $\ell$, discard
+finitely many initial terms, and use the uniform deficit from
+Section~\ref{sec:example}.
+\end{proof}
+
+\section{Four hypotheses for pair balance}\label{sec:four}
+For $x\in P$, let $h(x)$ be its expected rank (starting at one) and
+$\alpha(x)=|\{y:y\le_Px\}|$. Let $\operatorname{ht}(P)$ be the number
+of elements in a longest chain. A fractional matching of antichains
+assigns each antichain $S$ a weight $\lambda_S\ge0$ with
+$\sum_{S\ni x}\lambda_S\le1$ for each label $x$.
+
+\begin{corollary}\label{cor:four}
+The posets and maximum antichains in Theorem~\ref{th:lower} may also
+be chosen to satisfy simultaneously
+\[
+ \operatorname{ht}(P)=o(n),\qquad
+ \frac1n\sum_{x\in P}\frac{h(x)}{\alpha(x)}\longrightarrow\infty,
+ \qquad \frac{\log e(P)}{n}\longrightarrow\infty,\qquad
+ \frac1n\sum_S\lambda_S|S|^2\longrightarrow\infty
+\]
+for a fractional matching of antichains. These are conditions (b)--(e)
+of \cite[Theorem~1.7]{AK}.
+\end{corollary}
+\begin{proof}
+We first give an auxiliary family in which the normalized expected-rank
+sum is large and every triple has a deficit. For a fixed integer
+$G=10^8$, let $Q_j$ be the parallel union of chains of lengths
+$G,G^2,\ldots,G^j$, with $N=|Q_j|$. Chains of geometrically increasing
+lengths occur in Koml\'os's example discussed after
+\cite[Theorem~1.7]{AK}. For the $i$th label of a chain of length $M$,
+the coordinate is the $i$th uniform order statistic, with
+$\mu=i/(M+1)$, variance $\mu(1-\mu)/(M+2)$, and $h=(N+1)\mu$.
+Consequently
+\[
+ \frac{1}{N+1}\sum_{x\in Q_j}\frac{h(x)}{\alpha(x)}
+       =\sum_{i=1}^j\frac{G^i}{G^i+1}=j-O(1).
+\]
+
+To check the triple deficit, take one coordinate on each of three
+different chains, denoting by $X$ the one on the shortest chain and by
+$Y,Z$ the others. They are independent. Suppose every order has
+probability at least $1/6-1/100$. Then each direction of any pair
+has probability at least $p=1/3$. A chain coordinate $Y$ of mean $\mu_Y$
+satisfies $\PP(Y\le t)\le t/\mu_Y$ for $0\le t\le1$: the number of
+uniforms at most $t$ is binomial of mean $Mt$, and $i=(M+1)\mu_Y$
+are needed. Thus
+\[
+ p\le\PP(X\ge Y)\le
+       \PP(X\ge p\mu_Y/2)+\PP(Y\le p\mu_Y/2)
+       \le\frac{2\mu_X}{p\mu_Y}+\frac p2.
+\]
+It follows that $\mu_Y/\mu_X\le4/p^2$. Reflecting the coordinates gives
+the same bound for $(1-\mu_Y)/(1-\mu_X)$; both bounds hold for $Z$
+as well. With $\sigma_U=\sd U$, the ratio of chain lengths and the
+variance formula give
+\[
+ \max(\sigma_Y,\sigma_Z)\le (4/p^2)\sqrt{2/G}\,\sigma_X.
+\]
+Here $(M_X+2)/(M_Y+2)\le2/G$ since $M_Y\ge GM_X$ and $M_X\ge2$.
+Chebyshev applied in the unfavorable direction of $Y-Z$ gives
+$|\mu_Y-\mu_Z|\le p^{-1/2}(\sigma_Y+\sigma_Z)$, hence
+$\E|Y-Z|\le3(\sigma_Y+\sigma_Z)$. Independence and the log-concave
+density bound $\|f_X\|_\infty\le\sqrt2/\sigma_X$ now give
+\[
+ \PP(\min(Y,Z)<X<\max(Y,Z))\le
+    \frac{\sqrt2}{\sigma_X}\E|Y-Z|
+       \le\frac{48}{p^2\sqrt G}<\frac1{10}.
+\]
+The two orders putting $X$ in the middle have total mass at least
+$2(1/6-1/100)>1/10$, a contradiction. A triple with two coordinates
+on the same chain has a zero order probability. Thus every $Q_j$ has
+$\delta_3(Q_j)\le1/6-1/100$.
+
+For the main construction use Theorem~\ref{th:lower} with $\zeta/2$,
+and prepend $Q_j$ to $P_r$ by an ordinal sum, taking the largest $j$
+with $|Q_j|\le n_r/\sqrt{\log n_r}$. Then $N$ is within a constant
+factor of $n_r/\sqrt{\log n_r}$ and $j$ is of order $\log n_r$.
+The resulting size $n=N+n_r$ is $(1+o(1))n_r$. The contribution to
+$\sum h/\alpha$ from $Q_j$ is unchanged and is of order $N\log N$,
+which dominates $n$. Every triple meeting both ordinal factors has a
+comparable pair. Within each factor the relative orders are unchanged.
+For large $r$ the chosen antichain in $P_r$ remains maximum in the new
+poset since $w(Q_j)=j<2^r$. Both entropy lower bounds and the width
+estimate retain the required coefficient by the slack in $\zeta$.
+
+Finally $\operatorname{ht}(P_r)\le4\cdot3^{r-1}$ for $r\ge1$. Indeed
+the height recurrence is
+$H_r=2+2H_{r-1}+2\sum_{i=0}^{r-\ell}H_i$, with $H_0=1$.
+It is dominated by the recurrence with $\ell=2$, for which $H_1=4$
+and $H_{r+1}=3H_r$ for $r\ge1$. Since $n_r\ge4^r$, adding the height
+of $Q_j$, at most $N$, still gives height $o(n)$. Partition the new
+poset into antichains by longest-chain level, assigning weight one to
+each part. Cauchy--Schwarz gives $\sum_S\lambda_S|S|^2\ge
+n^2/\operatorname{ht}(P)$, which proves the last condition.
+\end{proof}
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed this research. OpenAI's GPT-6.2
+models were used to develop and check the proofs, compare the results
+with the literature, and draft the manuscript.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{Aires}
+M. Aires, \emph{Proof of the Kahn--Saks conjecture}, 2026.
+\href{https://arxiv.org/abs/2609.30895}{arXiv:2609.30895}.
+\bibitem{AK}
+M. Aires and J. Kahn, \emph{Balancing extensions in posets of large
+width}, 2025.
+\href{https://arxiv.org/abs/2509.11549}{arXiv:2509.11549}.
+\bibitem{Stanley}
+R. P. Stanley, Two poset polytopes,
+\emph{Discrete Comput. Geom.} \textbf{1} (1986), 9--23.
+\href{https://doi.org/10.1007/BF02187680}{doi:10.1007/BF02187680}.
+\end{thebibliography}
+\end{document}

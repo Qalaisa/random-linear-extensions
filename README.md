@@ -1,8 +1,17 @@
 # Random Linear Extensions of Finite Posets
 
-**Xiyu Chen · 29 November 2026**
+**Xiyu Chen · 3 December 2026**
 
-A finite partial order allows many ways to arrange its elements in a line. These preprints study the ranks of individual elements, the gaps between them, and the probability that one element precedes another in a uniformly chosen valid arrangement.
+A finite partial order allows many ways to arrange its elements in a line. These preprints study the ranks of individual elements, the gaps between them, and the probability that one element precedes another in a uniformly chosen valid arrangement. Related papers study entropy in random permutations and algorithms for counting integer solutions.
+
+## New and revised preprints of 3 December 2026
+
+| Preprint | Main result | Files |
+| --- | --- | --- |
+| **A sharp entropy threshold for nearly uniform orders in random linear extensions** | If the relative order of a specified set $X$ has entropy with $\liminf H(\pi_X)/(\lvert X\rvert\log n)\ge 1/2$, then for each fixed $k$ some $k$ elements of $X$ have asymptotically uniform relative order. The threshold is sharp for every $k\ge3$, even on a maximum antichain. | [PDF](entropy-threshold/entropy-threshold.pdf) · [TeX](entropy-threshold/entropy-threshold.tex) |
+| **Local order bias and entropy loss in random permutations** | If the relative order on every $k$-element set has total variation distance at least $\varepsilon$ from uniform, then the entropy deficit is at least $c_k\varepsilon^2\log(n!)$ for sufficiently large $n$. The direction of bias can vary with the set. | [PDF](local-order-entropy/local-order-entropy.pdf) · [TeX](local-order-entropy/local-order-entropy.tex) |
+| **Deterministic relative approximation for integer fibers with bounded maximal minors** | For a rank-$r$ integer system with maximal minors bounded in absolute value by $\Delta$, a deterministic algorithm approximates the number of integer solutions in a box in $(2+r\Delta)^{O(r)}\operatorname{poly}(s,1/\varepsilon)$ bit operations, where $s$ is the input length. | [PDF](bounded-minor-counting/bounded-minor-counting.pdf) · [TeX](bounded-minor-counting/bounded-minor-counting.tex) |
+| **Rank ranges and balanced comparisons in random linear extensions** (revised) | For any fixed tolerance around probability $1/2$, some element has at least $c_\varepsilon D^{1/3}$ comparison partners in that interval, where $D$ is the maximum number of elements incomparable to one element. This holds at every width, and a width-two family attains the order of growth. | [PDF](cubic-range/cubic-range.pdf) · [TeX](cubic-range/cubic-range.tex) · [Construction checks](cubic-range/README.txt) |
 
 ## Preprints of 29 November 2026
 
@@ -19,7 +28,6 @@ A finite partial order allows many ways to arrange its elements in a line. These
 | **Beta domination for coordinates of order polytopes** | An explicit beta distribution bounds each coordinate in convex order, with a characterization of equality. The variance bound proves the sharp window conjecture of Aires and Kahn. | [PDF](beta-window/beta-window.pdf) · [TeX](beta-window/beta-window.tex) |
 | **The optimal balance constant for width-two posets outside the equality family** | After excluding Aigner's equality family, the infimum is a quadratic irrational approximately equal to 0.3488423726391748. A periodic family approaches it, and every finite example lies strictly above it. | [PDF](balance-gaps/balance-gaps.pdf) · [TeX](balance-gaps/balance-gaps.tex) · [Certificates and instructions](balance-gaps/README.txt) |
 | **An interval of accumulation points for the balance constants of finite posets** | For each fixed width of at least two, the accumulation set contains a left neighborhood of one half. At widths two and three it contains the entire interval from 99/224 to 1/2, even with at most six incomparable partners per element. | [PDF](interval-spectrum/interval-spectrum.pdf) · [TeX](interval-spectrum/interval-spectrum.tex) · [Constructor](interval-spectrum/construct_balance.py) |
-| **A sharp cubic bound for rank ranges in random linear extensions** | If the largest rank range is $D$ and the largest rank standard deviation is $\sigma$, then $D\le C(1+\sigma)^3$. A width-two family shows that the exponent is optimal. | [PDF](cubic-range/cubic-range.pdf) · [TeX](cubic-range/cubic-range.tex) · [Construction checks](cubic-range/README.txt) |
 
 ## Reproducing the computations
 

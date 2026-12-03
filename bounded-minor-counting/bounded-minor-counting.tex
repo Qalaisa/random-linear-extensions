@@ -1,0 +1,825 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{letterpaper,left=1.05in,right=1.05in,top=0.92in,bottom=0.90in}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sd}{sd}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\TV}{TV}
+\title{Deterministic relative approximation for integer fibers with bounded maximal minors}
+\author{Xiyu Chen}
+\date{}
+\hypersetup{pdfauthor={Xiyu Chen},pdftitle={Deterministic relative approximation for integer fibers with bounded maximal minors}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic relative approximation scheme for the number of integer solutions of
+\(Ax=b\) in a box with binary endpoints. If \(A\) has row rank \(r\), its maximal minors
+have absolute value at most \(\Delta\), and the input has bit length \(s\), the running time is
+\((2+r\Delta)^{O(r)}\operatorname{poly}(s,1/\epsilon)\).
+The degrees of the polynomial are absolute. The algorithm also recognizes empty and infinite fibers.
+On finite boxes it extends to products of positive log-concave weights given by logarithmic value oracles.
+The proof separates directions of small variance by a conditional tail bound along integer circuits.
+In the remaining directions a local mass estimate on each lattice residue class permits deterministic compression by axis-parallel rectangles.
+\end{abstract}
+
+\section{The counting problem}
+For an integral \(r\)-by-\(n\) matrix of full row rank put
+\(\Delta=\max_{|I|=r}|\det A_I|\).
+Redundant equations may first be removed by rational elimination, after checking their right hand sides.
+We measure \(\Delta\) on the independent rows retained. The entries of the matrix, the target \(b\),
+and all finite interval endpoints are binary integers. A missing endpoint is specified explicitly.
+All running times count bit operations. Write
+\[
+ {\cal X}=\{x\in\Z^n:Ax=b,\ \ell_i\le x_i\le u_i\ (1\le i\le n)\}.
+\]
+\begin{theorem}\label{th:main}
+There is a deterministic algorithm which reports whether \({\cal X}\) is empty or infinite
+and otherwise returns a positive rational \(\widehat N\) satisfying
+\((1-\epsilon)|{\cal X}|\le\widehat N\le(1+\epsilon)|{\cal X}|\).
+For \(0<\epsilon<1/2\) its running time is
+\[
+ (2+r\Delta)^{O(r)}\operatorname{poly}(s,1/\epsilon),
+\]
+where \(s\) is the binary input length, including the encoding of the rational accuracy request.
+\end{theorem}
+The distinction between binary bounds and a common small capacity already matters in one equation.
+For \(A=(1,\ldots,1)\) the fiber counts two-row contingency tables with prescribed margins, since
+the first row gives the \(x_i\), and the column sums give the \(u_i\).
+Exact counting in this case is \(\#\mathrm P\)-complete \cite{DKM}.
+Alon and Halman \cite{AH} give a deterministic fully polynomial approximation scheme for
+two-row tables. Halman \cite{Halman} treats the integer knapsack inequality with binary
+multiplicities. In higher rank, Dadush et al.\ \cite{DDHSW} count exactly in the
+nonnegative standard form, with \((n\|A\|_\infty)^{r+o(1)}\) arithmetic operations times a factor logarithmic in the target size.
+Gribanov and Malyshev \cite{GM} give exact algorithms for determinant-bounded polyhedra
+parameterized also by the maximum number of vertices over right hand sides.
+Here each coordinate can have its own capacity, and the rank affects only the parameter factor in the bit complexity.
+
+On finite intervals let \(w_i(k)>0\) and assume \(w_i(k)^2\ge w_i(k-1)w_i(k+1)\) at interior integers.
+We use the following value model. A deterministic oracle on input \((i,k,p)\) returns a dyadic
+approximation to \(\log w_i(k)\) to absolute error \(2^{-p}\), with \(O(M+p+1)\) bits
+(or rounded to this format). An input bound gives \(|\log w_i(k)|\le 2^M\). Set
+\[
+ Z(b)=\sum_{x\in{\cal X}}\prod_{i=1}^n w_i(x_i).
+\]
+\begin{theorem}\label{th:weighted}
+For finite interval supports the algorithm reports emptiness exactly and otherwise returns
+a dyadic approximation to \(\log Z(b)\) of absolute error at most \(\epsilon\).
+The number of bit operations and oracle calls is bounded by
+\[
+ (2+r\Delta)^{O(r)}\operatorname{poly}(s,M,1/\epsilon).
+\]
+Each precision request has \(p=\operatorname{poly}(s,M,\log(1/\epsilon))\).
+The internal cost of answering the oracles is additional.
+\end{theorem}
+Logarithms are natural unless the base is indicated. For unit weights a logarithmic error
+at most \(\epsilon/2\) suffices for Theorem~\ref{th:main}, including final binary rounding.
+The finite unweighted count has polynomial bit length. Weighted counts can have logarithms
+of much greater magnitude, which accounts for the output convention of Theorem~\ref{th:weighted}.
+
+There are two scales in the algorithm. After exponential tilting, a small standard deviation
+in a basis direction permits summation over a short list of right hand sides in lower rank.
+The list has to be short under the law \emph{conditioned on the equations}.
+Large standard deviations instead allow a relative estimate of a point probability.
+A target residue may have very small probability, so this second estimate is made within
+each residue class, whose total probability is maintained separately.
+
+\section{Integral coordinates, feasibility and faces}\label{sec:pre}
+First test each interval for emptiness. At rank zero use the empty determinant convention
+\(\Delta=1\) and check the constant equations. Choose the sign of each nonzero
+column by its first nonzero entry and reflect its coordinate
+if needed. Group equal signed columns. Proportional columns of different magnitudes remain
+distinct. Denote the resulting columns by \(a_j\) and the sums of their coordinates by \(z_j\),
+\(1\le j\le m\). Every integer in a group sum interval is attained, also for intervals with
+missing endpoints. By the column bound of Lee, Paat, Stallknecht and Xu
+\cite[Theorem~1.4]{LPSX}, which allows nonprimitive columns, \(m=O(r^2\Delta^2)\).
+The determinant parameter itself can be obtained by enumerating the bases of this initial list.
+Keep an original basis \(B_0\) throughout. In the coordinates
+\(D_0=|\det B_0|B_0^{-1}\), both the target and all columns are integral and every
+column entry has magnitude at most \(\Delta\), by Cramer's rule. The same statements hold
+for any other original basis. In particular, a basis of a subset can be completed
+to an original basis before taking coordinates. We use \(B^{-1}\) for tilts and \(D_0\)
+for dynamic programming.
+
+A circuit of a column set is a support-minimal nonzero linear dependence, rescaled to
+relatively prime integer coefficients and given either orientation. Its support has at most
+\(r+1\) elements and its coefficients have absolute value at most \(\Delta\). Indeed, omit
+one column from the dependence, complete the independent support to an original basis and
+use Cramer's rule, then divide the coefficients by their gcd. Any \(v\) in the real kernel
+is a nonnegative real combination of at most \(m\) circuits conformal to \(v\)
+(each nonzero entry has the same sign as the corresponding entry of \(v\)).
+Intersect the kernel with the closed orthant of \(v\), fixing its zero entries.
+An extreme ray has a one-dimensional kernel on its support, since otherwise a small
+perturbation in both directions stays in the cone. The assertion follows by conic
+Carath\'eodory. These arguments also apply to the original \(n\) columns with repetitions.
+
+\begin{lemma}\label{lem:feas}
+Given a feasible rational group sum \(\nu\) of polynomial encoding length, one can decide
+integer feasibility by a dynamic program in \((2+m+\Delta)^{O(r)}\operatorname{poly}(s)\)
+time. Rational linear programming supplies such a point whenever the real fiber is nonempty.
+\end{lemma}
+\begin{proof}
+If \(z\) is an integer solution, decompose \(z-\nu=\sum_h\lambda_h c^h\) conformally.
+Then \(z-\sum_h\lfloor\lambda_h\rfloor c^h\) is an integer solution in the box,
+coordinatewise between \(z\) and \(\nu\), and at distance at most \(m\Delta\) from \(\nu\)
+in maximum norm. Intersect each integer group interval with this neighborhood.
+Accumulate the attainable sums of the columns \(D_0a_j\) one group at a time.
+Relative to the partial sum of the rounded centers, each coordinate has
+\(O(1+m^2\Delta^2)\) possibilities. At the last step test \(D_0 b\).
+\end{proof}
+
+Rational linear programming supplies \(\nu\), or detects real infeasibility.
+Zero columns give independent factors. If the nonzero-column system is integer feasible,
+an unbounded zero coordinate gives infinitely many assignments. More generally test boundedness
+on the \emph{original} real fiber, including directions within groups. A nonzero rational
+recession direction has an integral multiple, hence an integer feasible unbounded fiber is infinite.
+For a bounded real fiber, linear programming gives polynomial-bit extrema for every coordinate.
+Round these extrema outwards and intersect with the original bounds.
+Delete fixed coordinates and retain their contributions. Translate each remaining
+oriented interval to \([0,L_i]\) and update \(b\) and the weights. Rank zero
+then consists entirely of independent one-dimensional sums. Throughout, original bases and
+determinants can be retained for all coordinates that survive deletions.
+
+For now assume that the log weights \(g_i=\log w_i\) are specified by rational concave
+piecewise-linear functions on their intervals. Unit weights have \(g_i=0\).
+Section~\ref{sec:oracle} produces this representation at the required accuracy.
+Write \(I_j\) for the coordinates in group \(j\), \(L'_j=\sum_{i\in I_j}L_i\), and
+\[
+ W_j(k)=\sum_{\sum_{i\in I_j}x_i=k}\prod_{i\in I_j}w_i(x_i).
+\]
+All these sequences are positive on their interval supports and log-concave by the convolution
+theorem for log-concave sequences \cite{Hoggar}.
+
+A recursive state consists of a set of groups and an integral remaining target. Each group keeps its
+original weights and interval. Discard a real infeasible state, and, if desired, perform the exact
+test of Lemma~\ref{lem:feas} on entry. If the target is on a relative boundary face of the zonotope
+\(\sum_j[0,L'_j]a_j\), a supporting functional fixes all groups on which it is nonzero at
+the corresponding endpoints. The full forced set can be found by minimizing and maximizing each
+group coordinate in the box slice. At the minimal face, a relative-interior exposing normal
+exposes precisely these forced endpoints. The columns it annihilates span the direction space of the face,
+and the residual target is in the relative interior of their zonotope. This follows also by
+mapping the relative interior of the exposed box face to the relative interior of its image.
+Thus the remaining groups form a flat (intersection of the original list of active columns with
+their linear span), and rank decreases whenever this operation removes a group. A coordinate fixed
+at a strictly interior value by the equations is retained. Each frozen group has just one
+underlying assignment and contributes its product of endpoint weights.
+\section{Computing a product tilt}\label{sec:tilt}
+Let a state of rank \(q\ge1\) have a relative-interior target.
+Use coordinates on its span given by its basis completed to an original basis
+and retain the first \(q\) coordinates. Denote the columns in these coordinates by \(c_j\),
+the target by \(\beta\), and the group of coordinate \(i\) by \(j(i)\).
+For \(t\in\R^q\) set
+\[
+ H_i(t)=\sum_{k=0}^{L_i}\exp(g_i(k)+k\,c_{j(i)}^Tt),\qquad
+ F(t)=\sum_i\log H_i(t)-\langle t,\beta\rangle .
+\]
+The tilted law \(P_t\) has independent coordinates of masses proportional to the corresponding
+summands. Its group sums \(Y_j\) are independent. For every real \(t\) one has the identity
+\begin{equation}\label{eq:tilt}
+ Z(b_{\rm rem})=e^{F(t)}P_t\!\left(\sum_j c_jY_j=\beta\right).
+\end{equation}
+Here and below a state partition function omits previously extracted factors.
+
+\begin{lemma}\label{lem:tilt}
+The minimum of \(F\) is attained at a unique \(t_*\), where
+\(\sum_j c_j\E_*Y_j=\beta\). A rational \(t\) can be found with
+\(F(t)-F(t_*)\le\delta\) in bit time polynomial in the explicit description length,
+\(\log(\Delta+1)\), and \(\log(1/\delta)\).
+\end{lemma}
+\begin{proof}
+There is a feasible point \(\nu\) at distance at least \(1/(2n\Delta)\) from both endpoints
+in every remaining \emph{original} coordinate. Indeed, the relative interior condition gives
+one feasible point strictly inside the full remaining box. For each coordinate, choose
+two vertices attaining the minimum and maximum in the bounded fiber. Free entries of
+a vertex are obtained from independent columns, completed to an original basis, with
+integral right hand side after fixing endpoint entries. Their denominators are at most
+\(\Delta\). Averaging the at most \(2n\) chosen vertices gives the claim.
+If \(G\ge\max_{i,k}|g_i(k)|\), selecting the better endpoint in each partition function yields
+\[
+ F(t)\ge -nG+\frac1{2n\Delta}\sum_i |c_{j(i)}^Tt|
+       \ge -nG+\frac{\|t\|_\infty}{2n\Delta},\qquad
+ F(0)\le n(G+\log(L+1)),
+\]
+where \(L=\max_i L_i\). The Hessian is the sum of
+\(\Var_t(X_i)c_{j(i)}c_{j(i)}^T\), which is positive definite.
+Coercivity, strict convexity and the gradient equation give existence, uniqueness and
+the mean identity. Choose a rational radius \(B\ge2\) at least twice the bound on
+\(\|t_*\|_\infty\) just obtained, e.g.\
+\(B= 4n^2\Delta(2\lceil G\rceil+\lceil\log_2(L+1)\rceil+1)+2\).
+
+Here are details of weak optimization in the Turing model. In the cube of radius \(B\),
+\(\|\nabla F\|_2\le 2\sqrt q\,nL\Delta\), since each entry of each \(c_j\) has
+magnitude at most \(\Delta\). For a rational test level \(a\), cut off a trial point outside the
+cube using a box inequality. Inside, compute the value to error \(\delta/64\)
+and the gradient to Euclidean error \(\delta/(128B\sqrt q)\).
+Accept if the approximate value is at most \(a+\delta/8\).
+Otherwise its approximate gradient gives a valid central cut retaining every point
+of \(\{F\le a\}\) in the cube, by convexity and the diameter bound \(2B\sqrt q\).
+A zero gradient in this case certifies that the sublevel is empty.
+If \(a\ge F(t_*)+\delta/4\), the retained set contains a ball about \(t_*\)
+of radius \(\min(1,\delta/[8(1+2\sqrt q\,nL\Delta)])\).
+The rational central-cut ellipsoid algorithm \cite[Ch.~3]{GLS} therefore accepts after
+polynomially many steps or certifies \(a<F(t_*)+\delta/4\) by its volume bound.
+Bisect between the displayed bounds on \(F(t_*)\), retaining the best accepted point.
+Equivalently each acceptance supplies an upper bound \(a+\delta/4\), each failure a lower
+bound \(a-\delta/4\). The intervals contract to length below \(\delta\) in polynomial time.
+The initial upper bound can use the feasible trial point \(0\).
+
+To implement the oracle, partition each support into disjoint integer intervals on which
+\(g_i(k)+k c_{j(i)}^Tt\) is affine. Anchor each interval at its larger endpoint value
+and sum the resulting nonincreasing geometric weights. The sums of weights, positions,
+and squared positions of a block of \(h+h'\) consecutive terms are obtained by
+concatenating two blocks. Weight the second by the ratio to the power \(h\)
+and shift its first two moments using \((h+j)^2=h^2+2hj+j^2\).
+Binary doubling takes \(O(\log(L+2))\) stages. The same computation gives sums over an
+interval in one arithmetic progression by changing the increment and the origin.
+Anchor separate intervals at their own maxima, then use a common maximum in adding them.
+After scaling, all exponential arguments are nonpositive and all raw moments have size
+\(O((L+1)^3)\). At each arithmetic stage absolute input errors are amplified by at most
+a fixed polynomial in \(L+1\) and the number of pieces. With polynomially many additional
+guard bits (in particular \(O(\log^2(L+2))\) for doubling) interval arithmetic gives
+any required absolute precision. A term \(e^{-v}\) below the working tolerance may
+be replaced by zero. Remaining exponentials and logarithms on bounded normalized ranges
+are computable to \(p\) bits in polynomial time by range reduction and series.
+The largest term equals one before normalization. Thus there is no division by a
+small number. Large endpoint log weights and the cancellations in \(F\) are handled
+in absolute precision, using polynomially many bits for their integer parts.
+\end{proof}
+
+Set \(N_0=n(L+1)\). Since both laws are in the same exponential family,
+\[
+ D(P_{t_*}\Vert P_t)=F(t)-F(t_*).
+\]
+Pinsker's inequality bounds the total variation distance by \(\sqrt{\delta/2}\).
+All group sums are in \([0,N_0]\), so the errors in their means and variances are at most
+\(N_0\sqrt{\delta/2}\) and \(3N_0^2\sqrt{\delta/2}\), respectively. We may take
+\[
+ \delta=\big[10^{16}(n+1)^8(L+1)^8(\Delta+1)^4\big]^{-1}.
+\]
+Calculate the means, variances, standard deviations and weights
+\(\log(1+\Var_t Y_j)\) by summing individual moments to sufficient absolute precision.
+In particular the computed centering errors relative to \(P_{t_*}\) are below \(1/10\),
+the errors in standard deviation below \(1/10\), and the errors in the log variance weights
+below \(1/4\) for either tilt. Further, in \emph{any} completed basis the mean residual
+\(\|\sum_j c_j\E_tY_j-\beta\|_\infty\le1\), since \(m\le n\) and \(|c_{ij}|\le\Delta\).
+Changing basis only changes coordinates of this same tilt.
+We use the optimal means for displacement estimates, and the actually computed tilt in
+\eqref{eq:tilt} for evaluating rare events.
+
+\section{Removing directions of small variance}\label{sec:small}
+The following estimates are for a log-concave mass \(p\) on an integer interval, with mean
+\(\mu\), standard deviation \(\sigma\), and \(U=1+\sigma\).
+Write \(M_p=\max_k p(k)\), and interpolate \(\log p\) linearly on the support.
+\begin{lemma}\label{lem:univ}
+With \(a=20,\ d=100\),
+\[
+ \log p(\mu)\ge\log M_p-a,\qquad
+ \log p(k)\le\log M_p+a-\frac{|k-\mu|}{dU}.
+\]
+For \(k'\) between \(k\) and \(\mu\), one has
+\[
+ \log p(k')-\log p(k)\ge -a,\qquad
+ \log p(k')-\log p(k)\ge \frac{|k'-k|}{dU}-2a .
+\]
+\end{lemma}
+\begin{proof}
+The point-mass bounds of Bobkov, Marsiglietti and Melbourne \cite[Theorem~1.1]{BMM} are
+\((1+12\sigma^2)^{-1/2}\le M_p\le2(1+4\sigma^2)^{-1/2}\).
+Add independent uniform noise on \([-1/2,1/2]\). The differential entropy of the sum is
+the discrete entropy \(H(p)\), hence \(H(p)\le\tfrac12\log(2\pi e(\sigma^2+1/12))\).
+Jensen gives \(\log p(\mu)\ge-H(p)\ge\log M_p-3\).
+On either side of a mode \(k_0\), in \(h=\lceil2/M_p\rceil\le 8U\) steps the mass
+drops by at least a factor two or the support ends, by total mass one.
+Log-concavity repeats the drop in every subsequent block. Interpolation therefore gives
+\(\log p(x)\le\log M_p+\log 2-(\log2)|x-k_0|/h\).
+Combining with the bound at \(\mu\) locates \(|\mu-k_0|\le(1+3/\log2)h\).
+These inequalities imply the stated envelope. Interpolating between \(k\) and \(\mu\)
+by concavity gives both displacement bounds.
+\end{proof}
+
+At an interior state abbreviate \(\mu_j=\E_*Y_j,\ \sigma_j=\sd_*Y_j\).
+Give the integer fiber the law proportional to \(\prod_j W_j(z_j)\). On the fiber
+it is also proportional to the product of tilted group masses.
+\begin{lemma}\label{lem:tail}
+For an integer \(h\ge1\), under this fiber law and for each group \(j\),
+\[
+ \PP(|z_j-\mu_j|\ge m\Delta h)
+ \le 2(m+1)^{r+1}
+ \exp\left((r+2)a-\frac{h}{d(1+\sigma_j)}\right).
+\]
+\end{lemma}
+\begin{proof}
+In a conformal circuit decomposition of \(z-\mu\), some circuit using coordinate \(j\)
+must have coefficient at least \(h\). Choose the first qualifying circuit in a fixed order
+among circuits which occur in such a decomposition. Subtract \(h\) times this circuit.
+The image is feasible and integral. Each changed entry moves toward its mean without
+passing it. The second displacement bound of Lemma~\ref{lem:univ} pays for the entry \(j\),
+the first bound pays for the other at most \(r\) entries. The weight of the image is
+at least \(\exp(h/[d(1+\sigma_j)]-(r+2)a)\) times the source weight.
+An oriented circuit and the image determine its preimage. There are at most
+\(2(m+1)^{r+1}\) oriented circuits by their supports. Summing proves the claim.
+\end{proof}
+
+Use the root number of groups \(m\) as a bound in every state. Let
+\[
+ T=10^5(m+1)(\Delta+1)^2,\qquad
+ \xi=\frac{\epsilon}{1000(r+1)} .
+\]
+Take a maximum-weight basis of the remaining columns, using the computed weights
+\(\log(1+\Var_tY_j)\). Greedy basis selection suffices.
+If a computed basis standard deviation is below \(T+1\), choose one such element \(i\)
+and let \(C\) be all groups with nonzero \(i\)th coordinate in this basis.
+Since each such group can replace \(i\), the \(1/4\) weight accuracy and basis optimality imply
+\(1+\sigma_j\le4(T+2)\) throughout \(C\). Removing \(C\) leaves a lower-rank flat.
+Choose a common radius using the root parameters,
+\[
+ h=\left\lceil 1000(T+2)
+  \big[50(r+2)+(r+3)\lceil\log_2(2m+2)\rceil
+                         +2\lceil\log_2(2/\xi)\rceil\big]\right\rceil,\quad
+ R=m\Delta h+3.
+\]
+For each group in \(C\) retain the integers within \(m\Delta h+1\) of its computed mean,
+rounding the endpoints outwards and respecting its support. The true distance of a retained
+point from its optimum mean is at most \(R\). The union of the removed tails loses at most
+a fraction \(\xi\) by Lemma~\ref{lem:tail}. A larger value of \(h\) obtained by rounding
+these formulas with integer upper bounds gives the same estimates.
+
+For each possible sum \(v=\sum_{j\in C}a_jz_j\) of retained entries, calculate
+its total weight \(U_C(v)\) by ordinary convolution with the group weights on the
+retained lists. The number of partial sums in \(D_0\) coordinates at any step is at most
+\((1+4m\Delta(R+2))^r\), by centering the lists at rounded means.
+The desired sum on the retained region equals
+\begin{equation}\label{eq:recur}
+ \sum_v U_C(v)\,Z_{\bar C}(b_{\rm rem}-v).
+\end{equation}
+Each child uses the full group intervals on \(\bar C\). Point evaluations of
+\(W_j\) to additive log error \(\xi/[100(n+1)]\) are supplied in
+Section~\ref{sec:close}. Zero entries outside the support are exact.
+Round each log-sum-exp in the dynamic program to additive error
+\(\xi/[100(n+1)]\). All summands are positive and the log-sum-exp map
+is 1-Lipschitz in maximum norm. There are at most \(n\) successive stages.
+Thus local truncation, coefficient calculation and summation cost at most \(3\xi\)
+in absolute log error, apart from child errors.
+\begin{lemma}\label{lem:memo}
+Memoizing states by their flat and right hand side, the number of real feasible states
+is at most
+\[
+ (m+1)^r\big[\,1+2\lceil r\Delta^2m^2(R+2)\rceil\,\big]^r
+\]
+up to an absolute constant factor for the initial state. The same order of time per
+parent transition suffices for checking infeasible children.
+\end{lemma}
+\begin{proof}
+Associate to each feasible state its optimal vector of group means, using endpoint values
+on the forced face before reduction. Pure face reduction leaves the means of the
+remaining groups unchanged. Consider a feasible child of \eqref{eq:recur}.
+Combine its optimal means, including its forced entries, with any retained representative
+of \(v\) on \(C\). The resulting vector \(\nu\) satisfies the parent equations.
+In a conformal decomposition of \(\nu-\mu\), every circuit meets \(C\).
+Indeed, a circuit supported in the child and using one of its forced endpoints
+could be subtracted from \(\nu\) by a small positive amount within the box, since
+all moves are toward \(\mu\). This would free the forced endpoint in the child.
+For a circuit on unforced child groups let \(d_j\) be its coefficients.
+In either state the mean of \(Y_j\) is a strictly increasing function of its scalar
+tilt, since its derivative is its positive variance. The child optimum is taken
+on its unforced flat, so its scalar tilts there are evaluations of a linear
+functional, as are those of the parent. The difference of the two tilt vectors has
+strictly positive scalar product with \(d\) by conformity, whereas both are orthogonal
+to \(d\). This proves the assertion.
+
+The sum of the circuit coefficients in the conformal decomposition (the nonnegative
+multipliers) is at most \(\sum_{j\in C}|\nu_j-\mu_j|\le mR\).
+Every surviving mean therefore moves by at most \(mR\Delta\).
+There are at most \(r\) rank decreases on a path. For any fixed surviving flat, center
+its target at the column sum of the corresponding root means. In \(D_0\) coordinates
+the feasible targets have integer entries and lie within \(r\Delta^2m^2R\) of
+this center entrywise. There are at most \((m+1)^r\) flats since each is spanned by a
+basis of at most \(r\) labeled groups. This counts the feasible states, including states
+before their forced faces are removed. Each infeasible child check can be charged to one
+of the parent's enumerated sums.
+\end{proof}
+
+\section{Local mass conditional on a lattice residue}\label{sec:large}
+It remains to handle an interior state in which all selected basis standard deviations
+are large. Use \(P_t\) with the rational tilt actually computed. Reindex so that the first
+\(q\) group columns are the basis and use its completed basis coordinates, writing
+\(g=|\det B|\le\Delta\). Then \(gc_j\in\Z^q\) and \(g\beta\in\Z^q\),
+and each coefficient satisfies \(|c_{ij}|\le\Delta\).
+In this section write \(p_j\), \(\mu_j,\sigma_j\) for the group law, mean and standard
+deviation \emph{at \(t\)}. Our tests give \(\min_{i\le q}\sigma_i\ge T\).
+If \(c_{ij}\ne0\), basis exchange gives \(1+\sigma_j^2\le e^{1/2}(1+\sigma_i^2)\)
+and hence \(\sigma_j\le2\sigma_i\). With
+\[
+ V=\sum_{j>q}c_jY_j,\quad E=\{\beta-V\in\Z^q\},\quad
+ f(v)=\prod_{i=1}^q p_i(\beta_i-v_i)\quad(v\in\beta+\Z^q),
+\]
+the point probability in \eqref{eq:tilt} equals \(\PP(E)\E[f(V)\mid E]\).
+The small mean residual in Section~\ref{sec:tilt} permits
+\(|\beta_i-\mu_i-\E V_i|\le1\).
+
+\begin{lemma}\label{lem:mass}
+If \(\PP(E)>0\), then
+\[
+ \E[f(V)\mid E]\ge (10^{14}\Delta\sqrt{m+1})^{-q}
+                       \prod_{i=1}^q\sigma_i^{-1},\qquad
+ \sup f\le 20^q\prod_{i=1}^q\sigma_i^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+We first give two univariate couplings. If \(Y\) has an interval-supported log-concave
+mass, its conditional law on any nonempty residue class modulo \(g\) lies within \(g\)
+of its original law in the common quantile coupling. For classes \(a,b\), choose
+\(0\le l<g\) with \(a+l=b\bmod g\). Compare the conditional \(b\)-law with the
+\(a\)-law shifted by \(l\). The former support begins and ends no farther right,
+and on the intersection the ratio of probabilities is a constant times
+\(p(k)/p(k-l)\), which is nonincreasing. Hence the former is stochastically smaller.
+The reverse shift by \(g-l\) gives the other ordering. Mixing these bounds over
+the comparison class proves the quantile assertion. It includes singleton classes.
+
+On a lattice of spacing one, a log-concave mass admits a continuous log-concave
+approximation within distance two in quantile coupling. Join successive positive
+masses by exponentiating the linear interpolation of their logs. Each resulting
+unit interval has integral between the smaller endpoint and the mean of the two.
+The total integral lies between \(1-\max p\) and 1, by unimodality. Insert a
+horizontal segment at a mode, shifting the right part by its length, to fill the
+missing mass. The inserted length is at most one, and log-concavity is preserved.
+On the increasing side, the integral up to a lattice node \(i\) lies between the
+original masses accumulated through \(i-1\) and through \(i\).
+On the decreasing side apply the same bracketing to the upper tail at the shifted
+nodes. At the modal plateau the two estimates meet. The quantile distances are at most
+two, including a one-atom support represented by a uniform unit segment.
+Scaling gives distance \(2g\) on a lattice of spacing \(g\).
+
+We next lower bound the central integer masses of any basis group. If \(\sigma\ge200\),
+\(\max p\le20/\sigma\) by \cite[Theorem~1.1]{BMM}. The interval
+\(|Y-\mu|<\sigma/80\) has probability at most
+\((1+\sigma/40)20/\sigma\le0.6\).
+Thus \(\E|Y-\mu|\ge\sigma/200\) and each side of the mean contributes at least
+\(\sigma/400\). On each side the contributions from distances below \(\sigma/1600\)
+and above \(1600\sigma\) are each at most \(\sigma/1600\), the latter by the second
+moment. Consequently each side contains a point at distance in
+\([\sigma/1600,1600\sigma]\) with mass at least
+\(1/(3\cdot10^9\sigma)\), since the truncated side has probability at least
+\(1/(800\cdot1600)\) spread over at most \(1600\sigma+1\) integers.
+Log-concavity gives this same bound on every integer within \(\sigma/1600\) of the mean.
+
+Fix the residues of all nonbasis groups in any positive-probability tuple yielding \(E\).
+Use independent quantile couplings for the original laws, their residue laws, and the
+continuous interpolations of those residue laws. Call their projections \(V_0,V_1,V_2\),
+respectively. In coordinate \(i\),
+\[
+ |V_{2,i}-V_{1,i}|\le2mg\Delta,\qquad
+ |\E V_{2,i}-\E V_{0,i}|\le3mg\Delta,\qquad
+ \Var(V_{2,i})\le9m\Delta^2\sigma_i^2 .
+\]
+For the variance bound, centered standard deviation changes by at most the \(L^2\)
+norm of the coupled difference. Each contributing marginal has standard deviation
+at most \(2\sigma_i+3g\le3\sigma_i\), and the marginals are independent.
+Let \(K\) be the centered box of half-widths \(\sigma_i/3200\).
+Since \(5mg\Delta+1\le\sigma_i/3200\), the event
+\(V_2\in\E V_2+K\) places every integer \(\beta_i-V_{1,i}\) within
+\(\sigma_i/1600\) of \(\mu_i\).
+
+To bound this box event, add an independent uniform \(U\) on \(K\).
+The density of \(V_2+U\) is
+\(p(x)=\PP(V_2\in x+K)/\operatorname{vol}(K)\).
+It is log-concave by the marginal theorem of Pr\'ekopa \cite[Theorem~6]{Prekopa},
+applied to the product of the continuous input densities and the indicator
+of the convex linear box constraint. This proof also covers projections of deficient rank
+and a deterministic zero projection. Use this upper-semicontinuous density version.
+By Jensen and the Gaussian maximum entropy bound in each coordinate,
+\[
+ \PP(V_2\in\E V_2+K)\ge\operatorname{vol}(K)\exp(-h(V_2+U))
+ \ge\prod_{i=1}^q\frac{\sigma_i}{1600\sqrt{2\pi e\cdot10m\Delta^2\sigma_i^2}}
+ \ge (22000\Delta\sqrt m)^{-q}.
+\]
+The bounded density with bounded support has finite entropy. Multiplication by the
+central mass bounds proves the asserted estimate on every qualifying tuple. Average
+over tuples to condition just on \(E\). The upper bound follows from the marginal peak bounds.
+\end{proof}
+
+In particular, with \(K_0=[10^{17}(2+m+\Delta)^2]^r\),
+\(\sup f\le K_0\E[f(V)\mid E]\). For laws supported on \(\beta+\Z^q\), control of
+axis-parallel rectangle probabilities to additive error \(\eta\) controls the
+expectation of \(f\) to additive error \(\eta\sup f\). Indeed write each factor as
+an integral of indicators of its superlevel sets up to its maximum. Each superlevel is
+an interval on its integer lattice. On the common coset the product of indicators is a
+rectangle indicator, so iterated integration proves the assertion. Restricting to
+the coset here is essential when \(g>1\).
+\section{Deterministic rectangular approximation}\label{sec:rect}
+For probability measures let \(d_\Box(P,Q)=\sup_J|P(J)-Q(J)|\) over axis-parallel
+rectangles, including unbounded intervals. Translation, convex mixing with common weights,
+and convolution with a common independent law all have Lipschitz constant one in this distance.
+
+\begin{lemma}\label{lem:coreset}
+For a rational distribution on \(M'\) points in \(\R^q\) with rational coordinates
+and an integer \(k\ge1\), one can select \(k\) support points with repetitions whose
+empirical distribution has rectangle distance at most
+\([\,\sqrt2(1+\lceil\log_2 M'\rceil)\,]^q/\sqrt{k}\).
+The algorithm takes polynomially many bit operations in \(q,M',k\) and the bit
+length of the rational input, with absolute polynomial degrees.
+\end{lemma}
+\begin{proof}
+Sort the distinct values of each coordinate and replace them by integer ranks.
+Embed them in a dyadic interval of size \(2^h,\ h=\lceil\log_2 M'\rceil\).
+Index a formal feature vector \(\Phi(x)\) by products of dyadic intervals (one
+dyadic subinterval per axis) and record their membership indicators.
+Its squared norm is \((h+1)^q\). With \(\bar\Phi=\E\Phi\), start from zero
+and successively add one of the vectors \(\Phi(x)-\bar\Phi\), choosing the point
+that minimizes the resulting squared norm. A fresh random input point would increase
+the expected squared norm by \(\E\|\Phi-\bar\Phi\|^2\le(h+1)^q\). Therefore the
+norm of the average after \(k\) choices is at most \((h+1)^{q/2}/\sqrt k\).
+Every rectangle splits into at most \([2(h+1)]^q\) disjoint dyadic boxes.
+Cauchy--Schwarz gives the claimed bound. The inner product of two feature vectors
+is the product over axes of the numbers of common dyadic ancestors. This is computed
+from the sorted ranks using their binary prefixes. Thus all greedy choices use only
+the \(M'^2\) pairwise inner products and rational additions and comparisons.
+A common denominator for the input weights has bit length at most their total
+encoding length. Inner products have \(O(q\log(h+2))\) bits. This avoids enumerating
+the coordinates of the feature vectors.
+\end{proof}
+
+We give the full update of a large-variance state. Set
+\[
+ \eta=\xi/(100K_0),\qquad \tau=\eta/[100(n+1)^2].
+\]
+Use smaller dyadic budgets when convenient. Process the original coordinates of
+nonbasis groups individually, all under the same computed tilt \(t\).
+For a partial sum \(V'\) keep a table indexed by \(gV'\bmod g\in(\Z/g\Z)^q\).
+Each reachable residue stores the logarithm of its total probability and a sparse
+empirical distribution approximating its conditional law. Initially only residue
+zero occurs, with log mass zero and a single origin. At the end read residue
+\(g\beta\bmod g\). If unreachable, the empty contribution is exact.
+Lemma~\ref{lem:mass} ensures a positive conditional point probability at a reachable target.
+
+For a coordinate with column \(c\), split its law into the nonempty scalar residues
+\(a\bmod g\). Its increment to the table index equals \((gc)a\bmod g\).
+For a given new residue and scalar class \(a\), the old residue is uniquely determined,
+even when several \(a\)'s yield the same increment. Reachability is computed by
+these exact integer operations. Compute each scalar log mass to error \(\tau\)
+as the difference of two log partition functions. Anchor each arithmetic progression at
+its own maximal term when evaluating the first one. For each class also compute an empirical
+scalar conditional law with interval distance at most \(\tau\).
+Specifically take \(l=\lceil 16/\tau\rceil\) midpoint probabilities
+\((d-1/2)/l\). For each midpoint \(v\), use bisection of the conditional CDF on
+the integer progression to obtain an index \(z\) satisfying
+\(P(X<z)\le v+\tau/32,\ P(X\le z)\ge v-\tau/32\).
+This works with absolute CDF errors \(\tau/64\), by keeping the endpoints of the
+two bracketing tests, or returning a tested index within the tolerance of \(v\).
+Counting the midpoints below each CDF threshold gives discrepancy at most
+\(\tau/32+1/l\) for half-lines and at most twice this for intervals. Bisection
+uses \(O(\log(L+2))\) evaluations by the progression version of Lemma~\ref{lem:tilt}.
+The preimage of a rectangle under \(z\mapsto cz\) is an interval.
+
+For each reachable new residue the exact conditional law is the mixture, over its at
+most \(g\) incoming scalar classes, of the convolutions of the two conditional laws.
+The unnormalized incoming log weights are the old residue log mass plus the new scalar log mass.
+Compute their log-sum-exp to absolute error \(\tau\). The error in any stored
+log mass is at most \(2j\tau\) at stage \(j\), by the Lipschitz property of log-sum-exp.
+Normalize the incoming log weights at their maximum, computing a rational probability vector
+within \(\tau\) in total variation of this approximate normalization. For example, use
+common-denominator dyadics with mesh at most \(\tau/(10g)\), dropping contributions
+smaller than this mesh after normalization and assigning rounding residue to the largest.
+All stored \emph{total} masses retain their own logarithmic accuracy, even for residues of
+tiny probability. The exact and numerical mixture vectors differ in total variation by
+at most \(10(n+1)\tau\), since perturbing log weights by at most \(u\) changes normalized
+weights by individual factors between \(\exp(-2u)\) and \(\exp(2u)\).
+
+Form the explicit finite mixture of convolutions, replacing both inputs by their empirical
+laws, then compress by Lemma~\ref{lem:coreset}. Choose one \(k\) with
+\[
+ k\ge gl,\qquad
+ \frac{[\,\sqrt2(2\log_2 k+3)\,]^q}{\sqrt k}\le\tau .
+\]
+There are at most \(gkl\le k^2\) input points in each mixture. All points stay on the
+correct coset, including after compression, because the procedure chooses support points.
+The sample coordinates are rational with denominator dividing \(g\), and their numerators
+have polynomial bit length. At every update the input weights use a common denominator from
+the dyadic mixture weights and the two empirical list sizes. Singleton initial lists
+can be repeated. Thus exact comparisons in the compression have polynomial bit cost.
+By the convolution and mixture inequalities the worst conditional rectangle distance
+increases by at most \([10(n+1)+2]\tau\) per stage. After at most \(n\) stages the error
+is below \(\eta\). For an absolute \(C\),
+\((C\log(2k))^q\le(C' q)^q k^{1/4}\), as follows by maximizing
+ \(u^q e^{-u/4}\). Hence a \(k\) of size
+\[
+ (2+r\Delta)^{O(r)}\operatorname{poly}(n,1/\epsilon)
+\]
+suffices, including its dependence on \(K_0\) and \(m=O(r^2\Delta^2)\).
+There are at most \(g^q\) residue states.
+
+Finally evaluate \(f\) at each selected point on the terminal coset. A group contributes
+zero outside its interval, and for an integer \(s\) inside its interval one has
+\begin{equation}\label{eq:group}
+ \log p_j(s)=\log W_j(s)+s c_j^Tt-\sum_{i\in I_j}\log H_i(t).
+\end{equation}
+Compute positive values with log accuracy \(\xi/[100(n+1)]\) per group by
+Section~\ref{sec:close} and the explicit partition sums. By
+Lemma~\ref{lem:mass} and the rectangular layer integration, the empirical mean differs
+from the desired conditional expectation by at most \(\eta K_0=\xi/100\) times that
+expectation. Thus at least one term is positive. Average with log-sum-exp, add the
+terminal log mass and \(F(t)\), using absolute error \(\xi/100\) in each of these last
+evaluations. Identity~\eqref{eq:tilt} gives total log error below \(\xi\).
+In sums of \(u\) positive terms, subtract the maximum log term before exponentiation.
+Terms more than \(\log(100u/\alpha)\) below this maximum change the log sum by
+at most \(\alpha/100\), for \(0<\alpha<1\). This rule concerns only normalized sums,
+so no lower bound on a reachable residue's total probability is used.
+\section{Compressing an oracle weight}\label{sec:oracle}
+We construct a finite piecewise-linear input before any recursion. This step also
+makes it possible to compute the partition functions of unconstrained coordinates.
+Assume feasibility has been tested and each interval has been translated to
+\([0,L_i]\). The displayed parameters below refer to the whole input. Choose a dyadic
+\(\gamma\) between \(\epsilon/[2000(n+1)]\) and \(\epsilon/[1000(n+1)]\).
+Define an implicit rational sequence on each support. Whenever the algorithm requests
+an entry, query the log weight and round it to a fixed dyadic grid with total error
+at most \(\gamma/[10(L+1)^2]\), using the same precision and rounding rule on every call.
+For that index subtract
+\(\gamma k^2/(L+1)^2\) from this rounded value. This defines consistent rational
+sequences \(g_i^0(k)\), each within \(2\gamma\) of its true log weight.
+The change of a second difference from log-oracle error alone is at most
+\(4\gamma/[10(L+1)^2]\), whereas the quadratic correction contributes
+\(-2\gamma/(L+1)^2\). The sequences are therefore concave. Linearly interpolate
+between integers, leaving this first representation implicit.
+
+Maximize \(\sum_i g_i^0(x_i)\) over the real feasible box slice. This is a rational
+linear program in variables \(x_i,y_i\), using all line segments' supporting lines as
+upper bounds on \(y_i\). To separate, check the linear box and equation constraints,
+then compare \(y_i\) with the segment at \(x_i\) (at an integer choose either incident
+segment). Its line is a valid violated inequality if the test fails.
+Add a common lower bound on the \(y_i\) below every function value.
+All facet inequalities have polynomial encoding length in \(s,M,\log(1/\epsilon)\)
+by fixed dyadic rounding, polynomial-bit indices and rational interpolation.
+The strong optimization--separation equivalence for well-described rational
+polyhedra \cite[Theorem~6.4.9]{GLS} returns an exact rational optimizer \(\nu\)
+of polynomial bit length without listing the segments. At this point find a vector
+\(\theta=A^Tt_0\) such that, for \(0\le v\le L_i\),
+\[
+ h_i(v)=g_i^0(v)-g_i^0(\nu_i)-\theta_i(v-\nu_i)\le0 .
+\]
+Existence follows from linear programming duality including the endpoints of the
+box. The required slope lies between the right and left derivatives in the interior,
+is at least the right derivative at the lower endpoint, and at most the left derivative
+at the upper endpoint. These conditions, one or two per coordinate, give an explicit
+rational feasibility LP for \(t_0\) and a polynomial-bit solution. A singleton
+contributes its value directly. On the exact fiber, \(\sum_i g_i^0(x_i)\) and
+\(\sum_i h_i(x_i)\) differ by the known constant \(\sum_i g_i^0(\nu_i)\).
+
+Keep the integers in \([\lfloor\nu_i\rfloor-H,\lceil\nu_i\rceil+H]\) on each
+support, where \(H=n\Delta+2\). Extend each side of the band while \(h_i\)
+has decreased by at most
+\[
+ J=2n\lceil\log_2(2+L)\rceil+2\lceil\log_2(100/\epsilon)\rceil
+\]
+from its value at the original band edge on that side. Monotonicity away from
+\(\nu_i\) locates the two new endpoints by binary search. For any integer feasible
+assignment \(z\) excluded by this rule, decompose \(z-\nu\) into conformal circuits
+of the original columns, and subtract their multipliers' integer parts as in
+Lemma~\ref{lem:feas}. The resulting integer feasible \(y\) lies between \(z\) and
+\(\nu\) and within \(n\Delta\) of \(\nu\). All \(h_i\) increase weakly on moving to
+\(y\), and a coordinate causing exclusion gains more than \(J\).
+Each dropped assignment therefore has weight at most \(e^{-J}\) times the weight of
+some retained one. There are at most \((L+1)^n\) assignments, so the dropped weight
+is at most \(\epsilon/100\) times the retained partition function.
+
+Now sample \(h_i\) at every integer of the original band. On each extended side
+partition the decrease from the band edge into levels of height \(\gamma\), and by
+bisection sample the first and last integers of every occupied level. Also keep the
+two support endpoints. There are \(O(n\Delta+1+J/\gamma)\) samples per coordinate.
+Join their exact values linearly. The interpolation is concave and differs from
+\(h_i\) by at most \(\gamma\) at all retained integers. Within a level this follows
+by its height, and neighboring levels leave no intermediate unsampled integer
+between their bordering endpoints. Restore the removed affine function and translate
+the new integer support to start at zero. The resulting explicit functions, now
+denoted by \(g_i\), satisfy the input conditions of Section~\ref{sec:tilt}.
+Their slopes and heights have polynomial bit length even when adjacent weights
+differ by arbitrarily large ratios. Zero-column factors may be processed in
+the same preprocessing, with a one-coordinate circuit for a zero column, then
+summed directly by the geometric-block method. The preprocessing and clipping give
+absolute log error at most \(3n\gamma+\epsilon/100\), and use only the asserted
+log-oracle precision. For unit weights, take the exact single affine pieces and omit
+this entire preprocessing.
+
+\section{Group weights, recursion and bit complexity}\label{sec:close}
+It remains to explain how the queries for \(W_j(s)\) used in \eqref{eq:recur}
+and \eqref{eq:group} terminate. First run the preceding algorithm in the following
+special form. Given the explicit weights of \(a\) original variables and the
+single equation \(x_1+\cdots+x_a=s\), regard every variable as a separate group,
+even though the columns coincide. In Sections~\ref{sec:small}--\ref{sec:rect}
+use \(m=a\) and \(r=q=g=\Delta=1\). Each individual group mass is an
+explicit input weight. A small-variance step removes all columns and its dynamic
+program finishes the computation. A large-variance step has one basis variable
+and uses that variable's explicit weight in \eqref{eq:group}. All other variables
+are added using the scalar rectangle updates. Forced endpoints have known weight.
+The proofs above only use the polynomial column bound to simplify the final running
+time, so this specialized algorithm runs in time polynomial in \(a\), the explicit
+input length and the inverse requested log accuracy. It calls no group-count
+subroutine. For an integer \(s\) on the group support it returns a finite approximate
+\(\log W_j(s)\), with zero weight returned exactly outside the support.
+Calling this rank-one algorithm on the members of group \(j\) gives every group query
+in the general algorithm with absolute polynomial overhead. One may use a smaller
+internal \(\epsilon\) in the rank-one routine so that its final log error is the
+requested group accuracy.
+
+The resulting state evaluator has three steps.
+\begin{enumerate}
+\item Check feasibility, extract forced endpoint contributions and continue on the smaller
+flat. At rank zero sum any independent coordinate weights and check the residual target.
+\item Compute the common tilt and select the maximum-weight column basis.
+If a basis standard deviation is small, construct the short lists and evaluate
+\eqref{eq:recur} by consulting the memoized child states.
+\item Otherwise calculate the terminal residue probability and the conditional mean of
+\(f\) by the rectangle updates. Combine them by \eqref{eq:tilt}.
+\end{enumerate}
+Feasibility tests concern the current retained instance. At the root, oracle clipping
+retains an integer solution whenever one exists, by circuit rounding. At small-variance
+states with positive weight, Lemma~\ref{lem:tail} retains positive total weight. At
+large-variance states Lemma~\ref{lem:mass} and the rectangle error preserve positivity.
+Thus exact zero decisions in the recursion agree with these sums.
+Freezing and rank reduction account for at most \(r\) decreases along any path.
+At a forced step, round endpoint log weights to total error at most \(\xi\).
+An error bound common to all children of \eqref{eq:recur} passes to their nonnegative
+sum without a multiplicity factor. Our local budgets therefore give total recursive
+log error at most \(4(r+1)\xi\). Together with the oracle preprocessing and final
+rounding, this is below \(\epsilon\), or below \(\epsilon/2\) for the unit-weight
+algorithm with its stated budgets.
+
+For the running time, each list, table and memoized state count in Sections
+\ref{sec:small} and \ref{sec:large} is at most
+\[
+ (2+m+r+\Delta)^{O(r)}
+       (1+\log(1/\epsilon))^{O(r)}.
+\]
+This bound includes the short-list convolution and target tables. The residue
+empirical lists in Section~\ref{sec:rect} have the extra absolute polynomial
+dependence on \(n,1/\epsilon\) given there. The logarithmic factor in the
+display is absorbed into \((2+r)^{O(r)}\operatorname{poly}(1/\epsilon)\),
+since \(u^{Cr}e^{-u}\le(Cr)^{Cr}\) for \(u\ge0\).
+Products of a fixed number of the resulting parameter factors keep their form.
+In particular the child-state count is applied \emph{once} over the entire computation
+by Lemma~\ref{lem:memo}. The number of transitions per state, work per transition,
+and number of rank-one evaluations enter only as further factors.
+Inserting \(m=O(r^2\Delta^2)\) gives the claimed dependence.
+
+All remaining integer and rational coordinates have polynomial bit length in the
+input and the logarithms of the parameter factors. In particular a reachable scalar
+class or residue admits a configuration of positive probability whose negative log
+probability is bounded by \(2\sum_i(G+L_i\max_j|c_j^Tt|+\log(L+1))\).
+Its log mass therefore requires only polynomially many integer bits.
+The same bound with the unnormalized log weights controls intermediate weighted sums
+and output magnitudes. Additive working errors cost logarithmically many fractional
+bits in their inverses, with sufficient guard bits for the explicit polynomially many
+operations in each primitive. The large lists in Lemma~\ref{lem:coreset} use rational
+weights whose total encoding length is within the stated parameter factor times an
+absolute polynomial, and comparisons there are exact. The numbers of groups, pieces and
+sample points enter the arithmetic algorithms with absolute polynomial exponents.
+This proves Theorems~\ref{th:main} and~\ref{th:weighted}.
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed this research. GPT-6.2 Astra and GPT-6.2 Sol
+developed and checked the counting argument, including the circuit reduction, the
+residue-class estimates and the finite-precision analysis, and assisted in drafting
+the manuscript.
+
+\begin{thebibliography}{10}
+\small\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\bibitem{AH} T. Alon and N. Halman, A faster FPTAS for counting two-rowed contingency
+tables, \emph{Discrete Appl. Math.} \textbf{303} (2021), 161--170.
+\href{https://doi.org/10.1016/j.dam.2020.05.036}{DOI}.
+\bibitem{BMM} S.~G. Bobkov, A. Marsiglietti and J. Melbourne,
+Concentration functions and entropy bounds for discrete log-concave distributions,
+\emph{Combin. Probab. Comput.} \textbf{31} (2022), 54--72.
+\href{https://doi.org/10.1017/S096354832100016X}{DOI}.
+\bibitem{DDHSW} D. Dadush, A. D\"urr, T. Hamm, J. Schmidt and K. W\k{e}grzycki,
+\emph{A simple algorithm for counting solutions to integer programs}, 2026.
+\href{https://arxiv.org/abs/2610.19200}{arXiv:2610.19200}.
+\bibitem{DKM} M. Dyer, R. Kannan and J. Mount, Sampling contingency tables,
+\emph{Random Structures Algorithms} \textbf{10} (1997), 487--506.
+\bibitem{GM} D.~V. Gribanov and D.~S. Malyshev, \emph{A faster algorithm for counting
+the integer points number in \(\Delta\)-modular polyhedra} (corrected version), 2023.
+\href{https://arxiv.org/abs/2110.01732v7}{arXiv:2110.01732v7}.
+\bibitem{GLS} M. Gr\"otschel, L. Lov\'asz and A. Schrijver,
+\emph{Geometric Algorithms and Combinatorial Optimization}, 2nd ed.,
+Springer, 1993. \href{https://doi.org/10.1007/978-3-642-78240-4}{DOI}.
+\bibitem{Halman} N. Halman, A deterministic fully polynomial time approximation scheme
+for counting integer knapsack solutions made easy, \emph{APPROX/RANDOM 2016},
+LIPIcs \textbf{60}, Art.~9.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2016.9}{DOI}.
+\bibitem{Hoggar} S.~G. Hoggar, Chromatic polynomials and logarithmic concavity,
+\emph{J. Combin. Theory Ser. B} \textbf{16} (1974), 248--254.
+\href{https://doi.org/10.1016/0095-8956(74)90071-9}{DOI}.
+\bibitem{LPSX} J. Lee, J. Paat, I. Stallknecht and L. Xu,
+Polynomial upper bounds on the number of differing columns of \(\Delta\)-modular integer
+programs. \href{https://arxiv.org/abs/2105.08160v5}{arXiv:2105.08160v5}.
+\bibitem{Prekopa} A. Pr\'ekopa, On logarithmic concave measures and functions,
+\emph{Acta Sci. Math. (Szeged)} \textbf{34} (1973), 335--343.
+\end{thebibliography}
+\end{document}

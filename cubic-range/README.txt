@@ -1,4 +1,9 @@
-A sharp cubic bound for rank ranges in random linear extensions
+Rank ranges and balanced comparisons in random linear extensions
+
+The 3 December 2026 revision proves the sharp cube-root bound for the
+number of near-balanced comparisons at one element, at arbitrary width.
+It includes the cubic range theorem and the width-two construction from
+the 28 November 2026 version.
 
 The complete English manuscript is cubic-range.tex. Build it with Tectonic
 or run pdflatex twice from this directory. The references are in the source.

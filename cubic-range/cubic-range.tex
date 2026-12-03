@@ -10,10 +10,10 @@
 \newcommand{\PP}{\mathbb P}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\sd}{sd}
-\title{A sharp cubic bound for rank ranges in random linear extensions}
+\title{Rank ranges and balanced comparisons in random linear extensions}
 \author{Xiyu Chen}
-\date{28 November 2026}
-\hypersetup{pdfauthor={Xiyu Chen},pdftitle={A sharp cubic bound for rank ranges in random linear extensions}}
+\date{}
+\hypersetup{pdfauthor={Xiyu Chen},pdftitle={Rank ranges and balanced comparisons in random linear extensions}}
 \begin{document}
 \makeatletter
 \begin{center}
@@ -24,92 +24,129 @@
 \makeatother
 
 \begin{abstract}
-Let \(D\) be the maximum number of elements incomparable with one element
-of a finite poset, and let \(\sigma\) be the largest standard deviation
-of an element's rank in a uniform linear extension. We prove
-\(D\le C(1+\sigma)^3\) with an absolute constant. The exponent is sharp
-even at width two. The upper bound follows by comparing the colors in a short segment
-of an extension with a uniform shuffle of the same segment. For sharpness
-we realize a random walk above a concave floor as a two-chain extension.
-At each fixed width, the optimal number of comparisons involving a common
-element whose probabilities belong to any prescribed open subinterval
-of \((0,1)\) is of order \(D^{1/3}\) in the worst case.
+Let \(D\) be the maximum number of elements incomparable with a single
+element of a finite poset. For fixed \(0<\varepsilon<1/2\), some element
+has at least \(c_\varepsilon D^{1/3}-1\) comparison partners whose
+probability of preceding it in a uniform linear extension is within
+\(\varepsilon\) of \(1/2\). The exponent is best possible even at width
+two. We prove that the maximum number of such partners is comparable,
+up to constants depending only on \(\varepsilon\) and an additive one,
+to the largest rank standard deviation \(\sigma\). A local shuffle
+inequality gives \(D=O((1+\sigma)^3)\), and a two-chain poset defined
+by a concave lattice-path barrier attains this order. We also bound the
+sum of the \(k\) largest incomparability degrees by a constant times the
+sum of the cubes of the \(k\) largest balanced-comparison degrees, after
+discarding bounded incomparability degrees.
 \end{abstract}
 
-\section{Range, variance and comparisons}
-Let \(P\) be a finite nonempty poset. Give each of its linear extensions
-the same probability, and write \(R_x\) for the rank of \(x\), starting
-at one. Set
+\section{Comparisons at a common element}
+For a finite nonempty poset \(P\), take a uniformly random linear
+extension and let \(R_x\) be the rank of \(x\), starting at one. Write
+\(y\prec x\) for the event \(R_y<R_x\), and set
 \[
- D(P)=\max_{x\in P}|\{y:y\parallel x\}|,\qquad
- \sigma(P)=\max_{x\in P}\sd(R_x),
+ h_x=\E R_x,\qquad s_x=\sd(R_x),\qquad
+ q_x=|\{y:y\parallel x\}|,\qquad
+ \sigma(P)=\max_x s_x,\quad D(P)=\max_x q_x .
 \]
-where \(x\parallel y\) denotes incomparability. The diameter of the
-support of \(R_x\) is exactly the number of elements incomparable with
-\(x\). Indeed, \(x\) can occur immediately after all its strict
-predecessors or immediately before all its strict successors. Thus \(D(P)\)
-measures the largest possible displacement of an element, whereas
-\(\sigma(P)\) measures the largest fluctuation under uniform sampling.
-The two maxima can have different witnesses.
+Here \(y\parallel x\) denotes incomparability. One extension places
+\(x\) immediately after all its strict predecessors, and another places
+it immediately before all its strict successors. Its largest and
+smallest possible ranks therefore differ by \(q_x\).
 
-Aires and Kahn proved that \(D(P)\to\infty\) implies
-\(\sigma(P)\to\infty\) \cite[Theorem~1.3]{AKrange}. We determine the
-optimal power in this implication.
+Given \(0<\varepsilon<1/2\), join \(x,y\) by an edge when
+\(\left|\PP(y\prec x)-1/2\right|<\varepsilon\). Write \(d_x\) for the
+degree of \(x\) in this graph and \(N_\varepsilon(P)=\max_x d_x\).
+Aires and Kahn showed that large \(D(P)\) forces large \(\sigma(P)\)
+and implies a nearly balanced comparison at bounded width
+\cite[Theorems~1.3 and~1.5]{AKrange}. Aires proved the Kahn--Saks
+conjecture and established the existence of such a comparison at
+arbitrary width when \(D(P)\) is large \cite[Theorems~1 and~3]{Aires}.
+We ask how many comparisons can be chosen at the same element.
+
+\begin{theorem}\label{thm:fair}
+There are absolute constants \(C,a>0\) such that, for every finite
+nonempty poset \(P\) and \(0<\varepsilon<1/2\),
+\[
+ e^{-C\varepsilon^{-a}}(1+\sigma(P))
+ \le 1+N_\varepsilon(P)\le C_\varepsilon(1+\sigma(P)).
+\]
+For each fixed \(\varepsilon\), over all widths,
+\[
+ \inf_{D(P)\ge d} N_\varepsilon(P)
+       \asymp_\varepsilon d^{1/3}\qquad(d\longrightarrow\infty).
+\]
+\end{theorem}
+
+Thus even if the admissible bias is fixed as small as \(0.01\), the
+number of partners at one element grows at the cube root of the rank
+range in the worst case. The upper examples have width two. The
+dependence on the bias in the lower bound also yields a comparison
+within \(O((\log(2+D(P)))^{-1/a})\) of \(1/2\) as \(D(P)\to\infty\).
 
 \begin{theorem}\label{thm:range}
 There are absolute constants \(C,C'>0\) such that every finite nonempty
-poset satisfies
-\[
- D(P)\le C(1+\sigma(P))^3.
-\]
-For every positive multiple \(n\) of \(64\), there is a width-two poset
-\(P_n\) on \(n\) elements with
+poset satisfies \(D(P)\le C(1+\sigma(P))^3\). For every positive multiple
+\(n\) of \(64\), there is a width-two poset \(P_n\) on \(n\) elements with
 \[
  D(P_n)=n/2-2,\qquad \sigma(P_n)\le C'n^{1/3}.
 \]
 \end{theorem}
 
-In particular, among posets with \(D(P)\ge d\), the smallest possible
-maximum rank standard deviation is of order \(d^{1/3}\) as
-\(d\to\infty\). For an individual element, a large range need not give
-large variance: the first element of either of two disjoint chains of
-equal length has bounded rank variance as their length grows
-\cite[\S1]{AKrange}.
+The two maxima can have different witnesses. For example, the first
+element of either of two disjoint chains of equal length has bounded
+rank variance even as its range tends to infinity \cite[\S1]{AKrange}.
+A distributional form of the two theorems keeps track of how many
+vertices contribute at each scale. For a vector \(v\) indexed by the
+elements of \(P\), write \(v_{(1)}\ge v_{(2)}\ge\cdots\) for its decreasing
+rearrangement, and let \(\chi_E\) denote the indicator of an event or
+condition \(E\).
 
-Write \(y\prec x\) for the event that \(y\) precedes \(x\) in the random
-extension, and fix \(0<a<b<1\). Let
+\begin{theorem}\label{thm:profiles}
+There are absolute constants \(C,a>0\) with the following properties.
+Let \(A=\exp(C\varepsilon^{-a})\). For every \(1\le k\le |P|\),
+\begin{align}
+ \sum_{i=1}^k s_{(i)}\chi_{s_{(i)}\ge A}
+    &\le A\sum_{i=1}^k d_{(i)},\label{eq:sorted-s}\\
+ \sum_{i=1}^k q_{(i)}\chi_{q_{(i)}\ge A}
+    &\le A\sum_{i=1}^k d_{(i)}^3 .\label{eq:sorted-q}
+\end{align}
+Moreover, with absolute constants and every \(t\ge C\),
+\begin{equation}\label{eq:energy-profile}
+ \sum_{x:q_x\ge t}q_x
+     \le C\sum_{y:s_y\ge c t^{1/3}}s_y^3
+\end{equation}
+for some absolute \(c>0\).
+\end{theorem}
+
+For comparison, a fixed width permits both a prescribed probability
+interval and a prescribed common point of maximum rank variance.
+Given \(0<a<b<1\), put
 \[
  N_{a,b}(x)=|\{y\ne x:a<\PP(y\prec x)<b\}|,\qquad
  N_{a,b}(P)=\max_x N_{a,b}(x).
 \]
-The width of \(P\), denoted by \(w(P)\), is its largest antichain size.
+The width \(w(P)\) is the size of a largest antichain.
 
 \begin{theorem}\label{thm:partners}
-For each fixed \(w\ge2\) and \(0<a<b<1\),
+For fixed \(w\ge2\) and \(0<a<b<1\),
 \[
  \inf_{\substack{w(P)\le w\\D(P)\ge d}}N_{a,b}(P)
        \asymp_{w,a,b} d^{1/3}\qquad(d\to\infty).
 \]
-The lower bound holds with any element of largest rank variance as the
-common element. The examples in Theorem~\ref{thm:range} give the upper bound.
+The lower bound holds at every element of largest rank variance.
 \end{theorem}
 
-For instance, the interval may be \((0.49,0.51)\): the theorem counts the
-number of nearly even comparisons available at the \emph{same} element.
-Aires and Kahn's bounded-width balance theorem guarantees a comparison
-arbitrarily close to a fair one as \(D\) grows
-\cite[Theorems~1.3 and~1.5]{AKrange}.
-
-The proof of the cubic bound uses two scales. On ranks where a color has
-probability of order \(t\), the expected number of labels of that color
-crossing a given rank cut is \(O((1+\sigma)t)\), away from the ends of
-the interval. A uniform shuffle would create fluctuations of order
-\(\sqrt{Lt}\) on a block of length \(2L\). Comparing the two estimates
-forces the color probabilities to change across the block.
-Section~\ref{sec:universal} sums these changes over dyadic values of \(t\).
-Section~\ref{sec:construction} gives a matching family using an estimate
-of Ott and Velenik \cite{OV}. Section~\ref{sec:comparisons} counts
-comparison partners using rank log-concavity and the XYZ inequality.
+The cubic range bound, its width-two example and the bounded-width
+comparison theorem appeared in the first version~\cite{first}.
+Sections~\ref{sec:universal}--\ref{sec:comparisons} give their proofs
+using a shuffle of a short block of ranks and a random walk above a
+curved floor. In
+Section~\ref{sec:vel}, a Poisson representation of ranks and an estimate
+for separated families of biased comparisons allow us to count labels
+near a prescribed fluctuation and height. Section~\ref{sec:charge}
+passes from a single fluctuation scale to~\eqref{eq:sorted-s}.
+Section~\ref{sec:energy} localizes the shuffle estimate to prove
+\eqref{eq:energy-profile} and~\eqref{eq:sorted-q}.
 
 \section{The universal cubic bound}\label{sec:universal}
 Throughout this section \(s=\lceil\max(1,\sigma(P))\rceil\).
@@ -130,11 +167,10 @@ Color the elements of an order ideal zero and those of its complement
 one. Let \(X_j\) be the color at rank \(j\) and \(p_j=\E X_j\).
 An adjacent \(10\) must consist of incomparable elements. Swapping
 them pairs such extensions bijectively with those having an incomparable
-\(01\) in the same positions. Consequently
+\(01\) in the same positions. Let \(G_j\) denote the event that the labels
+at ranks \(j,j+1\) are comparable and have different colors. Then
 \begin{equation}\label{eq:gradient}
- d_j:=p_{j+1}-p_j
-  =\PP(\text{positions \(j,j+1\) contain comparable elements of different colors})
-  \ge0.
+ d_j:=p_{j+1}-p_j=\PP(G_j)\ge0 .
 \end{equation}
 For either choice of color, write \(N_T\) for its count on a set \(T\)
 of ranks.
@@ -311,9 +347,11 @@ Its rank range has diameter at least \(m-2\). Conversely, \(q_1=2\) and
 therefore comparable with at least two labels on the opposite chain,
 so \(D(P_n)=m-2\) and \(w(P_n)=2\). For instance the \(64\)-element
 example has rank range \(30\) and largest rank standard deviation
-\(2.667905\) to six decimal places. The accompanying
-\texttt{check\_construction.py} counts extensions through each lattice
-step using both \eqref{eq:floorposet} and \eqref{eq:prefixfloor}.
+\(2.667905\) to six decimal places. This value can be reproduced by counting
+prefixes and suffixes at each legal pair of chain-prefix lengths:
+the number of extensions using a step is the product of the prefix
+count at its start and the suffix count at its end. Summing over steps
+of each rank that insert a given label gives its rank law.
 
 \subsection{Fluctuations of prefix counts}
 To obtain estimates uniform up to the first and last ranks of \(P_n\),
@@ -394,22 +432,22 @@ Integrating \(2z\) times this tail, splitting at \(n^{1/3}\), gives
 \(\Var(R_{T_i})\le\E(R_{T_i}-r)^2\le Cn^{2/3}\), uniformly in \(T,i\).
 This completes the proof of Theorem~\ref{thm:range}.
 
-\section{How many comparisons share one element?}\label{sec:comparisons}
+\section{Prescribed comparison intervals at bounded width}\label{sec:comparisons}
 We first relate the count of partners to an individual rank distribution.
-Write \(q_x=\max_i\PP(R_x=i)\) and \(s_x=\sd(R_x)\). By Stanley's
+Write \(m_x=\max_i\PP(R_x=i)\) and \(s_x=\sd(R_x)\). By Stanley's
 log-concavity theorem \cite{Stanley} and the maximal-atom estimate for a
 log-concave integer law \cite[Proposition~2.3]{AKrange},
 \begin{equation}\label{eq:atom}
-                         q_x\asymp (1+s_x)^{-1}.
+                         m_x\asymp (1+s_x)^{-1}.
 \end{equation}
-The upper bound for \(q_x\) follows from \(s_x^2\le C/q_x^2\) and
-\(q_x\le1\); the lower follows by counting ranks within \(2(1+s_x)\)
+The upper bound for \(m_x\) follows from \(s_x^2\le C/m_x^2\) and
+\(m_x\le1\); the lower follows by counting ranks within \(2(1+s_x)\)
 of the mean.
 
 \begin{lemma}\label{lem:onepoint}
 Suppose the elements incomparable with \(x\) have width \(d\ge1\). Then
 \[
-                    (1+N_{a,b}(x))q_x\ge(b-a)^{d^2}.
+                    (1+N_{a,b}(x))m_x\ge(b-a)^{d^2}.
 \]
 \end{lemma}
 \begin{proof}
@@ -494,33 +532,631 @@ For the lower bound use \eqref{eq:partners} with \(w=2\) together with
 the trivial lower bound one. For the upper bound list the incomparable
 neighbors of \(x\) as a chain \(y_1<\cdots<y_m\). Their number \(K\)
 preceding \(x\) is a deterministic translate of \(R_x\), and hence has
-log-concave masses \(u_i=\PP(K=i)\) with maximum \(q_x\).
+log-concave masses \(u_i=\PP(K=i)\) with maximum \(m_x\).
 The comparison probabilities are \(T_i=\PP(K\ge i)\). For \(i\)
-at or to the right of a mode, \(u_i/T_i\ge q_x\): indeed
+at or to the right of a mode, \(u_i/T_i\ge m_x\): indeed
 \(T_i/u_i=1+\sum_{j\ge1}u_{i+j}/u_i\) is nonincreasing by log-concavity.
 To the left of the mode the reflected argument gives
-\(u_i/\PP(K\le i)\ge q_x\). Whenever \(a<T_i<b\), both tails at \(i\)
-are at least \(\eta\), so \(u_i\ge\eta q_x\).
+\(u_i/\PP(K\le i)\ge m_x\). Whenever \(a<T_i<b\), both tails at \(i\)
+are at least \(\eta\), so \(u_i\ge\eta m_x\).
 The eligible indices form an interval. Subtracting its last tail from
-its first gives \((N_{a,b}(x)-1)\eta q_x\le b-a\).
+its first gives \((N_{a,b}(x)-1)\eta m_x\le b-a\).
 By \eqref{eq:atom} this bounds \(N_{a,b}(P_n)\) by
 \(1+C_\eta(b-a)(1+\sigma(P_n))\), as required.
 
+\section{Counting balanced partners at a fluctuation scale}\label{sec:vel}
+We adapt the height and velocity method of Aires \cite[\S7]{Aires}.
+Two quantitative issues arise when counting partners. A family may
+contain some balanced pairs, and rank fluctuations on a smaller scale
+can be obscured by a few labels with larger fluctuations. We keep the
+exceptional labels in the extension law throughout.
+
+We take \(0<\varepsilon\le1/100\), using monotonicity for larger values.
+In this section call a positive parameter \emph{controlled} if its
+logarithm in absolute value is at most \(C\varepsilon^{-a}\) for
+absolute \(C,a\). These constants may increase a finite number of
+times. A controlled quantity raised to a power polynomial in
+\(1/\varepsilon\) is still controlled. We keep separate an exceptional
+probability of the form \(e^{-K}\) with \(K\) controlled. The lower
+bound on the rank scale will depend polynomially on \(K\).
+
+\begin{lemma}\label{lem:local}
+There are controlled \(S,L\ge1\) and controlled
+\(\delta,\tau\in(0,1)\) with the following property. Fix \(x\) of
+rank standard deviation \(s=s_x\ge S\), and write \(U=\{z:s_z\le2s\}\).
+Suppose that
+\begin{align}
+ \sum_{z\notin U}\exp(-|h_x-h_z|/(Ls_z))&\le\delta s,\label{eq:large}\\
+ |\{z\in U: |h_z-h_x|\le Ls,\ d_z\ge\tau s\}|&\le\delta s.
+ \label{eq:exceptions}
+\end{align}
+Then \(d_x\ge\tau s\).
+\end{lemma}
+
+For an element \(x\) of maximum standard deviation the first sum is
+empty. If \(N_\varepsilon(P)<\tau s\), the second set is empty as well,
+so Lemma~\ref{lem:local} proves the lower comparison with \(\sigma(P)\)
+in Theorem~\ref{thm:fair}, increasing \(C,a\) to cover \(\sigma(P)<S\).
+The elementary upper bound in Section~\ref{sec:comparisons} applies at
+every width. Theorem~\ref{thm:range} now supplies both bounds in the
+extremal statement of Theorem~\ref{thm:fair}, by taking the least
+multiple of \(64\) at least \(2(d+2)\) for the upper bound.
+
+\subsection{Poisson coordinates and separation}
+Let \(n=|P|\). Adjoin below and above \(P\) chains of \(n^2\) elements
+each by ordinal sum. This shifts every original mean rank by the same
+amount and preserves every original variance and comparison. The new
+labels have deterministic ranks and degree zero. Assign to the ranks
+of the extended poset, in order, the successive arrival times of an
+independent Poisson process of rate one. Denote the time at label \(z\)
+by \(Z_z\). Its joint density over all labels is proportional to
+\(\exp(-\max_z Z_z)\) on the cone of nonnegative order-preserving
+coordinates: each total-order chamber corresponds to one extension of
+the same probability. Write
+\[
+ A_z=(Z_z-Z_x)/s=b_z+W_z,\qquad b_z=(h_z-h_x)/s .
+\]
+The vector \(W\) is centered and jointly log-concave by the marginal
+theorem of Pr\'ekopa \cite{Prekopa}. Every nonconstant linear image in
+one dimension, of standard deviation \(v\), has density bounded by
+\(C/v\), centered tails bounded by \(C e^{-ct/v}\) at distance \(t\),
+and centered fourth moment at most \(Cv^4\)
+\cite[\S2, (3)--(4)]{Aires}. For an integer rank the same tail bound
+holds on the scale \(\max(1,s_z)\). Indeed its mass sequence is
+log-concave \cite{Stanley}, its tail sums are log-concave by summing
+successive mass ratios, and Chebyshev's inequality on each side of the
+mean then gives geometric decay in steps of \(O(\max(1,s_z))\).
+For example, the right survival probability falls from at least \(3/4\)
+to at most \(1/4\) between the mean minus and plus \(2\max(1,s_z)\),
+rounded outwards. Log-concavity repeats this decrease by a factor at
+most \(1/3\) on every subsequent block of that length; reflect for the
+left tail.
+
+We will use two counting estimates. An interval of mean ranks of length
+\(v\ge1\) contains at most \(16v\) labels with \(s_z\le2v\).
+Each such label lies with probability at least \(3/4\) in the interval
+enlarged by \(4v\) on each side, and each rank there has capacity one.
+Thus a unit \(b\)-interval contains at most \(16s\) labels of \(U\).
+Conditional on the extension, \(Z_z-Z_x\) is a signed gamma variable
+with mean \(R_z-R_x\) and variance \(|R_z-R_x|\), with the convention
+of zero when \(z=x\). For \(z\in U\) it follows that
+\begin{equation}\label{eq:W}
+ \|W_z\|_2^2\le 9+(3+|b_z|)/s\le 12+|b_z|\quad(s\ge1).
+\end{equation}
+In particular \(\|W_z\|_2\le4\) on any window \(|b_z|\le B\le s\)
+for \(s\ge1\).
+
+For \(B\ge1,\ B\le s,\ 0<r\le1\), any set in this window in \(U\)
+with \(\|W_z-W_y\|_2\ge r\) for distinct members and no balanced
+edge has size at most
+\begin{equation}\label{eq:separation}
+ Q(B,r)=\left\lceil\exp\!\left(C\varepsilon^{-2}
+       \log^2\!\frac{B+2}{r\varepsilon}\right)\right\rceil .
+\end{equation}
+To see this, for two members put \(X=A_z-A_y\). It has density at most
+\(C/r\), mean absolute value at most \(2B+8\), and
+\(|\E\operatorname{sign}X|\ge2\varepsilon\). In
+\[
+ \frac{2}{\pi}\int_0^\infty e^{-ut}\frac{\sin(tX)}t\,dt
+       =\frac2\pi\arctan(X/u)
+\]
+take \(u=c r\varepsilon^2\). The expected error relative to the
+sign is at most \(\varepsilon/2\): split at \(|X|=c' r\varepsilon\),
+using the density bound inside and the arctangent bound outside,
+first choosing \(c'\) and then \(c\) small. Discarding
+\(t<v=c''\varepsilon/(B+2)\) costs at most \(\varepsilon/4\).
+The remaining measure \(e^{-ut}dt/t\) has mass
+\(O(\log((B+2)/(r\varepsilon)))\). Normalize it to a probability
+measure independent of the labels. The functions
+\(V_z=(\cos(tA_z),\sin(tA_z))\) are unit vectors in real \(L^2\)
+over the product of the time and extension randomness and this measure.
+If \(J\) is rotation by \(\pi/2\) in each copy of \(\mathbb R^2\), then
+\(|\langle JV_z,V_y\rangle|\ge
+\eta=c\varepsilon/\log((B+2)/(r\varepsilon))\).
+
+Direct each pair by the sign of this antisymmetric inner product. In
+any induced tournament on \(m\ge16\) vertices, some vertex has both
+indegree and outdegree at least \(m/8\). Indeed, counting internal
+edges shows that fewer than \(m/4+1\) vertices can have outdegree
+below \(m/8\), and likewise for indegree. Split at such a vertex \(z\)
+by the signs of the projections on \(JV_z\), attaching \(z\) to the
+positive class. Both classes have relative size at least \(1/8\);
+their projected means differ by at least \(\eta\), including the zero
+projection of \(z\). The mean squared distance from the centroid drops,
+on average over the two classes, by at least \(c\eta^2\), by the
+variance decomposition. It starts at most one. All branches can split
+for at least \(\lfloor \log_8(m/16)\rfloor\) levels. This proves
+\eqref{eq:separation}.
+
+Under \eqref{eq:exceptions}, if \(B\le L\), we obtain at most \(Q(B,r)\)
+representatives covering this window in \(L^2\)-distance \(r\) except
+for at most \((\delta+Q(B,r)\tau)s\) labels. Discard first all
+\(d_z\ge\tau s\). Choose a representative, cover the ball of radius
+\(r\) about it, and discard its remaining balanced neighbors before
+choosing the next one. The representatives satisfy the separation
+estimate, and each discarding step removes at most \(\tau s\) labels.
+
+\subsection{Small balls and counting at shifted heights}
+For vectors indexed by \(U\) use the norm
+\[
+ \|w\|_*^4=s^{-1}\sum_{z\in U}\frac{|w_z|^4}{(1+|b_z|)^4}.
+\]
+Fix a controlled \(0<\lambda\le1\). There are controlled \(B_1,r_1,e_1\)
+with \(B_1\ge1,\ 0<r_1,e_1<1\) such that if \(s\ge B_1\) and
+the preceding covering of \(|b_z|\le B_1\) at resolution \(r_1\)
+has at most \(e_1s\) exceptions, then, for some controlled \(K\ge1\),
+\begin{equation}\label{eq:smallball}
+ \PP\{\|W-\E[gW]\|_*\le\lambda\}\ge e^{-K}
+ \quad(0\le g\le2,\quad \E g=1).
+\end{equation}
+Indeed, approximate each covered coordinate by its representative's
+value rounded to the nearest multiple of \(r_1\), and assign zero
+to the other coordinates. Denote the resulting random vector by \(V\).
+Summing fourth moments using \eqref{eq:W} and the unit-band bound gives
+\[
+ \E\|W-V\|_*^4\le C(B_1^{-1}+r_1^4+e_1).
+\]
+The first term sums \((12+|b_z|)^2/(1+|b_z|)^4\) outside the
+window; inside, a centered log-concave difference of \(L^2\)-norm
+at most \(r_1\) has fourth moment \(O(r_1^4)\). Choose the three
+parameters so \(\E\|W-V\|_*\le\lambda/32\).
+
+Encode the rounded values of the at most \(Q(B_1,r_1)\) representatives
+and the integer \(I=\lceil16\|W-V\|_*/\lambda\rceil\). Each rounded
+value has entropy \(O(\log(2/r_1))\), by adding independent uniform
+noise of one grid spacing and using the Gaussian entropy bound at fixed
+variance. The entropy of \(I\) is bounded absolutely, since \(\E I\le2\)
+and a nonnegative integer variable of bounded mean has bounded entropy
+by comparison with a geometric law. The full code has entropy at most
+\(K/2\) with \(K\) controlled. Every two vectors in one code class
+are within \(I\lambda/8\). The ball mass
+\(p(w,t)=\PP(\|W-w\|_*\le t)\) is jointly log-concave in \((w,t)\):
+integrate the indicator of the convex constraint against the
+log-concave law of \(W\) \cite{Prekopa}. This also applies on the
+affine span of a singular law. Thus
+\(\E[g\log p(W,I\lambda/8)]\ge-K\), by the entropy bound and \(g\le2\).
+Under the probability density \(g\), the mean radius is at most
+\(\lambda\). Jensen's inequality and monotonicity in the radius prove
+\eqref{eq:smallball}.
+
+We need the following consequence. For prescribed controlled \(B_0\ge1\)
+and \(0<e<1\), enlarging \(S,L\) and decreasing \(\delta,\tau\) by
+controlled amounts suffices for
+\begin{equation}\label{eq:count}
+ \left|s^{-1}\#\{z\in U:b_z+\E[gW_z]\in I\}-|I|\right|\le e
+\end{equation}
+for all intervals \(I\subset[-B_0,B_0]\) and all such \(g\).
+Either convention for the endpoints is allowed. To prove it, set
+\(h=e/20\) and choose \(\lambda\le c e^2/(B_0+2)\) in
+\eqref{eq:smallball}. After obtaining \(B_1,r_1,e_1,K\), choose
+\(L\ge\max(B_1,4(B_0+2))\) and \(\delta+Q(B_1,r_1)\tau\le e_1\).
+
+First count \emph{all} random positions \(A_z\). Given the extension,
+the arrivals relative to \(x\) on each side form a rate-\(s\) Poisson
+process stopped after the available ranks; the two sides are independent.
+There is one additional point at zero. There are at least \(n^2\) ranks
+on each side and \(n\ge s\). For fixed \(I\) and its expansions and
+contractions by \(h\) at each endpoint, the normalized counts differ
+from their lengths by at most \(e/4\) except on an event of probability
+at most \(C\exp(-c e^2s/(B_0+2))\), for \(s\ge C(B_0+2)/e\).
+This follows from the Poisson Chernoff bound, including the possibility
+that the process reaches \(n^2\) before the end of the window. An empty
+contraction contributes zero.
+
+We must account for labels \(z\notin U\). Put \(v_z=|h_z-h_x|\) and
+\(p_z=\PP(z\prec x)\) for \(z\ne x\). The rank tail estimate gives
+\[
+ \sqrt{p_z(1-p_z)}\le C_0e^{-c_0 v_z/s_z}\quad (z\notin U).
+\]
+In fact an inversion of the mean order requires one of the ranks to
+deviate by at least \(v_z/2\). Also, if \(v_z\ge4(B_0+2)s\), then
+\(\PP(|A_z|\le B_0+1)\le C_0e^{-c_0 v_z/s_z}\). To see this,
+discard the event that either rank deviates by more than \(v_z/4\).
+The time difference divided by its sign is then gamma with integer
+shape at least \(v_z/2\) before scaling by \(s\); its probability of
+falling below half its mean is at most \(e^{-c v_z}\).
+By \eqref{eq:large} at most \(\mathrm e\delta s\) of these high-variance
+labels have \(v_z\le Ls_z\). The expected number of the rest entering
+the expanded window is at most \(C_0 e^{-c_0 L/2}\delta s\), since
+\(1/L\le c_0/2\). Increase \(L\) to ensure \(C_0 e^{-c_0 L/2}<e^{-K}/8\).
+By Markov their number exceeds \(\delta s\) with probability at most
+\(e^{-K}/8\). Choose \(\delta\le e/100\) and \(S\) large enough that
+the Poisson failure probability is less than \(e^{-K}/4\). These choices
+are controlled, since they require \(L=O(K+B_1+B_0+1)\) up to an
+absolute factor and \(S\) polynomial in \(K,B_0,1/e,B_1\).
+
+For the given \(g,I\) we can therefore realize the small-ball event
+and both counting estimates simultaneously. If \(|b_z|\le100(B_0+1)\),
+at most \(s\lambda^4(1+100(B_0+1))^4/h^4\) of the \(U\)-positions
+move by more than \(h\) from \(A_z\) to \(b_z+\E[gW_z]\).
+Outside this range, \(|\E[gW_z]|\le\|W_z\|_2\le\sqrt{12+|b_z|}\)
+because \(\|g-1\|_2\le1\). The shifted position cannot enter the
+expanded interval, and a random position that does enter must differ
+from it by at least \((1+|b_z|)/4\). At most \(4^4s\lambda^4\) labels
+can do this. By our choice of \(\lambda\), the sum of these two
+crossing errors is at most \(es/4\). Comparing with the expanded and
+contracted intervals proves \eqref{eq:count}. Each use is a deterministic
+statement about \(g,I\); the realization may depend on both.
+
+\subsection{Moments at shifted heights}
+Fix an absolute \(H_0\ge1\). Let \(\psi\) be globally Lipschitz,
+supported in \([-H_0,H_0]\), with integral zero and controlled upper
+bounds for its absolute value and Lipschitz constant. In the Hilbert
+space of centered square-integrable random variables, take
+\(u_i\) of norm at most one in the span of \(W_z,\ z\in U\), and put
+\(v_i(z)=\langle u_i,W_z\rangle\). For every nonnegative
+\(k\le\operatorname{poly}(1/\varepsilon)\) and controlled tolerance
+\(\alpha\in(0,1]\), we can ensure
+\begin{equation}\label{eq:moments}
+ \left|s^{-1}\sum_{z\in U}\psi(b_z)\prod_{i=1}^k v_i(z)\right|
+ \le\alpha .
+\end{equation}
+The thresholds depend only on the displayed bounds. In particular
+they apply to every choice of directions of the stated norm.
+When \(k=0\), integrate \eqref{eq:count} with \(g=1\) against the
+variation of \(\psi\).
+
+For \(k\ge1\), every variable \(Y\) in the span is centered and
+log-concave. Its fourth moment bound and interpolation imply
+\(\|Y\|_2\le C\E|Y|\). Hahn--Banach applied with the \(L^1\)-norm
+extends each linear functional \(\langle u_i,\cdot\rangle\) to
+integration against a bounded random variable; subtract its mean to
+obtain \(f_i\) with \(\E f_i=0,\ |f_i|\le C_1\) and
+\(v_i(z)=\E[f_iW_z]\).
+Consequently \(g=1+\sum_i a_i f_i\) is an admissible density whenever
+\(\sum_i|a_i|\le1/C_1\).
+
+We first replace \(\psi\) by a function \(\phi\) having vanishing
+moments of degrees \(0,\ldots,k-1\). For \(k=1\) take \(\phi=\psi\).
+For \(k\ge2\) choose a large controlled \(M\ge2\), put \(t_j=jM\)
+for \(1\le j\le k-1\), and let \(c_j\) be the Lagrange interpolation
+weights at 1 on these nodes for degree at most \(k-2\). Then
+\(\sum_j c_j t_j^i=1\) for \(0\le i\le k-2\), and
+\(\sum_j|c_j|\le(2k)^k\) from the product formula. Put
+\[
+ \phi(t)=\psi(t)-\sum_{j=1}^{k-1}c_jt_j^{-2}\psi(t/t_j).
+\]
+The zeroth moment vanishes termwise. For degree \(1\le i\le k-1\)
+the multiplier of the \(i\)-th moment of \(\psi\) is
+\(1-\sum_jc_jt_j^{i-1}=0\). Each dilated support contains
+\(O(s(H_0+1)t_j)\) labels of \(U\), by the band bound; there
+\(|v_i|\le4\) if \(s\ge100(1+kMH_0)\). Replacing \(\psi\)
+by \(\phi\) in \eqref{eq:moments} thus costs at most
+\(C(H_0+1)4^k\|\psi\|_\infty(2k)^k/M\). Choose \(M\) so this is
+at most \(\alpha/4\).
+
+Let \(F\) be the \(k\)-fold primitive of \(\phi\), obtained by
+integration from \(-\infty\). It is supported in \([-B,B]\) for
+\(B=(1+kM)H_0\) by the moment conditions. Its total variation and
+\(\operatorname{Lip}(\phi)\) have controlled upper bounds, since
+\((2B+2)^k\) does. Take the forward difference from zero to \(t\) in
+each variable \(a_i\), divided by \(t^k\), of
+\[
+ s^{-1}\sum_{z\in U}F\bigl(b_z+\textstyle\sum_i a_i v_i(z)\bigr),
+ \qquad 0<t\le 1/(C_1 k).
+\]
+Successive applications of the fundamental theorem of calculus give
+for each summand the product of the \(v_i(z)\) times the average of
+\(\phi(b_z+t\sum_i \theta_i v_i(z))\) over
+\((\theta_1,\ldots,\theta_k)\in[0,1]^k\).
+For \(|b_z|>100(B+1)\) all terms vanish by \eqref{eq:W} and the
+admissibility of the shifts. On the remaining interval ensure
+\(s\ge100(B+1)\) so that \(|v_i|\le4\). The difference from the desired
+\(\phi\)-moment is at most
+\(C(B+1)4^{k+1} k t\operatorname{Lip}(\phi)\); choose controlled
+\(t\) making this at most \(\alpha/4\).
+On the other hand, by integration of \eqref{eq:count} each of the
+\(2^k\) vertex sums differs from \(\int F\) by at most
+\(e\operatorname{Var}_{\rm tot}(F)\). The constant integral disappears
+in the difference. Choose a controlled \(e\) with
+\((2/t)^k e\operatorname{Var}_{\rm tot}(F)\le\alpha/4\), and invoke
+\eqref{eq:count} with \(B_0=B+1\). This proves \eqref{eq:moments}.
+
+\subsection{Transport to the median}
+It remains to apply \eqref{eq:moments} with parameters that can all
+be fixed before the hypotheses of Lemma~\ref{lem:local} are imposed.
+Since \(R_x=1+\sum_{z\ne x}\chi_{z\prec x}\), the \(L^2\) triangle
+inequality gives
+\begin{equation}\label{eq:tri}
+ s\le\sum_{z\ne x}\sqrt{p_z(1-p_z)}.
+\end{equation}
+The contribution from \(z\notin U\) is at most \(C_0\delta s\) by
+\eqref{eq:large} and the rank tail bound in the proof of
+\eqref{eq:count}. Take \(\delta\le1/(8C_0)\).
+For \(z\in U,\ |b_z|\ge H\), the centered log-concave tail of \(W_z\)
+and \eqref{eq:W} bound a summand by \(C e^{-c\sqrt{|b_z|}}\)
+when \(H\) is large. By band counting the total here is at most \(s/8\)
+for a fixed absolute \(H\). In \(|b_z|\le1/16\) there are at most
+\(s/4\) labels by \eqref{eq:count} at \(g=1\) and error \(1/8\).
+For the remaining \(|b_z|\le H\) with \(\|W_z\|_2<c_0\), Chebyshev's
+inequality bounds each term by \(16c_0\); choose an absolute \(c_0>0\)
+small enough that their contribution is at most \(s/4\). Consequently
+at least \(s/4\) labels have \(|b_z|\le H,\ \|W_z\|_2\ge c_0\).
+
+Choose \(h=c\varepsilon\), \(r=c'\varepsilon^2\), with absolute
+positive constants sufficiently small as specified below. Cover the
+window \(|b_z|\le H+12\) at resolution \(r/16\); denote its representative
+bound by \(Q=Q(H+12,r/16)\). Require at most \(s/8\) exceptions.
+Partition \([-H,H]\) into at most \(1+2H/h\) intervals of length at
+most \(h\). One representative and one interval capture at least
+\(\beta s\) of the preceding large-fluctuation labels, where
+\(\beta=1/[8Q(1+2H/h)]\). Fix a member \(p\) and the midpoint \(b_0\)
+of its interval. These labels satisfy \(\|W_z-W_p\|_2\le r/8\).
+Let \(b_1\) be a median of \(-W_p\). Then \(|b_1|\le6\) by
+\(\|W_p\|_2\le4\) and Chebyshev; \(W_p\) has a continuous law since
+\(\|W_p\|_2\ge c_0\). Put
+\[
+ T_j(t)=(1-|t-b_j|/h)_+\quad(j=0,1).
+\]
+Both tents have the same integral \(h\).
+
+Let \(\Pi\) be orthogonal projection onto the span of \(W_p\) and the
+representative variables. With an integer \(m\) to be chosen, put
+\[
+ G(z)=\left(1-\|\Pi(W_z-W_p)\|_2^2/128\right)^m.
+\]
+This lies in \([0,1]\) throughout the window. On the selected group
+it is at least \(g_0=(1-r^2/8192)^m\). For a covered label with
+\(\|W_z-W_p\|_2\ge r\), the component of \(W_z\) outside the projected
+span has norm at most \(r/16\), so the projected difference has norm
+at least \(15r/16\). Therefore \(G(z)\le(1-r^2/256)^m\).
+Choose
+\[
+ m=\left\lceil 2000 r^{-2}\log(10^5(H+12)/\beta)\right\rceil .
+\]
+By the unit-band bound the total normalized \(G\)-weight of these
+distant covered labels in the window is at most \(\beta g_0/16\).
+Here \(m\) is polynomial in \(1/\varepsilon\), since
+\(\log Q=O(\varepsilon^{-2}\log^2(2/\varepsilon))\); both \(\beta,g_0\)
+are controlled.
+
+In an orthonormal basis of the projected span, \(G\) is a polynomial
+of degree at most \(2m\) in directions of the kind used in
+\eqref{eq:moments}. Its coefficient absolute sum is at most
+\([1+25(Q+1)]^m\), by \(|\langle u,W_p\rangle|\le4\) for each basis
+direction. Apply \eqref{eq:moments} to each monomial using
+\(\psi=T_0-T_1\) with \(\alpha\) at most
+\(\beta g_0/[16(1+25(Q+1))^m]\). It follows that
+\[
+ s^{-1}\sum_{z\in U}T_1(b_z)G(z)
+ \ge s^{-1}\sum_{z\in U}T_0(b_z)G(z)-\beta g_0/16
+ \ge 7\beta g_0/16.
+\]
+Require at most \(\beta g_0s/16\) exceptions from the first covering.
+After subtracting their weight and the distant covered weight, there
+are at least \(\beta g_0s/4\) labels with
+\(|b_z-b_1|\le h,\ \|W_z-W_p\|_2<r\).
+For every such label,
+\[
+ |\PP(A_z<0)-1/2|
+   \le \PP(|W_p+b_1|\le2h)+\PP(|W_z-W_p|>h)
+   \le 4Ch/c_0+r^2/h^2<\varepsilon.
+\]
+First choose \(c\) small and then \(c'\) small. These labels are
+original elements distinct from \(x\): the sign for \(z=x\) or a
+padding label is deterministic. This gives the required partners.
+
+For clarity, the order of choices is as follows. The absolute values
+of \(H,c_0\) determine \(h,r,Q,\beta,m,g_0\) and the moment accuracy.
+The proof of \eqref{eq:moments} determines a controlled height window
+and count accuracy, including the smaller request used in \eqref{eq:tri}.
+The proof of \eqref{eq:count} then determines its covering window,
+resolution, allowed exceptional fraction and \(K\). Increase \(L,S\)
+to meet all the stated lower bounds and cover both windows.
+Choose \(\delta,\tau\) sufficiently small that the bound
+\((\delta+Q(B,r')\tau)s\) for each covering meets its specified
+exceptional fraction, that \eqref{eq:tri} loses at most \(s/8\) from
+large scales, and that \(\tau\le\beta g_0/4\).
+All these requirements need only controlled constants. This completes
+the proof of Lemma~\ref{lem:local}.
+
+\section{Summing over fluctuation scales}\label{sec:charge}
+We prove a weighted tail estimate that implies~\eqref{eq:sorted-s}.
+Keep the constants of Lemma~\ref{lem:local}. For a label \(x\) of
+\(s_x\ge S\), put
+\[
+ B(x)=\sum_{y:s_y>2s_x}\exp(-|h_x-h_y|/(L s_y)).
+\]
+Call such a label good if \(B(x)\le\delta s_x\). For
+\(M\ge L\), define
+\[
+ J(x)=\sum_{\substack{y\ {\rm good}\\s_y>2s_x}}
+             \exp(-|h_x-h_y|/(M s_y)).
+\]
+If \(M/L=C\log(2+L/\delta)\) with sufficiently large absolute \(C\),
+then every label with \(s_x\ge S\) that is not good satisfies
+\begin{equation}\label{eq:Jmass}
+                        J(x)\ge\delta s_x/2.
+\end{equation}
+Prove this in order of decreasing \(s_x\). If good labels contribute
+at least \(\delta s_x/2\) to \(B(x)\), the assertion follows from
+\(M\ge L\). Otherwise some label \(y\) that is not good, with
+\(s_y>2s_x\), satisfies
+\[
+                    s_y e^{-|h_y-h_x|/(M s_y)}\ge s_x .
+\]
+Indeed the labels violating this inequality in scale
+\([2^j s_x,2^{j+1}s_x)\), \(j\ge1\), contribute at most
+\[
+ 2^{-jM/(2L)}\sum_y e^{-|h_y-h_x|/(4L\,2^j s_x)}
+ \le C L\,2^j s_x\,2^{-jM/(2L)}
+\]
+to \(B(x)\). Here half the exponential imposes the violation,
+and the other half is summed in mean-rank bands of length \(2^j s_x\)
+using the bound of \(16\cdot2^j s_x\) labels per band. The sum over
+\(j\) is less than \(\delta s_x/2\). For the specified \(y\), every
+good label in \(J(y)\) has deviation greater than \(2s_y\), so by
+the triangle inequality and induction
+\[
+ J(x)\ge e^{-|h_x-h_y|/(2M s_y)}J(y)
+       \ge (\delta/2)\sqrt{s_y s_x}\ge\delta s_x/2.
+\]
+This proves \eqref{eq:Jmass}.
+
+For \(t\ge S\), sum~\eqref{eq:Jmass} over the labels with
+\(s_x\ge t\) that are not good. Summing first over \(x\) for each
+good \(y\) costs at most \(CMs_y\): partition into mean-rank bands
+of length \(s_y\), where the relevant labels have \(s_x<s_y/2\).
+The good labels with \(s_y\ge t,\ d_y\ge\tau s_y\) pay for their own
+\(s_y\) within a factor \(1/\tau\). For every remaining good \(x\)
+of deviation at least \(t\), Lemma~\ref{lem:local} supplies more than
+\(\delta s_x\) labels \(y\) of degree at least \(\tau s_x\) within
+mean-rank distance \(Ls_x\). Given \(y\), the contributing \(x\) have
+\(s_x\le d_y/\tau\), \(|h_x-h_y|\le Ld_y/\tau\); the same band estimate
+bounds their number by \(C Ld_y/\tau\). Thus for a controlled
+\(M_1\ge1/\tau\) and all \(t\ge S\),
+\begin{equation}\label{eq:s-tail}
+ \sum_{x:s_x\ge t}s_x\le M_1\sum_{y:d_y\ge\tau t}d_y .
+\end{equation}
+To pass to the largest \(k\) terms, set \(v_x=s_x\chi_{s_x\ge S}\).
+Among the largest \(k\) entries, the positive ones exceeding
+\(d_{(k)}/\tau\) are bounded in sum by \(M_1\sum_{i\le k}d_{(i)}\):
+apply \eqref{eq:s-tail} at the least such entry, so that the
+right side contains only degrees strictly exceeding \(d_{(k)}\).
+The other entries sum to at most \(kd_{(k)}/\tau\). Enlarging \(A\)
+to cover \(S,2M_1\) proves \eqref{eq:sorted-s}.
+
+\section{The cubic contribution of each scale}\label{sec:energy}
+To prove \eqref{eq:energy-profile}, we refine the shuffle argument
+of Section~\ref{sec:universal}. Set \(w_z=\max(1,s_z)\). For the cut
+after rank \(j\) and a set of labels \(V\), write
+\[
+ E_j(V)=\sum_{z\in V}\E\!\left[|R_z-h_z|^2\,
+     |\chi_{R_z\le j}-\chi_{h_z\le j}|\right],
+ \qquad E_j=E_j(P).
+\]
+We have
+\begin{equation}\label{eq:energy-budget}
+ \sum_j E_j(V)\le C\sum_{z\in V}w_z^3,\qquad
+ E_j(\{z:w_z\le a\})\le C a^3\quad(a\ge1).
+\end{equation}
+For the first inequality the number of integer cuts crossed is at most
+\(|R_z-h_z|+1\), and the rank tail estimate bounds the third absolute
+centered moment. For the second, group means on each side of \(j\)
+in bands of length \(a\). The \(i\)-th band, starting with \(i=0\),
+holds at most \(16a\) qualifying labels. Crossing requires displacement
+at least \(ia\); integrating the exponential tail bounds each term by
+\(C a^2 e^{-ci}\).
+
+Color an ideal and its complement as in \eqref{eq:gradient}. Suppose
+that on a rank interval \(I\) of length \(\ell\), a fixed color has
+probability in \([u,2u]\cap[0,1/2]\), \(0<u\le1/2\). Once \(\ell u\)
+exceeds an absolute constant,
+\begin{equation}\label{eq:cut-energy}
+                  \sum_{j\in I}E_j\ge c\ell^2/u.
+\end{equation}
+Let \(T_j\) be the expected number of labels of this color crossing
+cut \(j\) between their mean ranks and their actual ranks. The mean
+absolute deviation of the color count in \([i+1,j]\) is at most
+\(2(T_i+T_j)\) by comparison with the deterministic mean-rank count.
+Take
+\[
+ b=(\ell u/(64\cdot513^2))^{1/3},\qquad m=\lceil512 b^2/u\rceil .
+\]
+Increasing the absolute threshold, we have \(b\ge64,\ 2m\le\ell/8\).
+For a cut \(j\) in the central half of \(I\), test
+\(T_j,T_{j+m},T_{j+2m}\). If all three are at most \(b/4\), the count
+deviations of the whole block \([j+1,j+2m]\) and its left half are at
+most \(b\). Lemma~\ref{lem:block} gives \(p_{j+2m}-p_{j+1}\ge b/m\),
+where \(p_i\) is still the probability of the filter color.
+The sum of these increments over all starts is at most \(2mu\):
+each adjacent gradient is used at most \(2m\) times and the total
+gradient on \(I\) is at most \(u\).
+Thus at most \(2m^2u/b\le\ell/32\) starts pass all tests. Every cut
+is tested by at most three starts. It follows, allowing for integer
+endpoints, that at least \(\ell/10\) cuts at distance at least
+\(\ell/10\) from the ends of \(I\) have \(T_j>b/4\).
+Put \(v=b/(64u)\), which is smaller than \(\ell/10\). Crossings of
+displacement at most \(v\) use actual positions within \(v\) of \(j\),
+all inside \(I\); their expected number is at most \((2v+2)2u\le b/8\).
+Hence \(E_j\ge v^2 b/8\) on each selected cut, proving
+\eqref{eq:cut-energy}.
+
+For every \(x\) choose an integer \(c_x\) within \(2w_x\) of \(h_x\)
+with \(\PP(R_x=c_x)\ge c/w_x\), by Chebyshev. Consider an
+incomparable pair \(x,y\) with \(h_x\le h_y\). Write
+\(\Delta=h_y-h_x,\ w=\max(w_x,w_y)\); call the edge long if
+\(\Delta\ge C_0w\), with large absolute \(C_0\). Then
+\(I=[c_x,c_y]\) has length comparable to \(\Delta\). Color the
+principal ideal of \(y\) zero. The filter probabilities throughout
+\(I\) are in \([c/w,1-c/w]\) by the atom choices and monotonicity.
+Partition \(I\) according to which color is less frequent, then by
+dyadic intervals \([u,2u)\) for its probability starting at \(c/w\),
+assigning ties consistently. The total length of the intervals on
+which \(\ell u\) is too small for \eqref{eq:cut-energy} is at most
+\(C\sum 1/u\le C'w\). By the choice of \(C_0\) the rest has total
+length at least \(\Delta/2\). Since \(\sum u=O(1)\), Cauchy--Schwarz
+and \eqref{eq:cut-energy} yield
+\[
+                         \sum_{j\in I} E_j\ge c_1\Delta^2 .
+\]
+By~\eqref{eq:energy-budget}, when \(\Delta\) exceeds an absolute
+constant, the same lower bound with \(c_1/2\) holds counting only
+\(w_z>c_2\Delta^{1/3}\), for sufficiently small absolute \(c_2>0\).
+
+For all long edges with \(\Delta\ge v\), where \(v\) exceeds this
+absolute threshold, choose a disjoint subfamily of their intervals:
+process them in decreasing length, keeping each interval disjoint
+from earlier choices. Assign each omitted edge to a chosen interval
+it meets of at least its own length. A chosen interval of length
+\(\ell\) receives edges whose endpoint means lie in a fixed constant
+dilate of it and whose endpoint deviations are \(O(\ell)\). There are
+\(O(\ell)\) possible labels by band counting, hence \(O(\ell^2)\)
+assigned edges, counting the chosen edge itself. The cut estimate pays
+for these edges on disjoint intervals. Writing \(M(v)\) for the number of
+long edges with \(\Delta\ge v\), we obtain from~\eqref{eq:energy-budget}
+\[
+ M(v)
+       \le C\sum_{z:s_z\ge c v^{1/3}}s_z^3 .
+\]
+Charge each short edge instead to an endpoint with the larger \(w_z\).
+At most \(Cw_z\) edges charge \(z\): their other endpoints have
+deviation at most \(w_z\) and means within \(C_0w_z\) of \(h_z\).
+
+Take \(t\) large, and fix small absolute \(\eta>0\).
+For every \(x\) with \(q_x\ge t\), at most \(t/2\) of its neighbors
+have both \(|h_y-h_x|\le\eta t\) and \(w_y\le\eta t\), by the same
+band count. At least \(q_x/2\) neighbors remain. Each remaining long
+edge has \(\Delta\ge\eta t\), since if \(w_y>\eta t\) then
+\(\Delta\ge C_0w_y\). Each remaining short edge charges a label with
+\(w_z\ge\eta t/C_0\). Summing the preceding two estimates, with each
+edge counted at most twice, proves~\eqref{eq:energy-profile}.
+
+Finally integrate~\eqref{eq:s-tail}. For \(v\ge S\),
+\begin{align*}
+ \sum_{s_z\ge v}s_z^3
+ &=v^2\sum_{s_z\ge v}s_z+
+       \int_v^\infty 2u\sum_{s_z\ge u}s_z\,du\\
+ &\le (M_1/\tau^2)\sum_{d_z\ge\tau v} d_z^3 .
+\end{align*}
+Together with~\eqref{eq:energy-profile}, this bounds
+\(\sum_{q_x\ge t}q_x\) by \(C M_1\tau^{-2}
+\sum_{d_z^3\ge c^3\tau^3 t}d_z^3\) for sufficiently large controlled
+threshold \(t\). Split the largest \(k\) retained \(q_x\)'s at
+\(d_{(k)}^3/(c^3\tau^3)\) as in the proof of~\eqref{eq:sorted-s}.
+Enlarging \(A\) to absorb the threshold and the two multipliers
+gives~\eqref{eq:sorted-q}, completing Theorem~\ref{thm:profiles}.
+
 \paragraph{Authorship and AI disclosure.}
-The author initiated and directed this research. GPT-6.2 Astra and
-GPT-6.2 Sol developed the cubic bound and the matching width-two
-construction and drafted the manuscript. The accompanying program checks
-the rank distribution of every element in finite instances of the
-construction by two exact counts.
+The author initiated and directed this research. OpenAI's GPT-6.2
+Astra and GPT-6.2 Sol models were used to develop and check the proofs
+and the width-two construction and to draft the manuscript.
 
 \begin{thebibliography}{9}
 \small
 \setlength{\itemsep}{2pt}
+\bibitem{Aires}
+M. Aires, \emph{Proof of the Kahn Saks Conjecture}, 2026.
+\href{https://arxiv.org/abs/2609.30895}{arXiv:2609.30895}.
 \bibitem{AKrange}
 M. Aires and J. Kahn,
 \emph{Variance vs.\ range for linear extensions, and balancing extensions
 in posets of bounded width}, 2025.
 \href{https://arxiv.org/abs/2510.26134}{arXiv:2510.26134}.
+\bibitem{first}
+X. Chen, \emph{A sharp cubic bound for rank ranges in random linear
+extensions}, 2026.
+\href{https://github.com/Qalaisa/random-linear-extensions/blob/382781867d8bce2eae2dc37c2a7b8887954b864d/cubic-range/cubic-range.tex}{First version}.
 \bibitem{Dilworth}
 R. P. Dilworth, A decomposition theorem for partially ordered sets,
 \emph{Ann. of Math. (2)} \textbf{51} (1950), 161--166.
@@ -533,6 +1169,9 @@ S. Ott and Y. Velenik,
 \emph{Random walk conditioned to stay above a non-flat floor:
 curvature effects}, 2025.
 \href{https://arxiv.org/abs/2511.09280}{arXiv:2511.09280}.
+\bibitem{Prekopa}
+A. Pr\'ekopa, On logarithmic concave measures and functions,
+\emph{Acta Sci. Math. (Szeged)} \textbf{34} (1973), 335--343.
 \bibitem{Shepp}
 L. A. Shepp, The XYZ conjecture and the FKG inequality,
 \emph{Ann. Probab.} \textbf{10} (1982), 824--827.

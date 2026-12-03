@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{letterpaper,left=1.05in,right=1.05in,top=0.92in,bottom=0.90in}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\un}{\mathcal U}
+\title{Local order bias and entropy loss in random permutations}
+\author{Xiyu Chen}
+\date{}
+\hypersetup{pdfauthor={Xiyu Chen},pdftitle={Local order bias and entropy loss in random permutations}}
+\begin{document}
+\begin{center}
+{\LARGE Local order bias and entropy loss in random permutations\par}
+\medskip {\large Xiyu Chen\par}
+\end{center}
+
+\begin{abstract}
+Let \(\Pi\) be a random permutation of \(n\) labels. Suppose that on every
+set of \(k\) labels the induced order has total variation distance at least
+\(\eps\) from uniform. For fixed \(k\ge2\) and sufficiently large \(n\), we
+prove \(H(\Pi)\le (1-c_k\eps^2)\log(n!)\). The direction of the bias may
+depend on the set. For pairs the bound applies to every majority
+tournament. The proof extracts a deterministic subset whose positions in
+a random order reveal information across a cut. The entropy loss at
+each cut is proportional to its binary entropy, which allows the estimates
+to be summed even when the cuts have unequal sizes.
+\end{abstract}
+
+\section{Orders on subsets}
+An order on a set \(V\) is a list containing each of its labels once.
+Write \(\Pi|_X\) for the list obtained by deleting the labels outside
+\(X\), and \(\un_X\) for the uniform law on the \(|X|!\) orders on \(X\).
+For measures on a finite set put
+\[
+ \TV(\mu,\nu)=\tfrac12\sum_z|\mu(z)-\nu(z)|,\qquad
+ H(\mu)=-\sum_z\mu(z)\log\mu(z).
+\]
+All logarithms are natural. The entropy deficit of a random order on
+\(m\) labels is \(\log(m!)-H(\Pi)\), its relative entropy with respect
+to the uniform law.
+
+Leighton and Moitra~\cite{LM} studied the deficit forced by biases in
+pair comparisons. Acan, Devlin and Kahn~\cite[Theorem~1]{ADK} proved that
+if every pair has a preferred direction of probability greater than
+\(1/2+\eps\), then a positive fraction of \(\log(n!)\) is lost, uniformly
+over the tournament formed by those directions. For a transitive
+tournament their Theorem~2 gives an entropy upper bound of
+\((1-\eps^2/8)n\log n\). We consider the full distribution of the
+relative order on \(k\) labels. A test involving \(k\) labels can detect
+bias invisible to all pair comparisons. For instance, choosing a fixed
+order or its reverse with equal probability makes every pair fair, but
+on each triple only two of the six orders occur.
+
+\begin{theorem}\label{th:main}
+Fix \(k\ge2\) and \(0<\eps<1/4\). There is an integer
+\(m_0=m_0(k,\eps)\le C_k\eps^{-10}\) such that the following holds.
+If \(\Pi\) is a random order on \(n\ge k\) labels and every \(k\)-element
+set \(X\) satisfies
+\begin{equation}\label{eq:local}
+ \TV\bigl(\law(\Pi|_X),\un_X\bigr)\ge\eps,
+\end{equation}
+then, writing \([a]_+=\max\{a,0\}\),
+\begin{equation}\label{eq:finite}
+ \log(n!)-H(\Pi)
+ \ \ge\ \frac{\eps^2}{2000k(k!)^2}\,n[\log(n/m_0)]_+ .
+\end{equation}
+In particular, if \(n\ge m_0^2\), then
+\[
+ H(\Pi)\le\left(1-\frac{\eps^2}{4000k(k!)^2}\right)\log(n!).
+\]
+\end{theorem}
+
+For \(k=2\), the distance in \eqref{eq:local} is the absolute bias of
+the comparison away from \(1/2\), so the quadratic bound holds for
+arbitrary tournaments. For \(k>2\), a single order on each \(X\) having
+probability at most \(1/k!-\eps\) already implies \eqref{eq:local}.
+The order that witnesses the deficit can vary with \(X\).
+
+\begin{corollary}\label{cor:large}
+If \(H(\Pi_n)/\log(n!)\to1\), then for each fixed \(k\) there are
+deterministic sets \(X_n\) of \(k\) labels with
+\(\TV(\law(\Pi_n|_{X_n}),\un_{X_n})\to0\).
+In particular this holds for the uniform measure on any family
+\(\mathcal F_n\) of orders with \(\log|\mathcal F_n|\sim\log(n!)\).
+\end{corollary}
+\begin{proof}
+Choose a set minimizing the distance at each \(n\). If the distances
+fail to tend to zero, some fixed \(\eps\in(0,1/4)\) satisfies
+\eqref{eq:local} on a subsequence. The last bound of
+Theorem~\ref{th:main} contradicts the entropy hypothesis there.
+For a uniform measure on a family the entropy is \(\log|\mathcal F_n|\).
+\end{proof}
+
+We prove the theorem by repeatedly splitting a set \(V\) of labels.
+The split is chosen from the law of \(\Pi|_V\), before an order is sampled.
+Its usefulness is measured by the information in the positions occupied by
+one side. To find a useful split we divide the positions into consecutive
+bins. If every large subset had nearly the usual empirical distribution
+over the bins, a random tuple of labels would have nearly uniform relative
+order even after its identities were specified. This would contradict
+\eqref{eq:local}. Section~\ref{sec:cost} converts the resulting discrepancy
+into entropy loss.
+
+\section{A cut detected by the ranks}
+Fix the parameters
+\begin{equation}\label{eq:parameters}
+ B=\left\lceil32k^2/\eps\right\rceil,\qquad
+ t=\beta=\frac{\eps^2}{1000k(k!)^2},\qquad
+ m_0=\left\lceil
+ \max\!\left\{2B,\frac4\beta,
+       \left(\frac{4(B+1)}{t\beta}\right)^{\!2}\right\}\right\rceil .
+\end{equation}
+In particular \(m_0=O_k(\eps^{-10})\). Let \(V\) be a deterministic
+\(m\)-element subset, \(m\ge m_0\), and give it the marginal order
+\(\Pi|_V\). Partition the \(m\) positions into \(B\) consecutive bins of
+sizes \(m_b\) differing by at most one. Write \(p_b=m_b/m\), so that
+\(\max_b p_b\le 2/B\). In a realized order \(\omega\), the bin occupied
+by \(i\) is \(b_\omega(i)\). For nonempty \(S\subset V\) let
+\[
+ q_b^S(\omega)=|S|^{-1}|\{i\in S:b_\omega(i)=b\}|.
+\]
+For probability vectors define \(D(q\|p)=\sum_b q_b\log(q_b/p_b)\),
+with zero terms omitted. Write \(h(u)=-u\log u-(1-u)\log(1-u)\).
+
+\begin{lemma}\label{le:cut}
+Under \eqref{eq:local} there is a deterministic \(S\subset V\), of size
+\(\beta m\le s\le m/2\), for which
+\[
+ s\,\E D(q^S\|p)\ \ge\ t\,m h(s/m).
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose all subsets in this size range violate the claimed lower bound.
+First consider any collection of random variables \(a_b\in[0,1]\) on
+the probability space of the order, possibly with auxiliary randomness.
+Define the deterministic function \(f(i)=\E a_{b_\omega(i)}\), and write
+\(\overline f_S\) for its average on \(S\). For each realized order the
+bin frequencies of \(V\) are exactly \(p\). Thus
+\begin{equation}\label{eq:probe}
+ |\overline f_S-\overline f_V|
+ \le \E\,\TV(q^S,p)
+ \le \sqrt{\E D(q^S\|p)/2}
+ \le \sqrt{\tfrac t2(1+\log(m/s))}.
+\end{equation}
+The middle inequality is Pinsker's inequality followed by Jensen's
+inequality. The last uses \(h(u)/u\le1+\log(1/u)\).
+The estimate allows \(a_b\) to depend on the entire realized order.
+
+Let \(I\) be a uniformly chosen label of \(V\), independent of the order,
+and set \(Y=f(I)-\overline f_V\). If \(p_u=\Prob(Y\ge u)\) belongs to
+\([\beta,1/2]\), use the upper level set of \(f\) in \eqref{eq:probe}
+to obtain \(p_u\le\exp(1-2u^2/t)\). If \(p_u>1/2\), take any
+\(\lfloor m/2\rfloor\) labels from that set. Since \(m\ge4\) and
+\(\beta<1/4\), this size is admissible and at least \(m/3\).
+It gives \(u^2\le(t/2)(1+\log3)<2t\). The remaining possibility is
+\(p_u<\beta\). Applying the argument to \(1-f\) bounds the other tail.
+Since \(|Y|\le1\) and \(2t<1\),
+\begin{align}
+ \Var_I f(I)
+ &=\int_0^1\Prob(Y^2\ge v)\,dv \notag\\
+ &\le 2t+\int_{2t}^1\!\left(2\beta+2e^{1-2v/t}\right)dv
+ \le 2t+2\beta+t e^{-3}\le4t+2\beta .
+ \label{eq:var}
+\end{align}
+
+Next choose \(I_1,\ldots,I_k\) independently and uniformly from \(V\),
+with replacement. Independently attach a uniform \([0,1]\) variable
+\(U_j\) to each draw. Order the \(k\) positions by their lexicographic
+keys \((b_\omega(I_j),U_j)\). For a permutation \(\pi\) of the draw
+positions, let \(f_\pi(i_1,\ldots,i_k)\) be the conditional probability
+of obtaining \(\pi\) given the drawn labels. The order \(\omega\) and
+the tie breakers are integrated out. Given \(\omega\), the keys of the
+random draws are independent with the same distribution and have no
+ties, hence \(\E_I f_\pi(I_1,\ldots,I_k)=1/k!\).
+
+Fix \(j\) and the labels at the other \(k-1\) positions. For each bin
+\(b\), let \(a_b\) be the indicator of the order \(\pi\) when the
+\(j\)-th key is set to \((b,U_j)\) and the other keys are as sampled.
+Then \(i\mapsto f_\pi(i_1,\ldots,i_{j-1},i,i_{j+1},\ldots,i_k)\)
+is exactly \(i\mapsto\E a_{b_\omega(i)}\). This identity also holds when
+the variable label repeats a fixed label, since tie breakers belong to
+draw positions. By variance tensorization for independent coordinates
+(the Efron--Stein inequality),
+\[
+ \Var_I f_\pi(I_1,\ldots,I_k)
+ \le \sum_{j=1}^k \E_{I_{-j}}\Var_{I_j}(f_\pi\mid I_{-j})
+ \le k(4t+2\beta).
+\]
+Summing the mean absolute deviations over \(\pi\) bounds the expected
+total variation of the conditional order law of the keys from uniform by
+\[
+ \frac{k!}{2}\sqrt{k(4t+2\beta)}<\frac{\eps}{10}.
+\]
+
+Use the same draw to form the order from the \emph{true} ranks of the
+labels, with \(U_j\) used for a repeated label. This order agrees with
+the bin-based order whenever the bins of the draws are distinct.
+The probability of a bin collision is at most
+\(\binom{k}{2}\sum_b p_b^2\le k^2/B\).
+When the labels are distinct, the conditional law of their true order
+has distance at least \(\eps\) from uniform by \eqref{eq:local}.
+Averaging the coupling inequality and applying the triangle inequality
+now gives
+\[
+ \eps\left(1-\frac{k^2}{2m}\right)
+ \le \frac{\eps}{10}+\frac{k^2}{B}.
+\]
+This is impossible since \(B\ge32k^2/\eps\) and \(m\ge2B\).
+\end{proof}
+
+\section{The entropy cost of a cut}\label{sec:cost}
+At a cut \(V=S\sqcup(V\setminus S)\), let \(J\) be the set of positions
+of \(S\) in the realized order on \(V\). Under the uniform reference
+law, \(J\) is uniform over the \(\binom ms\) possible sets. Thus its
+entropy deficit is \(\log\binom ms-H(J)\).
+
+\begin{lemma}\label{le:cost}
+For \(m\ge m_0\), the cut in Lemma~\ref{le:cut} satisfies
+\[
+ \log\binom ms-H(J)\ \ge\ \tfrac12 t\,m h(s/m).
+\]
+\end{lemma}
+\begin{proof}
+The box counts \(N_b=|J\cap\{\text{positions in bin }b\}|\) are a
+function of \(J\). Write \(N=(N_b)\). At a possible value \(v=(v_b)\)
+set \(q_b=v_b/s\) and \(q'_b=(m_b-v_b)/(m-s)\).
+Under the uniform reference law \(Q\) on position sets,
+\begin{align}
+ Q(N=v)
+ &=\frac{\prod_b\binom{m_b}{v_b}}{\binom ms}\notag\\
+ &\le (m+1)\exp\{-sD(q\|p)-(m-s)D(q'\|p)\}.
+ \label{eq:type}
+\end{align}
+Indeed, \((M+1)^{-1}e^{Mh(j/M)}\le \binom{M}{j}\le e^{Mh(j/M)}\).
+The lower estimate follows by evaluating the probability of a mode of
+\(\mathrm{Bin}(M,j/M)\), and the upper estimate by bounding that
+probability by one. Substitution gives \eqref{eq:type} using
+\[
+ \sum_b m_b h(v_b/m_b)-m h(s/m)
+ =-sD(q\|p)-(m-s)D(q'\|p).
+\]
+There are at most \((m+1)^B\) different vectors \(v\). Relative entropy
+decreases under the map \(J\mapsto N\), so that
+\begin{align*}
+ \log\binom ms-H(J)
+ &\ge -H(N)-\E\log Q(N)\\
+ &\ge s\,\E D(q^S\|p)-(B+1)\log(m+1).
+\end{align*}
+Here \(Q(N)\) denotes the reference probability of the realized vector.
+By \eqref{eq:parameters} and \(\log(m+1)\le2\sqrt m\), the final error
+is at most \(t\beta m/2\). Since \(h(u)\ge u\) for \(0\le u\le1/2\),
+and \(s\ge\beta m\), Lemma~\ref{le:cut} absorbs the error as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write \(\Delta(V)=\log(|V|!)-H(\Pi|_V)\).
+At each deterministic \(V\) of size \(m\ge m_0\), choose the cut given
+by Lemma~\ref{le:cut}, resolving any choice by a fixed ordering of the
+subsets. Every \(k\)-set in \(V\) retains its original induced order law.
+The two child orders and the position set \(J\) determine the parent
+order bijectively. Subadditivity of entropy and the factorial identity
+\(m!=\binom ms s!(m-s)!\) yield
+\[
+ \Delta(V)\ge \log\binom ms-H(J)+\Delta(S)+\Delta(V\setminus S).
+\]
+Iterate down the binary tree until each leaf has size less than \(m_0\).
+Every leaf has nonnegative deficit. At an internal node,
+\(m h(s/m)=m\log m-s\log s-(m-s)\log(m-s)\). Summing the cut bounds
+therefore gives, with \(\mathcal L_0\) the set of leaves and \(n\ge m_0\),
+\[
+ \Delta([n])\ge \tfrac t2
+  \left(n\log n-\sum_{L\in\mathcal L_0}|L|\log|L|\right)
+ \ge\tfrac t2 n\log(n/m_0).
+\]
+For \(n<m_0\) the right side of \eqref{eq:finite} is zero.
+For \(n\ge m_0^2\) use \(\log(n/m_0)\ge\tfrac12\log n\)
+and \(n\log n\ge\log(n!)\).
+\end{proof}
+
+\paragraph{Dependence on the bias.}
+The theorem gives a quadratic lower bound on the entropy deficit as a
+fraction of \(\log(n!)\). A simple family gives a linear upper bound on
+the best universal guarantee. Mix a uniform order with a fixed order,
+giving the latter weight \(\alpha=\eps/(1-1/k!)\).
+Every \(k\)-set then has distance exactly \(\eps\) from uniform.
+Conditional on the mixing variable, the entropy is
+\((1-\alpha)\log(n!)\), so the deficit is at most
+\(\alpha\log(n!)\). For fixed \(k\), this example and the theorem leave
+one power of \(\eps\) between the upper and lower bounds on the least
+possible normalized deficit.
+
+\paragraph{Authorship and AI disclosure.}
+The author initiated and directed the research. OpenAI's GPT-6.2 models
+were used to develop and check the proof, compare the result with the
+literature, and draft the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ADK}
+H.~Acan, P.~Devlin and J.~Kahn,
+Proof of an entropy conjecture of Leighton and Moitra,
+\emph{J. Combin. Theory Ser. A} \textbf{161} (2019), 299--308.
+\href{https://doi.org/10.1016/j.jcta.2018.08.004}{doi:10.1016/j.jcta.2018.08.004}.
+\bibitem{LM}
+T.~Leighton and A.~Moitra,
+On entropy and extensions of posets, manuscript (2011).
+\url{https://people.csail.mit.edu/moitra/docs/poset.pdf}.
+\end{thebibliography}
+\end{document}
