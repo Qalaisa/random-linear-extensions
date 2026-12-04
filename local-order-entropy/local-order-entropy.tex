@@ -37,6 +37,21 @@ to be summed even when the cuts have unequal sizes.
 \end{abstract}
 
 \section{Orders on subsets}
+How much entropy does a random permutation lose if every pair of labels
+has a preferred order of probability greater than \(1/2+\eps\)?
+Acan, Devlin and Kahn~\cite[Theorem~1]{ADK} proved the conjecture of
+Leighton and Moitra~\cite{LM} that the loss is at least
+\(\delta(\eps)\log(n!)\) for every tournament of preferred orders.
+Devlin reported that their proof gives \(\delta(\eps)=\exp(-\eps^{-C})\)
+in general and suggested \(\eps\) or \(\eps^2\) as possible
+scales~\cite[slide~15]{DevlinTalk}. In his research statement he
+conjectured that \(c\eps^4\) would suffice~\cite[p.~1]{DevlinStatement}.
+For transitive tournaments, Acan, Devlin and Kahn had already proved
+a quadratic bound~\cite[Theorem~2]{ADK}. Theorem~\ref{th:main} shows
+that one may take \(\delta(\eps)=c\eps^2\) for arbitrary tournaments
+when \(n\) is sufficiently large. The same quadratic dependence holds
+for relative orders on any fixed number of labels.
+
 An order on a set \(V\) is a list containing each of its labels once.
 Write \(\Pi|_X\) for the list obtained by deleting the labels outside
 \(X\), and \(\un_X\) for the uniform law on the \(|X|!\) orders on \(X\).
@@ -49,15 +64,8 @@ All logarithms are natural. The entropy deficit of a random order on
 \(m\) labels is \(\log(m!)-H(\Pi)\), its relative entropy with respect
 to the uniform law.
 
-Leighton and Moitra~\cite{LM} studied the deficit forced by biases in
-pair comparisons. Acan, Devlin and Kahn~\cite[Theorem~1]{ADK} proved that
-if every pair has a preferred direction of probability greater than
-\(1/2+\eps\), then a positive fraction of \(\log(n!)\) is lost, uniformly
-over the tournament formed by those directions. For a transitive
-tournament their Theorem~2 gives an entropy upper bound of
-\((1-\eps^2/8)n\log n\). We consider the full distribution of the
-relative order on \(k\) labels. A test involving \(k\) labels can detect
-bias invisible to all pair comparisons. For instance, choosing a fixed
+A test involving \(k\) labels can detect bias invisible to all pair
+comparisons. For instance, choosing a fixed
 order or its reverse with equal probability makes every pair fair, but
 on each triple only two of the six orders occur.
 
@@ -311,6 +319,11 @@ H.~Acan, P.~Devlin and J.~Kahn,
 Proof of an entropy conjecture of Leighton and Moitra,
 \emph{J. Combin. Theory Ser. A} \textbf{161} (2019), 299--308.
 \href{https://doi.org/10.1016/j.jcta.2018.08.004}{doi:10.1016/j.jcta.2018.08.004}.
+\bibitem{DevlinStatement}
+P.~Devlin, \href{https://sites.math.rutgers.edu/~prd41/employers/Research_statement_unabridged.pdf\#page=1}{\emph{Research statement} (unabridged)}, pp.~1, 5.
+\bibitem{DevlinTalk}
+P.~Devlin, \href{https://sites.math.rutgers.edu/~prd41/publications/devlin_defense_slides.pdf\#page=82}{\emph{Well, in my defense\ldots}},
+Rutgers University, March~27, 2017, slide~15 (PDF p.~82).
 \bibitem{LM}
 T.~Leighton and A.~Moitra,
 On entropy and extensions of posets, manuscript (2011).
