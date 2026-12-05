@@ -1,0 +1,35 @@
+name: Beta Window Lean audit
+on:
+  pull_request:
+    paths:
+      - 'beta-window/lean/**'
+      - '.github/workflows/beta-window-lean.yml'
+  push:
+    paths:
+      - 'beta-window/lean/**'
+      - '.github/workflows/beta-window-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: beta-window/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and check Lean proof candidates
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+          lake build
+          lake env lean BetaWindow.lean
+      - name: Run independent finite audit
+        run: python3 audit.py

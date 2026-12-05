@@ -1,0 +1,6 @@
+n=1 posets=1 marked=1 equality=1
+n=2 posets=2 marked=4 equality=4
+n=3 posets=7 marked=21 equality=17
+n=4 posets=40 marked=160 equality=90
+n=5 posets=357 marked=1785 equality=628
+n=6 posets=4824 marked=28944 equality=5992
